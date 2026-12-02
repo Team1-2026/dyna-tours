@@ -1,64 +1,109 @@
 .pageContainer {
   min-height: 100vh;
   background-color: var(--color-bg-light, #f8fafc);
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 .heroBanner {
   position: relative;
-  height: 480px;
-  background-size: cover;
-  background-position: center;
+  min-height: 380px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
   color: #ffffff;
+  padding: 4rem 1.5rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   text-align: center;
+  overflow: hidden;
 }
 
 .heroOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.4) 0%, rgba(15, 23, 42, 0.85) 100%);
+  background: linear-gradient(rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.65) 100%);
+  z-index: 1;
 }
 
 .heroContent {
   position: relative;
   z-index: 2;
-  max-width: 800px;
-  padding: 0 1.5rem;
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+  width: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
 }
 
 .breadcrumb {
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #cbd5e1;
   margin-bottom: 1rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  flex-wrap: wrap;
 }
 
 .breadcrumb a {
-  color: #ffffff;
-  text-decoration: underline;
+  color: #94a3b8 !important;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb a:hover {
+  color: #ffffff !important;
+}
+
+.breadcrumb span {
+  color: #cbd5e1;
+  word-break: break-word;
 }
 
 .heroTitle {
-  font-size: 3rem;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
   font-weight: 800;
   margin-bottom: 1rem;
-  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff !important;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+  line-height: 1.15;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.heroHighlight {
+  color: inherit;
+  font-weight: inherit;
 }
 
 .heroSubtitle {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.9);
   line-height: 1.6;
+  opacity: 0.95;
+  color: #ffffff !important;
+  max-width: 720px;
+  margin: 0 auto;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  word-break: break-word;
 }
 
 .overviewSection {
   padding: 5rem 0;
   background-color: #ffffff;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .overviewGrid {
@@ -66,6 +111,12 @@
   grid-template-columns: 1fr 1fr;
   gap: 3.5rem;
   align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.overviewGrid > div {
+  min-width: 0;
 }
 
 .overviewHeading {
@@ -74,6 +125,7 @@
   color: var(--color-secondary-navy, #0f172a);
   margin-bottom: 1.5rem;
   line-height: 1.3;
+  word-break: break-word;
 }
 
 .overviewText {
@@ -82,12 +134,14 @@
   line-height: 1.7 !important;
   margin-bottom: 2rem;
   font-family: var(--font-manrope), sans-serif !important;
+  word-break: break-word;
 }
 
 .overviewText * {
   font-family: var(--font-manrope), sans-serif !important;
   font-size: 0.95rem !important;
   line-height: 1.7 !important;
+  word-break: break-word !important;
 }
 
 .overviewImgWrapper {
@@ -95,6 +149,8 @@
   border-radius: 1.25rem;
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .overviewImg {
@@ -107,12 +163,16 @@
 .packagesSection {
   padding: 5rem 0;
   background-color: #f8fafc;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .sectionHeader {
   text-align: center;
   max-width: 650px;
   margin: 0 auto 3.5rem auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
 }
 
 .sectionTitle {
@@ -120,36 +180,22 @@
   font-weight: 800;
   color: var(--color-secondary-navy, #0f172a);
   margin-bottom: 0.75rem;
+  word-break: break-word;
 }
 
 .sectionSubtitle {
   font-size: 1.1rem;
   color: var(--color-text-muted, #64748b);
+  word-break: break-word;
 }
 
 /* 4 Cards Desktop, 2 Tablet, 1 Mobile */
 .cruiseGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.75rem;
-}
-
-@media (max-width: 1200px) {
-  .cruiseGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .cruiseGrid {
-    grid-template-columns: 1fr;
-  }
-  .overviewGrid {
-    grid-template-columns: 1fr;
-  }
-  .heroTitle {
-    font-size: 2.25rem;
-  }
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .cruiseCard {
@@ -160,6 +206,8 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .cruiseCard:hover {
@@ -171,6 +219,7 @@
   position: relative;
   height: 200px;
   overflow: hidden;
+  width: 100%;
 }
 
 .cardImage {
@@ -202,6 +251,7 @@
   display: flex;
   flex-direction: column;
   flex-grow: 1;
+  box-sizing: border-box;
 }
 
 .cruiseName {
@@ -210,6 +260,7 @@
   color: var(--color-secondary-navy, #0f172a);
   margin-bottom: 0.5rem;
   line-height: 1.4;
+  word-break: break-word;
 }
 
 .cruiseMeta {
@@ -219,6 +270,7 @@
   font-size: 0.85rem;
   color: var(--color-text-muted, #64748b);
   margin-bottom: 1rem;
+  flex-wrap: wrap;
 }
 
 .cruiseDesc {
@@ -227,6 +279,7 @@
   line-height: 1.5;
   margin-bottom: 1.25rem;
   flex-grow: 1;
+  word-break: break-word;
 }
 
 .cardFooter {
@@ -236,6 +289,8 @@
   border-top: 1px solid var(--color-border, #e2e8f0);
   padding-top: 1rem;
   margin-top: auto;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .priceBlock {
@@ -266,6 +321,8 @@
   background-position: center;
   color: #ffffff;
   text-align: center;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .ctaOverlay {
@@ -279,18 +336,22 @@
   z-index: 2;
   max-width: 750px;
   margin: 0 auto;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
 }
 
 .ctaHeading {
   font-size: 2.75rem;
   font-weight: 800;
   margin-bottom: 1rem;
+  word-break: break-word;
 }
 
 .ctaDesc {
   font-size: 1.2rem;
   margin-bottom: 2.5rem;
   color: rgba(255, 255, 255, 0.9);
+  word-break: break-word;
 }
 
 .ctaButtons {
@@ -303,6 +364,8 @@
 .enquirySection {
   padding: 5rem 0;
   background-color: #ffffff;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .formCard {
@@ -313,16 +376,154 @@
   padding: 2.5rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   border: 1px solid var(--color-border, #e2e8f0);
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .formGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.formGrid > div {
+  min-width: 0;
+}
+
+/* ========================================================
+   RESPONSIVE BREAKPOINTS (Tablets & Mobile Optimization)
+   ======================================================== */
+
+@media (max-width: 1200px) {
+  .cruiseGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .overviewGrid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .overviewImg {
+    height: 320px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .heroBanner {
+    min-height: 255px !important;
+    padding: 2.75rem 1.5rem !important;
+    background-position: 18% center !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroBanner {
+    min-height: 205px !important;
+    padding: 2rem 1rem !important;
+  }
+  .heroOverlay {
+    background: linear-gradient(rgba(15, 23, 42, 0.45) 0%, rgba(15, 23, 42, 0.72) 100%);
+  }
+  .heroTitle {
+    font-size: 1.75rem;
+  }
+  .heroSubtitle {
+    font-size: 0.925rem;
+  }
+  .overviewSection,
+  .packagesSection,
+  .enquirySection {
+    padding: 3.5rem 0;
+  }
+  .overviewHeading,
+  .sectionTitle {
+    font-size: 1.75rem;
+  }
+  .sectionHeader {
+    margin-bottom: 2rem;
+  }
+  .ctaSection {
+    padding: 4rem 1.25rem;
+  }
+  .ctaHeading {
+    font-size: 2rem;
+  }
+  .ctaDesc {
+    font-size: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .formCard {
+    padding: 1.75rem 1.25rem;
+    border-radius: 1rem;
+  }
 }
 
 @media (max-width: 640px) {
+  .cruiseGrid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
   .formGrid {
     grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .ctaButtons {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 320px;
+    margin: 0 auto;
+    gap: 0.75rem;
+  }
+  .ctaButtons a {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroBanner {
+    min-height: 175px !important;
+    padding: 1.5rem 0.75rem !important;
+  }
+  .heroTitle {
+    font-size: 1.5rem;
+  }
+  .heroSubtitle {
+    font-size: 0.85rem;
+  }
+  .overviewHeading,
+  .sectionTitle {
+    font-size: 1.45rem;
+  }
+  .overviewSection,
+  .packagesSection,
+  .enquirySection {
+    padding: 2.5rem 0;
+  }
+  .formCard {
+    padding: 1.25rem 0.95rem;
+    border-radius: 0.875rem;
+  }
+  .overviewImg {
+    height: 220px;
+  }
+  .cardContent {
+    padding: 1.15rem;
+  }
+  .cardFooter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .cardActions {
+    width: 100%;
+  }
+  .cardActions a {
+    width: 100%;
+    text-align: center;
   }
 }

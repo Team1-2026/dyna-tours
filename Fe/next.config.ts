@@ -13,6 +13,18 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  async rewrites() {
+    const apiOrigin = process.env.NEXT_PUBLIC_API_URL
+      ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api$/, '')
+      : (process.env.NODE_ENV === 'production' ? 'https://api.dynatours.com' : 'http://127.0.0.1:8000');
+    return [
+      {
+        source: '/storage/:path*',
+        destination: `${apiOrigin}/storage/:path*`,
+      },
+    ];
+  },
+
   async redirects() {
     return [
       {
@@ -29,6 +41,16 @@ const nextConfig: NextConfig = {
         source: '/blogs/:slug*',
         destination: 'https://dynatours.blogspot.com/',
         permanent: false,
+      },
+      {
+        source: '/terms-of-service',
+        destination: '/terms-and-conditions',
+        permanent: true,
+      },
+      {
+        source: '/faq',
+        destination: '/faqs',
+        permanent: true,
       },
     ];
   },

@@ -334,11 +334,16 @@ export default function DestinationPageClient({ initialDestination, initialPacka
     <div className={styles.destinationPage}>
       {/* 1. Hero Banner */}
       <section 
-        className={styles.heroBanner}
+        className={`${styles.heroBanner} responsive-hero-banner`}
         style={{ backgroundImage: `url(${bannerUrl})` }}
       >
-        <div className={styles.heroOverlay} />
-        <div className={styles.heroContent}>
+        <img
+          src={bannerUrl}
+          alt={(destination as any).banner_title || (destination as any).banner_heading || destination.name}
+          className="mobile-hero-banner-img"
+        />
+        <div className={`${styles.heroOverlay} responsive-hero-overlay`} />
+        <div className={`${styles.heroContent} responsive-hero-content`}>
           <h1 className={styles.heroTitle}>{(destination as any).banner_title || (destination as any).banner_heading || destination.name}</h1>
           <p className={styles.heroSubtitle}>
             {(destination as any).banner_subtitle || (destination as any).banner_tagline || (isStatePage ? 'State Overview & Popular Places' : 'Explore Attractions, Hotels & Packages')}

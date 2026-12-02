@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Cruise, CruiseItineraryDay, CruiseFaq, api } from '@/lib/api';
+import { Cruise, CruiseItineraryDay, CruiseFaq, api, getImageUrl } from '@/lib/api';
 import styles from './admin.module.css';
 
 export default function CruiseAdmin() {
@@ -302,8 +302,14 @@ export default function CruiseAdmin() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                           {c.banner_image && (
                             <img
-                              src={c.banner_image}
+                              src={getImageUrl(c.banner_image)}
                               alt={c.name}
+                              onError={(e) => {
+                                const target = e.currentTarget;
+                                if (!target.src.includes('cruise_banner')) {
+                                  target.src = '/images/cruise_banner.jpg';
+                                }
+                              }}
                               style={{ width: '40px', height: '30px', objectFit: 'cover', borderRadius: '4px', border: '1px solid var(--color-border)' }}
                             />
                           )}
@@ -491,14 +497,21 @@ export default function CruiseAdmin() {
                   {cruiseForm.banner_image ? (
                     <div style={{ position: 'relative', display: 'inline-block', marginBottom: '0.75rem', width: '100%' }}>
                       <img
-                        src={cruiseForm.banner_image}
+                        src={getImageUrl(cruiseForm.banner_image)}
                         alt="Banner Preview"
+                        onError={(e) => {
+                          const target = e.currentTarget;
+                          if (!target.src.includes('cruise_banner')) {
+                            target.src = '/images/cruise_banner.jpg';
+                          }
+                        }}
                         style={{
                           width: '100%',
                           maxHeight: '140px',
                           objectFit: 'cover',
                           borderRadius: '8px',
-                          border: '1px solid var(--color-border)'
+                          border: '1px solid var(--color-border)',
+                          display: 'block'
                         }}
                       />
                       <button
@@ -607,7 +620,17 @@ export default function CruiseAdmin() {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '0.85rem' }}>
                   {(Array.isArray(cruiseForm.gallery) ? cruiseForm.gallery : []).map((url, idx) => (
                     <div key={idx} style={{ position: 'relative', borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--color-border)', height: '90px' }}>
-                      <img src={url} alt={`Gallery ${idx}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      <img
+                        src={getImageUrl(url)}
+                        alt={`Gallery ${idx}`}
+                        onError={(e) => {
+                          const target = e.currentTarget;
+                          if (!target.src.includes('cruise_overview')) {
+                            target.src = '/images/cruise_overview.jpg';
+                          }
+                        }}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      />
                       <button
                         type="button"
                         onClick={() => {

@@ -6,43 +6,35 @@ import { motion } from 'framer-motion';
 import { FileCheck, Clock, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { VisaCountryCard } from '@/data/homeData';
 import { formatPrice } from '@/lib/api';
+import { getVisaFlagUrl, emojiToCountryCode, countryNameToCode } from '@/components/visa/VisaFlag';
 
 interface VisaServicesSectionProps {
   countries: VisaCountryCard[];
   adminDescription?: string;
 }
 
-export const getCountryFlagUrl = (countryName: string, code?: string): string => {
-  const name = (countryName || '').toLowerCase();
-  const c = (code || '').toLowerCase();
-
-  if (c === 'ae' || name.includes('uae') || name.includes('united arab emirates') || name.includes('dubai')) return 'https://flagcdn.com/w160/ae.png';
-  if (c === 'gb' || c === 'uk' || name.includes('uk') || name.includes('united kingdom') || name.includes('britain') || name.includes('england')) return 'https://flagcdn.com/w160/gb.png';
-  if (c === 'sg' || name.includes('singapore')) return 'https://flagcdn.com/w160/sg.png';
-  if (c === 'th' || name.includes('thailand')) return 'https://flagcdn.com/w160/th.png';
-  if (c === 'my' || name.includes('malaysia')) return 'https://flagcdn.com/w160/my.png';
-  if (c === 'eu' || name.includes('schengen') || name.includes('europe')) return 'https://flagcdn.com/w160/eu.png';
-  if (c === 'jp' || name.includes('japan')) return 'https://flagcdn.com/w160/jp.png';
-  if (c === 'us' || name.includes('usa') || name.includes('united states') || name.includes('america')) return 'https://flagcdn.com/w160/us.png';
-  if (c === 'ca' || name.includes('canada')) return 'https://flagcdn.com/w160/ca.png';
-  if (c === 'au' || name.includes('australia')) return 'https://flagcdn.com/w160/au.png';
-  if (c === 'vn' || name.includes('vietnam')) return 'https://flagcdn.com/w160/vn.png';
-  if (c === 'kh' || name.includes('cambodia')) return 'https://flagcdn.com/w160/kh.png';
-  if (c === 'cn' || name.includes('china')) return 'https://flagcdn.com/w160/cn.png';
-  if (c === 'kr' || name.includes('korea')) return 'https://flagcdn.com/w160/kr.png';
-  if (c === 'id' || name.includes('indonesia') || name.includes('bali')) return 'https://flagcdn.com/w160/id.png';
-  if (c === 'tr' || name.includes('turkey')) return 'https://flagcdn.com/w160/tr.png';
-  if (c === 'eg' || name.includes('egypt')) return 'https://flagcdn.com/w160/eg.png';
-  if (c === 'lk' || name.includes('sri lanka')) return 'https://flagcdn.com/w160/lk.png';
-  if (c === 'mv' || name.includes('maldives')) return 'https://flagcdn.com/w160/mv.png';
-  if (c === 'az' || name.includes('azerbaijan')) return 'https://flagcdn.com/w160/az.png';
-  if (c === 'ge' || name.includes('georgia')) return 'https://flagcdn.com/w160/ge.png';
-
-  if (c.length === 2 && c !== 'gl') {
-    return `https://flagcdn.com/w160/${c}.png`;
+export const getCountryFlagUrl = (
+  countryName: string,
+  code?: string,
+  flag?: string,
+  flagUrl?: string,
+  id?: string
+): string => {
+  if (flagUrl && !flagUrl.includes('/un.png') && !flagUrl.includes('/gl.png')) {
+    return flagUrl;
   }
-
-  return 'https://flagcdn.com/w160/un.png';
+  const codeHint = code && code.length === 2 && code.toLowerCase() !== 'gl' && code.toLowerCase() !== 'un'
+    ? code.toLowerCase()
+    : undefined;
+  const resolved = getVisaFlagUrl(flag || codeHint, countryName || id);
+  if (!resolved.includes('/un.png')) {
+    return resolved;
+  }
+  if (id) {
+    const fromId = emojiToCountryCode(flag) || countryNameToCode(id);
+    if (fromId) return `https://flagcdn.com/w160/${fromId}.png`;
+  }
+  return resolved;
 };
 
 export const getVisaCountryDetailUrl = (item: VisaCountryCard): string => {
@@ -100,7 +92,7 @@ export const VisaServicesSection: React.FC<VisaServicesSectionProps> = ({
         {/* Visa Countries Responsive Grid (Limited to 2 rows / 6 cards max) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {countries.slice(0, 6).map((item, idx) => {
-            const flagUrl = getCountryFlagUrl(item.country, item.code);
+            const flagUrl = getCountryFlagUrl(item.country, item.code, item.flag, item.flagUrl, item.id);
             const visaUrl = getVisaCountryDetailUrl(item);
             const isShowPrice = item.showPrice !== false && Boolean(item.startingPrice) && item.startingPrice.trim() !== '' && item.startingPrice.trim() !== '0';
 

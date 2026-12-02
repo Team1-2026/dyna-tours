@@ -68,10 +68,39 @@ const renderIcon = (name: string) => {
     case 'Linkedin':
       return <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>;
     case 'Twitter':
-      return <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>;
+    case 'X':
+    case 'x':
+    case 'X (Twitter)':
+      return (
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      );
     default:
       return <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>;
   }
+};
+
+const getSocialUrl = (item: { platform?: string; url?: string; icon?: string }) => {
+  const p = (item.platform || '').toLowerCase();
+  const i = (item.icon || '').toLowerCase();
+  const u = (item.url || '').toLowerCase();
+  if (p.includes('facebook') || i.includes('facebook') || p.includes('fb') || u.includes('facebook.com')) {
+    return 'https://www.facebook.com/DynaToursIndia/';
+  }
+  if (p.includes('insta') || i.includes('insta') || u.includes('instagram.com')) {
+    return 'https://www.instagram.com/dynatours/';
+  }
+  if (p.includes('twitter') || p.includes('x') || i.includes('twitter') || i.includes('x') || u.includes('twitter.com') || u.includes('x.com')) {
+    return 'https://x.com/Dynatoursindia';
+  }
+  if (p.includes('youtube') || i.includes('youtube') || u.includes('youtube.com') || u.includes('youtu.be')) {
+    return 'https://www.youtube.com/@DYNA-TOURS-INDIA';
+  }
+  if (p.includes('linkedin') || i.includes('linkedin') || u.includes('linkedin.com')) {
+    return 'https://www.linkedin.com/company/dyna-tours/';
+  }
+  return item.url || '#';
 };
 
 export default async function ContactUsPage() {
@@ -114,13 +143,20 @@ export default async function ContactUsPage() {
 
       {/* 1. Hero Banner */}
       <section 
-        className={styles.heroSection}
+        className={`${styles.heroSection} responsive-hero-banner`}
         style={{ backgroundImage: `url(${(!data.hero_bg_image || data.hero_bg_image.includes('unsplash.com')) ? '/images/contact_banner.jpg' : data.hero_bg_image})` }}
       >
-        <div className={styles.heroOverlay} />
+        <img
+          src={(!data.hero_bg_image || data.hero_bg_image.includes('unsplash.com')) ? '/images/contact_banner.jpg' : data.hero_bg_image}
+          alt={data.hero_title || 'Contact Us'}
+          className="mobile-hero-banner-img"
+        />
+        <div className={`${styles.heroOverlay} responsive-hero-overlay`} />
         
-        <div className={styles.heroContent}>
-          <h1 className={styles.heroTitle}>{data.hero_title}</h1>
+        <div className={`${styles.heroContent} responsive-hero-content`}>
+          <h1 className={styles.heroTitle}>
+            <span>{data.hero_title || 'Contact Us'}</span>
+          </h1>
           <p className={styles.heroSubtitle}>{data.hero_subtitle}</p>
           
           <div className={styles.heroActions}>
@@ -129,7 +165,17 @@ export default async function ContactUsPage() {
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
             {data.hero_cta_secondary_text && (
-              <a href={data.hero_cta_secondary_url || 'tel:+919746470555'} className={styles.btnSecondary}>
+              <a 
+                href={
+                  data.hero_cta_secondary_text.toLowerCase().includes('call') || !data.hero_cta_secondary_url || data.hero_cta_secondary_url.includes('9846665005')
+                    ? 'tel:+919746470555' 
+                    : data.hero_cta_secondary_url
+                } 
+                className={styles.btnSecondary}
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94m-1 7.98v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
                 {data.hero_cta_secondary_text}
               </a>
             )}
@@ -144,7 +190,7 @@ export default async function ContactUsPage() {
 
       {/* 2. Enquiry Section (Brand Card with Header + Form + Connect With Us) */}
       <section id="enquiry-form" className={styles.enquirySection}>
-        <div className={styles.container} style={{ maxWidth: '900px' }}>
+        <div className={styles.container} style={{ maxWidth: '900px', width: '100%', boxSizing: 'border-box' }}>
           <div className={styles.brandCard}>
             <div className={styles.brandPattern} />
             
@@ -167,14 +213,14 @@ export default async function ContactUsPage() {
                 {data.social_links?.map((s, idx) => (
                   <a 
                     key={idx} 
-                    href={s.url} 
+                    href={getSocialUrl(s)} 
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className={styles.socialBtn}
                     title={s.platform}
                     aria-label={s.platform}
                   >
-                    {renderIcon(s.icon || 'Instagram')}
+                    {renderIcon(s.icon || s.platform || 'Instagram')}
                   </a>
                 ))}
               </div>
@@ -213,14 +259,38 @@ export default async function ContactUsPage() {
               </div>
               <h3 className={styles.infoTitle}>Call Us</h3>
               <div className={styles.phoneList}>
-                {data.phone_numbers?.map((p, idx) => (
-                  <div key={idx} style={{ marginBottom: '0.25rem' }}>
-                    <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: '#64748b', fontWeight: 600 }}>{p.label}</div>
-                    <a href={`tel:${p.number.replace(/\s+/g, '')}`} className={styles.phoneLink}>
-                      {p.number}
-                    </a>
-                  </div>
-                ))}
+                {data.phone_numbers?.map((p, idx) => {
+                  const isWhatsApp = p.label.toLowerCase().includes('whatsapp');
+                  const cleanNumber = p.number.replace(/[^0-9]/g, '');
+                  const href = isWhatsApp 
+                    ? `https://wa.me/${cleanNumber}` 
+                    : `tel:${p.number.replace(/\s+/g, '')}`;
+
+                  return (
+                    <div key={idx} style={{ marginBottom: '0.35rem' }}>
+                      <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: '#64748b', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                        {isWhatsApp && (
+                          <svg viewBox="0 0 24 24" width="13" height="13" fill="#25D366" style={{ flexShrink: 0 }}>
+                            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.04 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.36 7.34 9.09 7.4 8.87 7.65C8.65 7.89 8.02 8.48 8.02 9.7C8.02 10.92 8.91 12.09 9.03 12.26C9.15 12.43 10.79 14.95 13.3 16.03C13.89 16.29 14.36 16.44 14.72 16.56C15.31 16.75 15.85 16.72 16.28 16.66C16.75 16.59 17.74 16.06 17.94 15.48C18.15 14.9 18.15 14.41 18.09 14.3C18.03 14.2 17.86 14.13 17.6 14C17.35 13.88 16.1 13.27 15.87 13.18C15.64 13.1 15.48 13.06 15.31 13.3C15.15 13.55 14.67 14.13 14.53 14.3C14.38 14.46 14.24 14.48 13.99 14.36C13.74 14.24 12.93 13.97 11.97 13.12C11.23 12.45 10.72 11.63 10.58 11.38C10.43 11.14 10.56 11 10.69 10.88C10.8 10.77 10.94 10.59 11.06 10.44C11.19 10.3 11.23 10.19 11.31 10.02C11.39 9.86 11.35 9.71 11.29 9.59C11.23 9.47 10.74 8.27 10.54 7.78C10.34 7.29 10.14 7.36 9.98 7.35C9.83 7.34 9.68 7.34 9.53 7.34Z"/>
+                          </svg>
+                        )}
+                        {p.label}
+                      </div>
+                      <a 
+                        href={href} 
+                        className={styles.phoneLink}
+                        {...(isWhatsApp ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      >
+                        {p.number}
+                        {isWhatsApp && (
+                          <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#16a34a', marginLeft: '4px' }}>
+                            (WhatsApp)
+                          </span>
+                        )}
+                      </a>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -279,12 +349,15 @@ export default async function ContactUsPage() {
 
           <div className={styles.mapWrapper}>
             <iframe 
-              src={data.map_embed_url}
+              src={
+                data.map_embed_url ||
+                'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3936.3!2d76.5347182!3d9.4557682!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b062608b965cfd7%3A0xb09f2d678d6e23e2!2sDyna%20Tours%20India!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin'
+              }
               className={styles.mapIframe}
               allowFullScreen={true}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Dyna Tours India Changanassery Map"
+              title="Dyna Tours India Location Map"
             />
           </div>
         </div>

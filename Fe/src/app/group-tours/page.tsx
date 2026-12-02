@@ -175,17 +175,19 @@ function GroupToursContent() {
       
       {/* 1. Hero Section */}
       <section 
-        className={styles.hero} 
+        className={`${styles.hero} responsive-hero-banner`} 
         style={{ backgroundImage: `url('${getImageUrl((!pageData?.banner_image || pageData.banner_image.includes('unsplash.com')) ? defaultBanner : pageData.banner_image)}')` }}
       >
-        <div className={styles.heroOverlay} />
-        <div className={styles.heroContent}>
-          <div className={styles.breadcrumb}>
-            <Link href="/">Home</Link>
-            <span>›</span>
-            <span>Group Tours</span>
-          </div>
-          <h1 className={styles.heroTitle}>{pageData?.title || 'Group Tours'}</h1>
+        <img
+          src={getImageUrl((!pageData?.banner_image || pageData.banner_image.includes('unsplash.com')) ? defaultBanner : pageData.banner_image)}
+          alt="Group Tours"
+          className="mobile-hero-banner-img"
+        />
+        <div className={`${styles.heroOverlay} responsive-hero-overlay`} />
+        <div className={`${styles.heroContent} responsive-hero-content has-overlap-below`}>
+          <h1 className={styles.heroTitle}>
+            Group Tours
+          </h1>
           <p className={styles.heroTagline}>{pageData?.tagline || 'Travel together. Experience more. Handpicked group tours to the world’s most amazing destinations.'}</p>
         </div>
       </section>
@@ -254,10 +256,10 @@ function GroupToursContent() {
                 </p>
                 {isOverviewExpanded && (
                   <>
-                    <p style={{ marginTop: '1rem' }}>
+                    <p>
                       Our specialized Group Tour Packages accommodate diverse interests, perfect whether you're setting out with family, friends, or colleagues.
                     </p>
-                    <p style={{ marginTop: '1rem' }}>
+                    <p>
                       Well-planned itineraries and supervised tours at their core, these adventures celebrate togetherness while creating lasting memories.
                     </p>
                   </>
@@ -395,25 +397,23 @@ function GroupToursContent() {
       {/* 5. Upcoming Group Departures Banner */}
       {!loading && upcomingTour && (
         <section className={styles.upcomingBannerSection}>
-          <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+          <div style={{ textAlign: "center", marginBottom: "1.5rem" }}>
             <span className={styles.upcomingTag}>UPCOMING GROUP DEPARTURES</span>
           </div>
-
           <div className={styles.upcomingCard}>
             <div 
               className={styles.upcomingCardBg} 
-              style={{ backgroundImage: `url('${getImageUrl(upcomingTour.image || defaultBanner)}')` }}
+              style={{ backgroundImage: `url('${getImageUrl(upcomingTour.image || defaultBanner)}')` }} 
             />
             <div className={styles.upcomingContent}>
               <div className={styles.upcomingLeft}>
                 <div className={styles.upcomingTitleBadge}>
-                  {upcomingTour.destination.split('•')[0].split(',')[0].trim()}
+                  {upcomingTour.destination ? upcomingTour.destination.split('•')[0].split(',')[0].trim() : 'Group Tour'}
                 </div>
                 <h3 className={styles.upcomingHeading}>
                   {upcomingTour.duration ? `${upcomingTour.duration.toUpperCase()} GROUP TOUR` : 'GROUP TOUR'}
                 </h3>
                 <p className={styles.upcomingSub}>{upcomingTour.name}</p>
-                
                 <div className={styles.upcomingFeatures}>
                   <span>🏨 Premium Hotels</span>
                   <span>🍛 Curated Meals</span>
@@ -434,15 +434,24 @@ function GroupToursContent() {
                 <span className={`${styles.statusBadgeUpcoming} ${getStatusClass(upcomingTour.status)}`}>
                   {upcomingTour.status.toUpperCase()}
                 </span>
-                
                 <div className={styles.priceBlock}>
-                  <span style={{ fontSize: '0.8rem', opacity: 0.8 }}>STARTING FROM</span>
-                  <div className={styles.bigPrice}>
-                    ₹{Number(upcomingTour.starting_price).toLocaleString('en-IN')}/-
-                  </div>
-                  <span style={{ fontSize: '0.75rem', opacity: 0.8 }}>PER PERSON</span>
+                  {Number(upcomingTour.starting_price) > 0 ? (
+                    <>
+                      <span style={{ fontSize: "0.8rem", opacity: 0.8 }}>STARTING FROM</span>
+                      <div className={styles.bigPrice}>
+                        ₹{Number(upcomingTour.starting_price).toLocaleString("en-IN")}/-
+                      </div>
+                      <span style={{ fontSize: "0.75rem", opacity: 0.8 }}>PER PERSON</span>
+                    </>
+                  ) : (
+                    <>
+                      <span style={{ fontSize: "0.8rem", opacity: 0.8 }}>PRICE</span>
+                      <div className={styles.bigPrice} style={{ fontSize: "1.45rem", color: "#60a5fa", margin: "0.35rem 0" }}>
+                        On Request
+                      </div>
+                    </>
+                  )}
                 </div>
-
                 <Link href={`/group-tours/${upcomingTour.url_slug || upcomingTour.id}`} className={styles.btnUpcomingDetails}>
                   View Details
                 </Link>

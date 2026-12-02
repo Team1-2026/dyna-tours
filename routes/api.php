@@ -24,6 +24,7 @@ use App\Http\Controllers\API\CruisePageController;
 use App\Http\Controllers\API\VisaPageController;
 use App\Http\Controllers\API\HomePageController;
 use App\Http\Controllers\API\TourPackageController;
+use App\Http\Controllers\API\NewsletterController;
 
 use App\Http\Controllers\API\ImageUploadController;
 
@@ -90,6 +91,7 @@ Route::get('/hotels/{id}', [HotelController::class, 'show']);
 Route::get('/facilities', [FacilityController::class, 'index']);
 
 Route::post('/enquiries', [EnquiryController::class, 'store']);
+Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe']);
 
 Route::post('/chat/start', [PublicChatController::class, 'start']);
 Route::post('/chat/continue', [PublicChatController::class, 'continue']);
@@ -173,4 +175,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Visa Page Admin Routes
     Route::post('/visa-page', [VisaPageController::class, 'update']);
     Route::put('/visa-page', [VisaPageController::class, 'update']);
+
+    // Newsletter Subscribers Admin Route
+    Route::get('/newsletter/subscribers', [NewsletterController::class, 'index']);
 });

@@ -200,11 +200,16 @@ export default function GroupTourDetailsPage({ params }: PageProps) {
     <div className={styles.pageWrapper}>
       {/* Hero Banner */}
       <section 
-        className={styles.heroSection}
+        className={`${styles.heroSection} responsive-hero-banner`}
         style={{ backgroundImage: `url('${getImageUrl(tour?.banner_image || tour?.image || '/images/group_tours_banner.jpg')}')` }}
       >
-        <div className={styles.heroOverlay} />
-        <div className="container">
+        <img
+          src={getImageUrl(tour?.banner_image || tour?.image || '/images/group_tours_banner.jpg')}
+          alt={tour?.banner_title || tour?.name || 'Group Tour'}
+          className="mobile-hero-banner-img"
+        />
+        <div className={`${styles.heroOverlay} responsive-hero-overlay`} />
+        <div className="container responsive-hero-content">
           <div className={styles.heroContent}>
             <div className={styles.breadcrumb}>
               <Link href="/">Home</Link>
@@ -429,7 +434,7 @@ export default function GroupTourDetailsPage({ params }: PageProps) {
                               onClick={() => toggleDay(item.day)}
                             >
                               <div className={styles.dayBadgeTitle}>
-                                <span className={styles.dayBadge}>Day {item.day}</span>
+                                <span className={styles.dayBadge}>Day {String(item.day).replace(/^day\s*/i, '')}</span>
                                 <h3 className={styles.dayTitle}>{item.title}</h3>
                               </div>
                               <span style={{ fontSize: '1.25rem', color: '#64748b', fontWeight: 800 }}>
@@ -457,7 +462,10 @@ export default function GroupTourDetailsPage({ params }: PageProps) {
                                     <div className={styles.itinerarySubHeader}>Highlights</div>
                                     <ul className={styles.placesList}>
                                       {item.highlights.map((h, idx) => (
-                                        <li key={idx} className={styles.placeChip}>✨ {h}</li>
+                                        <li key={idx} className={styles.placeChip}>
+                                          <span style={{ width: '6px', height: '6px', minWidth: '6px', minHeight: '6px', borderRadius: '50%', backgroundColor: 'var(--color-primary-red, #dc2626)', display: 'inline-block', marginRight: '6px', verticalAlign: 'middle' }} />
+                                          {h}
+                                        </li>
                                       ))}
                                     </ul>
                                   </div>

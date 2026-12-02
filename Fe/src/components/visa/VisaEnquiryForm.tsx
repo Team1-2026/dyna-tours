@@ -75,7 +75,7 @@ export default function VisaEnquiryForm({ destinations, preselectedCountry = '',
   };
 
   return (
-    <div className={styles.enquiryWrapper} id="enquiry" style={{ marginTop: '2rem' }}>
+    <div className={`${styles.enquiryWrapper} ${className || ''}`}>
       <div className={styles.enquiryText}>
         <span className="section-subtitle">Response within 24 hours</span>
         <h2 className="section-title">Start Your Visa Enquiry</h2>
@@ -83,7 +83,7 @@ export default function VisaEnquiryForm({ destinations, preselectedCountry = '',
           Tell us where you're planning to go and we'll guide you through the process. Our visa experts will review your request and get back to you with the specific requirements and next steps.
         </p>
         <div className={styles.secureBadge}>
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" style={{ flexShrink: 0 }}>
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           </svg>
           <span>Your information is secure and will only be used for visa assistance.</span>
@@ -106,25 +106,40 @@ export default function VisaEnquiryForm({ destinations, preselectedCountry = '',
         ) : (
           <form onSubmit={handleSubmit} className={styles.formGrid}>
             <div className={styles.inputGroupFull}>
-              <label htmlFor="fullName">Full Name</label>
+              <label htmlFor="fullName">Full Name <span className="required-star">*</span></label>
               <input type="text" id="fullName" name="fullName" value={formData.fullName} onChange={handleChange} required placeholder="Enter your full name" />
             </div>
 
             <div className={styles.inputGroupFull}>
               <label htmlFor="mobileNumber">Mobile Number <span className="required-star">*</span></label>
-              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', width: '100%' }}>
-                <CountryCodeSelect value={countryCode} onChange={setCountryCode} style={{ flexShrink: 0 }} />
-                <input type="tel" id="mobileNumber" name="mobileNumber" value={formData.mobileNumber} onChange={handleChange} required placeholder="Enter mobile number" style={{ flex: 1, minWidth: 0 }} />
+              <div className={styles.phoneInputRow}>
+                <CountryCodeSelect 
+                  value={countryCode} 
+                  onChange={setCountryCode} 
+                  className={styles.countryCodeSelect} 
+                  style={{ height: '48px', minHeight: '48px' }}
+                />
+                <input 
+                  type="tel" 
+                  id="mobileNumber" 
+                  name="mobileNumber" 
+                  value={formData.mobileNumber} 
+                  onChange={handleChange} 
+                  required 
+                  placeholder="Enter mobile number" 
+                  className={styles.phoneInput} 
+                  style={{ height: '48px', minHeight: '48px' }}
+                />
               </div>
             </div>
 
             <div className={styles.inputGroupFull}>
-              <label htmlFor="emailAddress">Email Address</label>
+              <label htmlFor="emailAddress">Email Address <span className="required-star">*</span></label>
               <input type="email" id="emailAddress" name="emailAddress" value={formData.emailAddress} onChange={handleChange} required placeholder="Enter your email address" />
             </div>
 
             <div className={styles.inputGroupHalf}>
-              <label htmlFor="destinationCountry">Destination Country</label>
+              <label htmlFor="destinationCountry">Destination Country <span className="required-star">*</span></label>
               <select id="destinationCountry" name="destinationCountry" value={formData.destinationCountry} onChange={handleChange} required>
                 <option value="" disabled>Select destination country</option>
                 {destinations.map(d => (
@@ -135,7 +150,7 @@ export default function VisaEnquiryForm({ destinations, preselectedCountry = '',
             </div>
 
             <div className={styles.inputGroupHalf}>
-              <label htmlFor="visaType">Visa Type</label>
+              <label htmlFor="visaType">Visa Type <span className="required-star">*</span></label>
               <select id="visaType" name="visaType" value={formData.visaType} onChange={handleChange} required>
                 <option value="" disabled>Choose visa type</option>
                 <option value="Tourist">Tourist Visa</option>
@@ -145,19 +160,20 @@ export default function VisaEnquiryForm({ destinations, preselectedCountry = '',
             </div>
 
             <div className={styles.inputGroupFull}>
-              <label htmlFor="travelDate">Tentative Travel Date</label>
+              <label htmlFor="travelDate">Tentative Travel Date <span className="required-star">*</span></label>
               <DatePicker 
                 id="travelDate" 
                 name="travelDate" 
                 value={formData.travelDate} 
                 onChange={handleChange} 
                 required 
+                triggerStyle={{ height: '48px', minHeight: '48px' }}
               />
             </div>
 
             <div className={styles.inputGroupFull}>
               <label htmlFor="message">Message (Optional)</label>
-              <textarea id="message" name="message" value={formData.message} onChange={handleChange} rows={4} placeholder="Any specific requirements or questions?"></textarea>
+              <textarea id="message" name="message" value={formData.message} onChange={handleChange} rows={3} placeholder="Any specific requirements or questions?"></textarea>
             </div>
 
             {submitStatus === 'error' && (
@@ -168,7 +184,7 @@ export default function VisaEnquiryForm({ destinations, preselectedCountry = '',
 
             <div className={styles.inputGroupFull}>
               <button type="submit" className={`btn btn-primary btn-full ${styles.submitBtn}`} disabled={isSubmitting}>
-                {isSubmitting ? 'Submitting...' : 'Submit Enquiry'}
+                {isSubmitting ? 'Submitting...' : 'Submit Visa Enquiry'}
               </button>
             </div>
           </form>

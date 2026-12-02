@@ -34,6 +34,7 @@ import { TrendingPackages } from '@/components/home/TrendingPackages';
 import { PopularDestinations } from '@/components/home/PopularDestinations';
 import { ThemePackages } from '@/components/home/ThemePackages';
 import { VisaServicesSection } from '@/components/home/VisaServicesSection';
+import { emojiToCountryCode, countryNameToCode, getVisaFlagUrl } from '@/components/visa/VisaFlag';
 import { FeaturedHotelsSection } from '@/components/home/FeaturedHotelsSection';
 import { AboutSection } from '@/components/home/AboutSection';
 import { LatestBlogs } from '@/components/home/LatestBlogs';
@@ -78,21 +79,45 @@ export default function Home() {
         const hotelData = await api.getHotels({ featured: true }).catch(() => []);
         if (isMounted && hotelData && hotelData.length > 0) {
           setFeaturedHotels(hotelData);
+        } else {
+          const allHotelData = await api.getHotels().catch(() => []);
+          if (isMounted && allHotelData && allHotelData.length > 0) {
+            setFeaturedHotels(allHotelData);
+          }
         }
 
         // Fetch Visas
         const visaData = await api.getVisas().catch(() => []);
         if (isMounted && visaData && visaData.length > 0) {
-          const formattedVisas: VisaCountryCard[] = visaData.map((v: any) => ({
-            id: String(v.id || v.country),
-            country: v.country || v.name,
-            code: v.code || 'GL',
-            flagUrl: v.flag_url || v.flagUrl || `https://flagcdn.com/w160/${(v.code || 'in').toLowerCase()}.png`,
-            visaType: v.visa_type || v.visaType || 'Tourist Visa',
-            processingTime: v.processing_time || v.processingTime || '3-5 Days',
-            startingPrice: v.price ? `₹${v.price}` : '₹3,499',
-            popular: Boolean(v.popular),
-          }));
+          const formattedVisas: VisaCountryCard[] = visaData.map((v: any) => {
+            const countryLabel = v.country || v.name || '';
+            const explicitCode = v.code && v.code !== 'GL' ? String(v.code).trim() : '';
+            const resolvedCode = (
+              explicitCode ||
+              emojiToCountryCode(v.flag) ||
+              countryNameToCode(countryLabel) ||
+              countryNameToCode(v.id) ||
+              'UN'
+            ).toUpperCase();
+            const resolvedFlagUrl =
+              v.flag_url ||
+              v.flagUrl ||
+              getVisaFlagUrl(v.flag || (resolvedCode !== 'UN' ? resolvedCode : undefined), countryLabel || v.id);
+
+            return {
+              id: String(v.id || countryLabel),
+              country: countryLabel,
+              code: resolvedCode,
+              flag: v.flag,
+              flagUrl: resolvedFlagUrl,
+              visaType: v.visa_type || v.visaType || (v.type === 'e-visa' ? 'e-Visa' : 'Tourist Visa'),
+              processingTime: v.processing_time || v.processingTime || '3-5 Days',
+              startingPrice: v.price ? `₹${v.price}` : '',
+              showPrice: v.show_price !== undefined ? Boolean(v.show_price) : true,
+              popular: Boolean(v.popular),
+              urlSlug: v.url_slug || undefined,
+            };
+          });
           setVisaCountries(formattedVisas);
         }
 
@@ -173,7 +198,7 @@ export default function Home() {
         yearsExperience={aboutData?.years_experience}
       />
 
-      {/* 10. Latest Blogs & Travel Guides */}
+      {/* 10. Visit Our Blog CTA Banner */}
       <LatestBlogs blogs={blogs} />
 
       {/* 11. Testimonials Slider */}

@@ -87,7 +87,7 @@ export default async function CountryVisaPage({ params }: CountryVisaPageProps) 
   };
 
   return (
-    <main>
+    <div className={styles.pageContainer}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -251,6 +251,6 @@ export default async function CountryVisaPage({ params }: CountryVisaPageProps) 
           />
         </div>
       </section>
-    </main>
+    </div>
   );
 }

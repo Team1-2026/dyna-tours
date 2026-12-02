@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './Footer.module.css';
-import { contactPageApi, api } from '@/lib/api';
+import { contactPageApi, api, newsletterApi } from '@/lib/api';
 
 const DEFAULT_POPULAR_DESTINATIONS = [
   { name: 'Kerala', path: '/destinations/kerala' },
@@ -19,11 +19,13 @@ const DEFAULT_POPULAR_DESTINATIONS = [
 
 export default function Footer() {
   const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
+  const [subscribing, setSubscribing] = useState(false);
+  const [subscribeMessage, setSubscribeMessage] = useState<string | null>(null);
+  const [subscribeError, setSubscribeError] = useState<string | null>(null);
   const [phone, setPhone] = useState('+91 97464 70555');
   const [contactEmail, setContactEmail] = useState('info@dynatoursindia.com');
   const [address, setAddress] = useState('First Floor, Marks Square Building, M C Road, Changanassery, Kerala – 686103');
-  const [mapsUrl, setMapsUrl] = useState('https://maps.google.com/?q=Dyna+Tours+India+Changanassery');
+  const [mapsUrl, setMapsUrl] = useState('https://www.google.com/maps/place/Dyna+Tours+India/@9.4557682,76.5347182,965m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3b062608b965cfd7:0xb09f2d678d6e23e2!8m2!3d9.4557682!4d76.5347182!16s%2Fg%2F1wn322kq?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D');
   const [popularDestinations, setPopularDestinations] = useState<{ name: string; path: string }[]>(DEFAULT_POPULAR_DESTINATIONS);
 
   const pathname = usePathname();
@@ -106,12 +108,33 @@ export default function Footer() {
     return null;
   }
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
-      setSubscribed(true);
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || subscribing) return;
+
+    setSubscribing(true);
+    setSubscribeMessage(null);
+    setSubscribeError(null);
+
+    try {
+      const res = await newsletterApi.subscribe(trimmedEmail);
+      if (res.already_subscribed) {
+        setSubscribeMessage(res.message || 'This email is already subscribed to our newsletter.');
+      } else if (res.email_sent === false) {
+        setSubscribeError(res.message || 'Subscribed, though our mail server could not deliver the confirmation email right now.');
+      } else {
+        setSubscribeMessage(res.message || 'Successfully subscribed! Check your inbox soon.');
+      }
       setEmail('');
-      setTimeout(() => setSubscribed(false), 5000); // clear message after 5s
+      setTimeout(() => {
+        setSubscribeMessage(null);
+        setSubscribeError(null);
+      }, 6000);
+    } catch (err: any) {
+      setSubscribeError(err?.message || 'Could not subscribe right now. Please try again.');
+    } finally {
+      setSubscribing(false);
     }
   };
 
@@ -172,7 +195,6 @@ export default function Footer() {
             <li><Link href="/contact-us">Contact Us</Link></li>
             <li><Link href="/holidays">All Tour Packages</Link></li>
             <li><a href="https://dynatours.blogspot.com/" target="_blank" rel="noopener noreferrer">Travel Blog</a></li>
-            {/* <li><Link href="/dashboard">Track My Booking</Link></li> */}
             <li><Link href="/visa">Visa</Link></li>
             <li><Link href="/about#services">Why Choose Us</Link></li>
             <li>
@@ -192,7 +214,7 @@ export default function Footer() {
                 Client Reviews
               </Link>
             </li>
-            <li><Link href="/#faq">FAQs & Help</Link></li>
+            <li><Link href="/faqs">FAQs & Help</Link></li>
           </ul>
         </div>
 
@@ -209,15 +231,21 @@ export default function Footer() {
               className={styles.newsletterInput}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              disabled={subscribing}
               required
             />
-            <button type="submit" className="btn btn-primary btn-sm">
-              Subscribe
+            <button type="submit" className="btn btn-primary btn-sm" disabled={subscribing}>
+              {subscribing ? 'Subscribing...' : 'Subscribe'}
             </button>
           </form>
-          {subscribed && (
+          {subscribeMessage && (
             <p className={styles.successMessage}>
-              ✓ Successfully subscribed! Check your inbox soon.
+              ✓ {subscribeMessage}
+            </p>
+          )}
+          {subscribeError && (
+            <p className={styles.errorMessage}>
+              {subscribeError}
             </p>
           )}
         </div>
@@ -231,7 +259,7 @@ export default function Footer() {
           </p>
           <div className={styles.bottomLinks}>
             <Link href="/privacy-policy">Privacy Policy</Link>
-            <Link href="/terms-of-service">Terms of Service</Link>
+            <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
           </div>
         </div>
       </div>

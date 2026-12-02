@@ -6,6 +6,7 @@ import CountryCodeSelect from '@/components/CountryCodeSelect';
 import { isValidPhone, validatePhoneByCountry } from '@/lib/phoneValidation';
 import { getTodayDateString } from '@/lib/dateUtils';
 import DatePicker from '@/components/DatePicker';
+import styles from './HolidayEnquiryForm.module.css';
 
 export default function HolidayEnquiryForm({ categoryName }: { categoryName: string }) {
   const [countryCode, setCountryCode] = useState('+91');
@@ -70,44 +71,180 @@ export default function HolidayEnquiryForm({ categoryName }: { categoryName: str
 
   if (success) {
     return (
-      <div style={{ textAlign: 'center', padding: '2rem' }}>
-        <h4 style={{ color: 'var(--color-primary-green)', marginBottom: '1rem' }}>✓ Enquiry Submitted!</h4>
-        <p>Thank you for reaching out. Our travel experts will get back to you with a customized quote soon.</p>
-        <button type="button" className="btn btn-outline" onClick={() => setSuccess(false)} style={{ marginTop: '1rem' }}>Submit Another Enquiry</button>
+      <div className={styles.successBox}>
+        <div className={styles.successIconBadge}>✓</div>
+        <h4 className={styles.successTitle}>Enquiry Submitted Successfully!</h4>
+        <p className={styles.successText}>
+          Thank you for reaching out to Dyna Tours. Our travel specialists will review your preferences and get in touch with a customized itinerary and pricing.
+        </p>
+        <button 
+          type="button" 
+          className={styles.resetBtn} 
+          onClick={() => setSuccess(false)}
+        >
+          Submit Another Enquiry
+        </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      {error && <div style={{ color: 'red', fontSize: '0.9rem' }}>{error}</div>}
-      <input required type="text" name="name" value={formData.name} onChange={handleChange} placeholder="Your Name" style={{ padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', width: '100%', outline: 'none' }} />
-      <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', width: '100%' }}>
-        <CountryCodeSelect value={countryCode} onChange={setCountryCode} style={{ flexShrink: 0 }} />
-        <input required type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="Phone No:" style={{ padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', width: '100%', outline: 'none', flex: 1, minWidth: 0 }} />
-      </div>
-      <input required type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Email Address" style={{ padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', width: '100%', outline: 'none' }} />
-      
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.85rem' }}>
-        <div>
-          <label style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-text-secondary)', display: 'block', marginBottom: '0.25rem' }}>Travel Date</label>
-          <DatePicker required name="travel_date" value={formData.travel_date} onChange={handleChange} />
+    <form onSubmit={handleSubmit} className={styles.form}>
+      {error && (
+        <div className={styles.errorMessage}>
+          ⚠️ {error}
         </div>
-        <div>
-          <label style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-text-secondary)', display: 'block', marginBottom: '0.25rem' }}>No: of Guests</label>
-          <input required type="number" name="num_people" min="1" value={formData.num_people} onChange={handleChange} placeholder="No: of Guests" style={{ padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', width: '100%', outline: 'none' }} />
+      )}
+
+      {/* Full Name */}
+      <div className={styles.inputGroup}>
+        <label className={styles.label}>
+          Full Name <span className={styles.requiredStar}>*</span>
+        </label>
+        <input 
+          required 
+          type="text" 
+          name="name" 
+          value={formData.name} 
+          onChange={handleChange} 
+          placeholder="e.g. Rahul Sharma" 
+          className={styles.input} 
+        />
+      </div>
+
+      {/* Phone Number */}
+      <div className={styles.inputGroup}>
+        <label className={styles.label}>
+          Phone Number <span className={styles.requiredStar}>*</span>
+        </label>
+        <div className={styles.phoneRow}>
+          <CountryCodeSelect 
+            value={countryCode} 
+            onChange={setCountryCode} 
+            className={styles.countrySelect} 
+          />
+          <input 
+            required 
+            type="tel" 
+            name="phone" 
+            value={formData.phone} 
+            onChange={handleChange} 
+            placeholder="Mobile number" 
+            className={`${styles.input} ${styles.phoneInput}`} 
+          />
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.85rem' }}>
-        <input type="number" name="num_children" value={formData.num_children} onChange={handleChange} min="0" placeholder="No: of Child" style={{ padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', width: '100%', outline: 'none' }} />
-        <input type="text" name="children_ages" value={formData.children_ages} onChange={handleChange} placeholder="Children Ages (e.g. 5, 8)" style={{ padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', width: '100%', outline: 'none' }} />
+      {/* Email Address */}
+      <div className={styles.inputGroup}>
+        <label className={styles.label}>
+          Email Address <span className={styles.requiredStar}>*</span>
+        </label>
+        <input 
+          required 
+          type="email" 
+          name="email" 
+          value={formData.email} 
+          onChange={handleChange} 
+          placeholder="name@example.com" 
+          className={styles.input} 
+        />
+      </div>
+      
+      {/* Travel Date & Guests */}
+      <div className={styles.inputRow}>
+        <div className={styles.inputGroup}>
+          <label className={styles.label}>
+            Travel Date <span className={styles.requiredStar}>*</span>
+          </label>
+          <DatePicker 
+            required 
+            name="travel_date" 
+            value={formData.travel_date} 
+            onChange={handleChange}
+            triggerStyle={{
+              height: '48px',
+              border: '1.5px solid #cbd5e1',
+              borderRadius: '8px',
+              padding: '0 0.95rem',
+              fontSize: '0.95rem',
+              fontFamily: 'var(--font-manrope), sans-serif',
+              color: '#0f172a',
+              backgroundColor: '#f8fafc',
+              fontWeight: 500
+            }}
+          />
+        </div>
+        <div className={styles.inputGroup}>
+          <label className={styles.label}>
+            No: of Guests <span className={styles.requiredStar}>*</span>
+          </label>
+          <input 
+            required 
+            type="number" 
+            name="num_people" 
+            min="1" 
+            value={formData.num_people} 
+            onChange={handleChange} 
+            placeholder="2" 
+            className={styles.input} 
+          />
+        </div>
       </div>
 
-      <textarea required name="message" value={formData.message} onChange={handleChange} placeholder="Message / Travel Plans..." rows={3} style={{ padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', width: '100%', outline: 'none', resize: 'vertical' }}></textarea>
+      {/* Children & Ages */}
+      <div className={styles.inputRow}>
+        <div className={styles.inputGroup}>
+          <label className={styles.label}>
+            Children <span style={{ color: '#94a3b8', fontWeight: 500 }}>(Optional)</span>
+          </label>
+          <input 
+            type="number" 
+            name="num_children" 
+            value={formData.num_children} 
+            onChange={handleChange} 
+            min="0" 
+            placeholder="0" 
+            className={styles.input} 
+          />
+        </div>
+        <div className={styles.inputGroup}>
+          <label className={styles.label}>
+            Children Ages <span style={{ color: '#94a3b8', fontWeight: 500 }}>(Optional)</span>
+          </label>
+          <input 
+            type="text" 
+            name="children_ages" 
+            value={formData.children_ages} 
+            onChange={handleChange} 
+            placeholder="e.g. 5, 8" 
+            className={styles.input} 
+          />
+        </div>
+      </div>
+
+      {/* Message */}
+      <div className={styles.inputGroup}>
+        <label className={styles.label}>
+          Travel Plans &amp; Preferences <span className={styles.requiredStar}>*</span>
+        </label>
+        <textarea 
+          required 
+          name="message" 
+          value={formData.message} 
+          onChange={handleChange} 
+          placeholder="Tell us about destinations, budget, duration, or any special requests..." 
+          rows={3} 
+          className={styles.textarea}
+        />
+      </div>
       
-      <button type="submit" disabled={submitting} className="btn btn-primary btn-full" style={{ marginTop: '0.5rem' }}>
-        {submitting ? 'Submitting...' : 'Submit Enquiry'}
+      <button 
+        type="submit" 
+        disabled={submitting} 
+        className={styles.submitBtn}
+      >
+        {submitting ? 'Submitting Enquiry...' : 'Submit Holiday Enquiry'}
       </button>
     </form>
   );

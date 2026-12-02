@@ -7,6 +7,7 @@ import CountryCodeSelect from '@/components/CountryCodeSelect';
 import { validatePhoneByCountry } from '@/lib/phoneValidation';
 import { getTodayDateString } from '@/lib/dateUtils';
 import DatePicker from '@/components/DatePicker';
+import ImageZoomModal from '@/components/ImageZoomModal';
 import styles from './cruiseDetail.module.css';
 
 interface Props {
@@ -21,6 +22,30 @@ export default function CruiseDetailClient({ cruise, relatedCruises }: Props) {
 
   const [openDay, setOpenDay] = useState<number | null>(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [isZoomOpen, setIsZoomOpen] = useState(false);
+  const [zoomedIndex, setZoomedIndex] = useState(0);
+
+  // Process Gallery Images with fallbacks
+  const defaultGallery = [
+    '/images/cruise_banner.jpg',
+    '/images/cruise_overview.jpg',
+    'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=800&q=80',
+  ];
+
+  const rawGallery: string[] = Array.isArray(cruise.gallery)
+    ? cruise.gallery
+    : (typeof cruise.gallery === 'string'
+      ? (() => { try { const p = JSON.parse(cruise.gallery); return Array.isArray(p) ? p : [cruise.gallery]; } catch { return [cruise.gallery]; } })()
+      : []);
+
+  const cleanGallery = rawGallery
+    .filter((url: string) => url && typeof url === 'string' && !url.includes('1548574505'))
+    .map((url: string) => getImageUrl(url));
+
+  const displayGallery = cleanGallery.length > 0
+    ? Array.from(new Set([...cleanGallery, ...defaultGallery])).slice(0, 4)
+    : defaultGallery;
 
   // Enquiry Form State
   const [countryCode, setCountryCode] = useState('+91');
@@ -82,15 +107,20 @@ export default function CruiseDetailClient({ cruise, relatedCruises }: Props) {
     <div className={styles.pageContainer}>
       {/* 1. Banner */}
       <section
-        className={styles.heroBanner}
+        className={`${styles.heroBanner} responsive-hero-banner`}
         style={{ backgroundImage: `url(${bannerImage})` }}
       >
-        <div className={styles.heroOverlay} />
-        <div className="container">
+        <img src={bannerImage} alt={cruise.name} className="mobile-hero-banner-img" />
+        <div className={`${styles.heroOverlay} responsive-hero-overlay`} />
+        <div className="container responsive-hero-content">
           <div className={styles.heroContent}>
-            <nav className={styles.breadcrumb}>
-              <Link href="/">Home</Link> &gt; <Link href="/cruise">Cruise</Link> &gt; <span>{cruise.name}</span>
-            </nav>
+            <div className={styles.breadcrumb}>
+              <Link href="/">Home</Link>
+              <span>›</span>
+              <Link href="/cruise">Cruise</Link>
+              <span>›</span>
+              <span>{cruise.name}</span>
+            </div>
             <h1 className={styles.cruiseTitle}>{cruise.name}</h1>
             <div className={styles.metaBadgeRow}>
               <span>📍 {cruise.destination}</span>
@@ -107,18 +137,33 @@ export default function CruiseDetailClient({ cruise, relatedCruises }: Props) {
             {/* 2. Cruise Overview */}
             <section className={styles.sectionBlock}>
               <h2 className={styles.blockTitle}>Cruise Overview</h2>
-              <p className="adminRichContent" style={{ fontSize: '0.95rem', color: '#475569', lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>
+              <p className={`${styles.overviewText} adminRichContent`}>
                 {cruise.about || cruise.short_description}
               </p>
 
               {/* Cruise Gallery */}
-              {cruise.gallery && cruise.gallery.length > 0 && (
-                <div className={styles.galleryGrid}>
-                  {cruise.gallery.slice(0, 4).map((imgUrl, idx) => (
-                    <img key={idx} src={imgUrl} alt={`${cruise.name} gallery ${idx + 1}`} className={styles.galleryThumb} />
-                  ))}
-                </div>
-              )}
+              <div className={styles.galleryGrid}>
+                {displayGallery.map((imgUrl, idx) => (
+                  <img
+                    key={idx}
+                    src={imgUrl}
+                    alt={`${cruise.name} gallery ${idx + 1}`}
+                    className={styles.galleryThumb}
+                    onClick={() => {
+                      setZoomedIndex(idx);
+                      setIsZoomOpen(true);
+                    }}
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (!target.src.includes('cruise_overview')) {
+                        target.src = '/images/cruise_overview.jpg';
+                      } else {
+                        target.src = '/images/cruise_banner.jpg';
+                      }
+                    }}
+                  />
+                ))}
+              </div>
             </section>
 
             {/* 3. Cruise Highlights */}
@@ -141,19 +186,49 @@ export default function CruiseDetailClient({ cruise, relatedCruises }: Props) {
               <section className={styles.sectionBlock}>
                 <h2 className={styles.blockTitle}>Day-wise Cruise Itinerary</h2>
                 <div className={styles.itineraryList}>
-                  {cruise.itinerary.map((dayItem, idx) => (
-                    <div key={idx} className={styles.itineraryDay}>
-                      <div className={styles.itineraryHeader} onClick={() => setOpenDay(openDay === idx ? null : idx)}>
-                        <span>{dayItem.day} – {dayItem.title}</span>
-                        <span>{openDay === idx ? '▲' : '▼'}</span>
-                      </div>
-                      {openDay === idx && (
-                        <div className={styles.itineraryContent}>
-                          <p>{dayItem.description}</p>
+                  {cruise.itinerary.map((dayItem, idx) => {
+                    const rawDay = dayItem.day || idx + 1;
+                    const dayNum = String(rawDay).replace(/^day\s*/i, '');
+                    const dayLabel = `Day ${dayNum}`;
+                    const isTitleRedundant = dayItem.title && (
+                      dayItem.title.toLowerCase().trim() === `day ${dayNum}`.toLowerCase() ||
+                      dayItem.title.toLowerCase().trim() === `day-${dayNum}`.toLowerCase() ||
+                      dayItem.title.toLowerCase().trim() === `day${dayNum}`.toLowerCase()
+                    );
+                    const cleanTitle = isTitleRedundant 
+                      ? '' 
+                      : (dayItem.title || '').replace(new RegExp(`^Day\\s*${dayNum}\\s*[:–-]\\s*`, 'i'), '').trim();
+
+                    return (
+                      <div key={idx} className={styles.itineraryDay}>
+                        <div 
+                          className={`${styles.itineraryHeader} ${openDay === idx ? styles.itineraryHeaderActive : ''}`} 
+                          onClick={() => setOpenDay(openDay === idx ? null : idx)}
+                        >
+                          <div className={styles.dayBadgeTitle}>
+                            <span className={styles.dayBadge}>{dayLabel}</span>
+                            {cleanTitle && <span className={styles.dayTitle}>{cleanTitle}</span>}
+                          </div>
+                          <svg 
+                            className={`${styles.accordionChevron} ${openDay === idx ? styles.chevronRotated : ''}`} 
+                            viewBox="0 0 24 24" 
+                            width="20" 
+                            height="20" 
+                            fill="none" 
+                            stroke="currentColor" 
+                            strokeWidth="2.5"
+                          >
+                            <polyline points="6,9 12,15 18,9" />
+                          </svg>
                         </div>
-                      )}
-                    </div>
-                  ))}
+                        {openDay === idx && (
+                          <div className={styles.itineraryContent}>
+                            <p>{dayItem.description}</p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               </section>
             )}
@@ -244,7 +319,7 @@ export default function CruiseDetailClient({ cruise, relatedCruises }: Props) {
             {relatedCruises.length > 0 && (
               <section className={styles.sectionBlock}>
                 <h2 className={styles.blockTitle}>Related Cruise Packages</h2>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '1.25rem' }}>
+                <div className={styles.relatedGrid}>
                   {relatedCruises.map((rel) => (
                     <div key={rel.id} style={{ border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden' }}>
                       <img
@@ -334,6 +409,12 @@ export default function CruiseDetailClient({ cruise, relatedCruises }: Props) {
           </div>
         </div>
       </div>
+      <ImageZoomModal
+        isOpen={isZoomOpen}
+        onClose={() => setIsZoomOpen(false)}
+        images={displayGallery}
+        initialIndex={zoomedIndex}
+      />
     </div>
   );
 }

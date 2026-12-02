@@ -227,7 +227,7 @@ export const PopularDestinations: React.FC<PopularDestinationsProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[320px]"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[280px] sm:auto-rows-[320px]"
           >
             {visibleList.map((item, idx) => {
               // Asymmetric masonry spans for 1st & 4th items
@@ -240,17 +240,17 @@ export const PopularDestinations: React.FC<PopularDestinationsProps> = ({
                   key={item.id || idx}
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.3 }}
-                  className={`group relative overflow-hidden rounded-3xl border border-slate-200 ${colSpanClass} shadow-xl`}
+                  className={`group relative h-[280px] sm:h-[320px] overflow-hidden rounded-3xl border border-slate-200 bg-slate-900 ${colSpanClass} shadow-xl`}
                 >
                   <ResolvedImage
                     src={imgUrl}
                     alt={item.name}
                     fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-110"
                   />
                   
                   {/* Multi Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
                   
                   {/* Card Content */}
                   <div className="absolute inset-0 p-5 sm:p-8 flex flex-col justify-end">

@@ -9,27 +9,31 @@
 /* Hero Section */
 .heroSection {
   position: relative;
-  min-height: 480px;
+  min-height: 380px;
   background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+  background-position: center center;
+  background-repeat: no-repeat;
   display: flex;
   align-items: center;
   color: #ffffff;
-  padding: 7rem 0 4rem;
+  padding: 4rem 1.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .heroOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0.9) 100%);
+  background: linear-gradient(rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.65) 100%);
   z-index: 1;
 }
 
 .heroContent {
   position: relative;
   z-index: 2;
-  max-width: 900px;
+  max-width: 850px;
 }
 
 .breadcrumb {
@@ -91,7 +95,8 @@
   font-weight: 800;
   line-height: 1.2;
   margin-bottom: 0.85rem;
-  color: #ffffff;
+  color: #ffffff !important;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
 }
 
 .heroSubtitle {
@@ -846,11 +851,19 @@
   .relatedGrid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .heroSection {
+    min-height: 270px !important;
+    padding: 3rem 1.5rem !important;
+  }
 }
 
 @media (max-width: 768px) {
+  .heroSection {
+    min-height: 220px !important;
+    padding: 2.25rem 1rem !important;
+  }
   .heroTitle {
-    font-size: 2rem;
+    font-size: 1.85rem;
   }
   .quickInfoGrid {
     grid-template-columns: 1fr;
@@ -869,6 +882,16 @@
   }
 }
 
+@media (max-width: 480px) {
+  .heroSection {
+    min-height: 195px !important;
+    padding: 1.75rem 0.75rem !important;
+  }
+  .heroTitle {
+    font-size: 1.55rem;
+  }
+}
+
 /* Tab Navigation */
 .tabsContainer {
   margin-top: 2rem;
@@ -883,7 +906,13 @@
   margin-bottom: 2rem;
   overflow-x: auto;
   padding-bottom: 2px;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabList::-webkit-scrollbar {
+  display: none;
 }
 
 .tabBtn {
@@ -916,6 +945,54 @@
   height: 3px;
   background-color: #e11d48;
   border-radius: 4px 4px 0 0;
+}
+
+@media (max-width: 768px) {
+  .tabList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+    padding: 0.375rem;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.9rem;
+    overflow-x: visible;
+  }
+
+  .tabList > li {
+    display: flex;
+    min-width: 0;
+  }
+
+  .tabList > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .tabBtn {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    font-size: 0.85rem;
+    line-height: 1.25;
+    padding: 0.65rem 0.6rem;
+    border-radius: 0.65rem;
+  }
+
+  .activeTabBtn {
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  }
+
+  .activeTabBtn::after {
+    display: none;
+  }
 }
 
 .tabContent {

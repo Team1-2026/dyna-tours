@@ -80,7 +80,7 @@ export default async function VisaPage() {
   const allDestinations = allVisas.map(d => ({ id: d.id, name: d.name }));
 
   return (
-    <main>
+    <div className={styles.pageContainer}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -99,19 +99,11 @@ export default async function VisaPage() {
       
       <VisaProcess />
       
-      <section className="section bg-white" style={{ paddingTop: '2rem' }}>
+      <section className="section bg-white" id="enquiry" style={{ paddingTop: '2rem' }}>
         <div className="container">
           <VisaEnquiryForm destinations={allVisas} />
         </div>
       </section>
-      
-      {/* Mobile Sticky CTA */}
-      <a href="#enquiry" className={styles.floatingCTA} aria-label="Enquire Now">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2.5">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-      </a>
-    </main>
+    </div>
   );
 }

@@ -80,17 +80,17 @@ export default function VisaProcess() {
   ];
 
   return (
-    <section className="section bg-light" id="visa-process" style={{ paddingBottom: '2rem' }}>
+    <section className="section bg-light" id="visa-process" style={{ paddingBottom: '2.5rem' }}>
       <div className="container">
-        <div className="section-title-wrap">
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '1rem' }}>
-             <span className="section-subtitle" style={{ color: 'var(--color-primary-red)', fontWeight: 'bold', fontSize: '0.85rem', letterSpacing: '1px', marginBottom: '0.5rem' }}>OUR VISA PROCESS</span>
-             <h2 className="section-title" style={{ color: 'var(--color-secondary-navy)', fontSize: '2.5rem', marginBottom: '0.5rem' }}>Your Visa Journey Made Simple</h2>
-             <svg viewBox="0 0 24 24" width="24" height="24" fill="var(--color-primary-red)" style={{ transform: 'rotate(90deg)' }}>
+        <div className="section-title-wrap" style={{ marginBottom: '2rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '0.75rem' }}>
+             <span className={styles.processSubtitle}>OUR VISA PROCESS</span>
+             <h2 className={styles.processMainTitle}>Your Visa Journey Made Simple</h2>
+             <svg viewBox="0 0 24 24" width="24" height="24" fill="var(--color-primary-red)" className={styles.processPlaneDivider}>
                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
              </svg>
           </div>
-          <p className={styles.processIntro} style={{ maxWidth: '600px', margin: '0 auto' }}>
+          <p className={styles.processIntro}>
             From enquiry to visa approval, we make your journey smooth, transparent and hassle-free.
           </p>
         </div>

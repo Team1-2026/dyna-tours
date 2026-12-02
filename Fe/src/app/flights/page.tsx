@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import styles from './page.module.css';
 import FlightEnquiryForm from './components/FlightEnquiryForm';
 import FaqAccordion from './components/FaqAccordion';
@@ -67,29 +68,35 @@ export default async function FlightPage() {
     faqs
   } = pageData;
 
-  const bgStyle = hero_image ? { backgroundImage: `url(${hero_image})` } : { backgroundImage: 'url(/images/flights_banner.jpg)' };
+  const heroImgUrl = hero_image || '/images/flights_banner.jpg';
+  const bgStyle = { backgroundImage: `url(${heroImgUrl})` };
   const ctaBgStyle = cta_bg_image ? { backgroundImage: `url(${cta_bg_image})` } : { backgroundImage: 'url(https://images.unsplash.com/photo-1542296332-2e4473faf563?q=80&w=2070&auto=format&fit=crop)' };
   
   const whatsappLink = whatsapp_number ? `https://wa.me/${whatsapp_number.replace(/\+/g, '')}` : 'https://wa.me/';
 
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
       {/* Hero Section */}
-      <section className={styles.hero} style={bgStyle}>
-        <div className={styles.heroOverlay}></div>
-        <div className={styles.heroContent}>
-          <h1 className={styles.heroHeadline}>{hero_headline}</h1>
-          <p className={styles.heroTagline}>{hero_tagline}</p>
-          <a href="#enquiry" className={styles.primaryButton}>Book Your Flight Now</a>
+      <section className={`${styles.hero} responsive-hero-banner`} style={bgStyle}>
+        <img src={heroImgUrl} alt={hero_headline || 'Book Flights'} className="mobile-hero-banner-img" />
+        <div className={`${styles.heroOverlay} responsive-hero-overlay`}></div>
+        <div className={`${styles.heroContent} responsive-hero-content`}>
+          <h1 className={styles.heroHeadline}>
+            {hero_headline || 'Book Domestic & International Flights at the Best Prices'}
+          </h1>
+          <p className={styles.heroTagline}>{hero_tagline || 'Fast, Secure & Hassle-Free Flight Booking with Dyna Tours India.'}</p>
+          <a href="#enquiry" className={styles.primaryButton}>
+            Book Your Flight Now
+          </a>
         </div>
       </section>
 
       {/* Overview & Enquiry Form 2-Column Section */}
-      <section className={styles.overviewSection}>
+      <section className={styles.overviewSection} id="overview">
         <div className={styles.container}>
           <div className={styles.overviewFormGrid}>
             {/* Left 6 Columns: Overview Content */}
-            <div className={styles.overviewContent}>
+            <div className={styles.overviewContent} id="flight-services">
               <div className={styles.badgeWrapper} style={{ justifyContent: 'flex-start', marginBottom: '0.85rem' }}>
                 <span className={styles.overviewBadge}>
                   ✈️ Air Travel Services
@@ -235,6 +242,6 @@ export default async function FlightPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }

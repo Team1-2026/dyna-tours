@@ -3,67 +3,73 @@
   color: #1e293b;
   background-color: #f8fafc;
   min-height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 /* 1. Hero Section */
 .hero {
   position: relative;
-  min-height: 460px;
+  min-height: 380px;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   background-size: cover;
-  background-position: center 35%;
+  background-position: center center;
+  background-repeat: no-repeat;
   color: #ffffff;
-  padding: 7rem 2rem 5rem;
+  padding: 4.5rem 1.5rem 5rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  overflow: hidden;
 }
 
 .heroOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.65) 100%);
+  background: linear-gradient(rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.65) 100%);
+  z-index: 1;
 }
 
 .heroContent {
   position: relative;
   z-index: 2;
-  max-width: 800px;
+  max-width: 850px;
   margin: 0 auto;
-  text-align: left;
-}
-
-.breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-  color: #cbd5e1;
-  margin-bottom: 1rem;
-}
-
-.breadcrumb a {
-  color: #94a3b8;
-  text-decoration: none;
-}
-
-.breadcrumb a:hover {
-  color: #ffffff;
+  text-align: center;
+  width: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
 }
 
 .heroTitle {
-  font-size: 3.5rem;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
   font-weight: 800;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: #ffffff !important;
+  line-height: 1.15;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+}
+
+.heroHighlight {
+  color: inherit;
+  font-weight: inherit;
 }
 
 .heroTagline {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 400;
   line-height: 1.6;
   opacity: 0.95;
-  color: #e2e8f0;
+  color: #ffffff !important;
+  max-width: 720px;
+  margin: 0 auto;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 /* 2. Floating Search Bar Overlay */
@@ -139,23 +145,48 @@
   grid-template-columns: 1fr 1fr;
   gap: 3.5rem;
   align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .overviewImageWrapper {
+  position: relative;
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  max-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
 }
 
 .overviewImage {
   width: 100%;
-  height: 380px;
+  height: 100%;
+  min-height: 380px;
   object-fit: cover;
   display: block;
 }
 
+.overviewContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
 .sectionSubtitle {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 0.8125rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -170,20 +201,38 @@
   color: #0f172a;
   margin-bottom: 1.25rem;
   line-height: 1.25;
+  text-align: left;
 }
 
 .overviewText {
   font-size: 0.95rem !important;
-  line-height: 1.7 !important;
+  line-height: 1.75 !important;
   color: #475569;
   margin-bottom: 1.25rem;
   font-family: var(--font-manrope), sans-serif !important;
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.overviewText p {
+  margin-bottom: 1rem;
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  line-height: 1.75 !important;
+}
+
+.overviewText p:last-child {
+  margin-bottom: 0;
 }
 
 .overviewText * {
   font-family: var(--font-manrope), sans-serif !important;
   font-size: 0.95rem !important;
-  line-height: 1.7 !important;
+  line-height: 1.75 !important;
+  text-align: justify !important;
+  text-justify: inter-word !important;
 }
 
 .overviewDescriptionClamped {
@@ -191,6 +240,8 @@
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  text-align: justify !important;
+  text-justify: inter-word !important;
 }
 
 .readMoreBtn {
@@ -200,16 +251,19 @@
   font-weight: 700;
   font-size: 0.9375rem;
   cursor: pointer;
-  padding: 0;
+  padding: 0.25rem 0;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  transition: color 0.2s ease;
+  transition: all 0.2s ease;
+  align-self: flex-start;
+  margin-top: 0.25rem;
 }
 
 .readMoreBtn:hover {
   color: #991b1b;
   text-decoration: underline;
+  transform: translateX(2px);
 }
 
 /* 4. Tour Packages Section */
@@ -217,6 +271,8 @@
   max-width: 1200px;
   margin: 0 auto 5rem;
   padding: 0 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .sectionTitle {
@@ -393,97 +449,127 @@
 }
 
 .upcomingTag {
-  font-size: 0.875rem;
-  font-weight: 800;
   color: #0f172a;
   letter-spacing: 0.05em;
+  font-size: 0.875rem;
+  font-weight: 800;
 }
 
 .upcomingCard {
+  color: #fff;
   background: #0b192c;
-  color: #ffffff;
   border-radius: 20px;
   padding: 2.5rem 3rem;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(11, 25, 44, 0.2);
+  box-shadow: 0 20px 40px #0b192c33;
+}
+
+.upcomingCardBg {
+  opacity: 0.2;
+  filter: blur(2px);
+  pointer-events: none;
+  background-position: 50%;
+  background-size: cover;
+  position: absolute;
+  inset: 0;
 }
 
 .upcomingContent {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
   z-index: 2;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+  position: relative;
+}
+
+.upcomingLeft {
+  flex: 1;
 }
 
 .upcomingTitleBadge {
   font-family: var(--font-manrope), sans-serif;
+  color: #f87171;
   font-size: 3rem;
   font-style: italic;
-  color: #f87171;
   line-height: 1;
 }
 
 .upcomingHeading {
+  letter-spacing: 0.02em;
+  color: #fff;
+  margin-bottom: 0.5rem;
   font-size: 2.5rem;
   font-weight: 800;
-  margin-bottom: 0.5rem;
-  letter-spacing: 0.02em;
-  color: #ffffff;
 }
 
 .upcomingSub {
-  font-size: 1.1rem;
   color: #cbd5e1;
   margin-bottom: 1.5rem;
+  font-size: 1.1rem;
 }
 
 .upcomingFeatures {
-  display: flex;
+  color: #94a3b8;
   gap: 1.5rem;
   font-size: 0.875rem;
-  color: #94a3b8;
+  display: flex;
+  flex-wrap: wrap;
 }
 
 .upcomingRight {
   text-align: right;
-  display: flex;
   flex-direction: column;
   align-items: flex-end;
+  display: flex;
 }
 
 .depDateLabel {
-  font-size: 0.75rem;
-  font-weight: 800;
   letter-spacing: 0.08em;
   color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 800;
 }
 
 .depDateValue {
+  color: #fff;
+  margin-bottom: 0.35rem;
   font-size: 1.5rem;
   font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 0.35rem;
+}
+
+.statusBadgeUpcoming {
+  text-transform: uppercase;
+  color: #fff;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.priceBlock {
+  margin: 0.25rem 0 0.5rem;
 }
 
 .bigPrice {
+  color: #fff;
+  margin: 0.5rem 0;
   font-size: 2.25rem;
   font-weight: 800;
-  color: #ffffff;
-  margin: 0.5rem 0;
 }
 
 .btnUpcomingDetails {
-  display: inline-block;
+  color: #fff;
   background: #dc2626;
-  color: #ffffff;
-  font-weight: 700;
-  padding: 0.75rem 2rem;
   border-radius: 50px;
-  text-decoration: none;
   margin-top: 0.75rem;
-  transition: background 0.2s ease;
+  padding: 0.75rem 2rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+  display: inline-block;
 }
 
 .btnUpcomingDetails:hover {
@@ -495,6 +581,8 @@
   max-width: 1200px;
   margin: 0 auto 5rem;
   padding: 0 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .enquiryGrid {
@@ -756,59 +844,674 @@
   background: #b91c1c;
 }
 
-.upcomingCardBg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  opacity: 0.2;
-  filter: blur(2px);
-  pointer-events: none;
-}
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
 
-.statusBadgeUpcoming {
-  padding: 0.35rem 0.85rem;
-  border-radius: 50px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #ffffff;
-  display: inline-block;
-  margin-bottom: 1rem;
-}
-
+/* 1. TABLET & MEDIUM DESKTOP (<= 1024px) */
 @media (max-width: 1024px) {
+  .hero {
+    min-height: 260px !important;
+    padding: 2.75rem 1.5rem 3.75rem !important;
+    background-position: 28% center !important;
+  }
+
+  .heroTitle {
+    font-size: 2.35rem;
+  }
+
+  .searchSection {
+    margin: -1.75rem 1.5rem 3.5rem 1.5rem;
+    padding: 1.25rem 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .packagesSection {
+    margin-bottom: 4rem;
+  }
+
   .packagesGrid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
   }
+
   .overviewSection {
     grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
+
+  .overviewImageWrapper {
+    min-height: 320px;
+    max-height: 400px;
+  }
+
+  .overviewImage {
+    height: 320px;
+    min-height: 320px;
+  }
+
+  .upcomingCard {
+    padding: 2.25rem 2rem;
+  }
+
+  .upcomingHeading {
+    font-size: 2.15rem;
+  }
+
+  .upcomingTitleBadge {
+    font-size: 2.5rem;
+  }
+
+  .enquirySection {
+    margin-bottom: 4rem;
+  }
+
   .enquiryGrid {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
 }
 
+/* 2. MOBILE LANDSCAPE & TABLETS (<= 768px) */
 @media (max-width: 768px) {
+  .hero {
+    min-height: 215px !important;
+    padding: 2rem 1rem 3.25rem !important;
+  }
+
+  .heroOverlay {
+    background: linear-gradient(rgba(15, 23, 42, 0.45) 0%, rgba(15, 23, 42, 0.72) 100%);
+  }
+
+  .heroTitle {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .heroTagline {
+    font-size: 0.925rem;
+    line-height: 1.5;
+  }
+
+  .breadcrumb {
+    font-size: 0.8rem;
+    margin-bottom: 0.75rem;
+  }
+
   .searchSection {
     flex-direction: column;
     align-items: stretch;
+    margin: -1.5rem 1rem 3.5rem 1rem;
+    width: auto;
+    padding: 1.25rem 1rem;
+    border-radius: 14px;
+    gap: 1rem;
+    box-sizing: border-box;
   }
+
+  .searchInputGroup {
+    width: 100%;
+  }
+
+  .searchSelect {
+    font-size: 16px;
+    padding: 0.75rem 0.85rem;
+    box-sizing: border-box;
+  }
+
+  .searchBtn {
+    width: 100%;
+    min-height: 46px;
+    font-size: 0.95rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .overviewSection {
+    margin-bottom: 3.5rem;
+    padding: 0 1rem;
+    gap: 1.75rem;
+  }
+
+  .overviewHeading {
+    font-size: 1.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .overviewImageWrapper {
+    min-height: 250px;
+    max-height: 300px;
+    border-radius: 16px;
+  }
+
+  .overviewImage {
+    height: 250px;
+    min-height: 250px;
+  }
+
+  .searchSection {
+    margin: -35px 1.5rem 3.5rem 1.5rem;
+    padding: 1.25rem 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .packagesSection {
+    margin-bottom: 3.5rem;
+    padding: 0 1rem;
+    scroll-margin-top: 85px;
+  }
+
+  .sectionTitle {
+    font-size: 1.85rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .sectionDescription {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
   .packagesGrid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
+
+  .tourCard {
+    border-radius: 16px;
+  }
+
+  .tourCardImage {
+    height: 210px;
+  }
+
+  .tourCardContent {
+    padding: 1.25rem 1.15rem;
+  }
+
+  .tourTitle {
+    font-size: 1.15rem;
+  }
+
+  .tourMeta {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .tourPriceRow {
+    margin-bottom: 1rem;
+  }
+
+  .cardActionsRow {
+    gap: 0.5rem;
+  }
+
+  .btnViewDetails,
+  .btnEnquireNow {
+    min-height: 42px;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .btnWhatsappIcon {
+    width: 42px;
+    height: 42px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  .upcomingBannerSection {
+    margin-bottom: 3.5rem;
+    padding: 0 1rem;
+    scroll-margin-top: 85px;
+  }
+
+  .upcomingCard {
+    padding: 1.75rem 1.25rem;
+    border-radius: 18px;
+  }
+
   .upcomingContent {
-    flex-direction: column;
-    gap: 2rem;
     text-align: center;
+    flex-direction: column;
+    gap: 1.25rem;
   }
+
   .upcomingRight {
     align-items: center;
+    text-align: center;
   }
+
+  .upcomingFeatures {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem 0.85rem;
+    max-width: 440px;
+    margin: 0 auto;
+    text-align: left;
+    box-sizing: border-box;
+  }
+
+  .upcomingFeatures span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.825rem;
+    color: #cbd5e1;
+    white-space: nowrap;
+  }
+
+  .upcomingHeading {
+    font-size: 1.45rem;
+    line-height: 1.25;
+    margin-bottom: 0.4rem;
+  }
+
+  .upcomingTitleBadge {
+    font-size: 1.85rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .upcomingSub {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+  }
+
+  .depDateLabel {
+    font-size: 0.725rem;
+  }
+
+  .depDateValue {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .statusBadgeUpcoming {
+    margin-bottom: 0.5rem;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.725rem;
+  }
+
+  .priceBlock {
+    margin: 0.15rem 0 0.4rem;
+  }
+
+  .bigPrice {
+    font-size: 1.85rem;
+    margin: 0.25rem 0;
+  }
+
+  .btnUpcomingDetails {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.75rem;
+    font-size: 0.88rem;
+    margin-top: 0.4rem;
+  }
+
+  .enquirySection {
+    margin-bottom: 3.5rem;
+    padding: 0 1rem;
+    scroll-margin-top: 85px;
+  }
+
+  .enquiryGrid {
+    gap: 1.75rem;
+  }
+
+  .enquiryLeftCol {
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+  }
+
+  .enquiryHeading {
+    font-size: 1.65rem;
+  }
+
+  .enquirySub {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .featureList {
+    gap: 1rem;
+  }
+
+  .featureList li {
+    font-size: 0.925rem;
+  }
+
+  .enquiryFormCard {
+    padding: 1.75rem 1.25rem;
+    border-radius: 16px;
+  }
+
   .formRow {
     flex-direction: column;
+    gap: 0;
   }
+
+  .formGroup {
+    margin-bottom: 1rem;
+  }
+
+  .formInput {
+    font-size: 16px;
+    padding: 0.8rem 1rem;
+    box-sizing: border-box;
+  }
+
   .formButtonsRow {
     flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .btnSubmitRed,
+  .btnWhatsappGreen {
+    width: 100%;
+    min-height: 48px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+}
+
+/* 3. COMPACT MOBILE (<= 480px) */
+@media (max-width: 480px) {
+  .hero {
+    min-height: 185px !important;
+    padding: 1.5rem 0.75rem 2.5rem !important;
+  }
+
+  .heroTitle {
+    font-size: 1.5rem;
+  }
+
+  .heroTagline {
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .searchSection {
+    margin: -1.25rem 0.75rem 2.5rem 0.75rem;
+    padding: 1rem 0.85rem;
+    border-radius: 12px;
+    gap: 0.85rem;
+  }
+
+  .searchSelect {
+    font-size: 16px;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .searchBtn {
+    min-height: 44px;
+    font-size: 0.9rem;
+  }
+
+  .overviewSection {
+    margin-bottom: 2.5rem;
+    padding: 0 0.85rem;
+    gap: 1.25rem;
+  }
+
+  .overviewHeading {
+    font-size: 1.45rem;
+  }
+
+  .overviewImageWrapper {
+    min-height: 210px;
+    max-height: 240px;
+    border-radius: 14px;
+  }
+
+  .overviewImage {
+    height: 210px;
+    min-height: 210px;
+  }
+
+  .overviewText {
+    font-size: 0.875rem !important;
+    line-height: 1.6 !important;
+  }
+
+  .packagesSection {
+    margin-bottom: 2.5rem;
+    padding: 0 0.85rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.45rem;
+  }
+
+  .sectionDescription {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .packagesGrid {
+    gap: 1.15rem;
+  }
+
+  .tourCard {
+    border-radius: 14px;
+  }
+
+  .tourCardImage {
+    height: 190px;
+  }
+
+  .tourCardContent {
+    padding: 1rem;
+  }
+
+  .tourTitle {
+    font-size: 1.05rem;
+  }
+
+  .priceValue {
+    font-size: 1.2rem;
+  }
+
+  .cardActionsRow {
+    gap: 0.35rem;
+  }
+
+  .btnViewDetails,
+  .btnEnquireNow {
+    min-height: 40px;
+    font-size: 0.78rem;
+    padding: 0.5rem 0.35rem;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .btnWhatsappIcon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+
+  .upcomingBannerSection {
+    margin-bottom: 2.5rem;
+    padding: 0 0.75rem;
+  }
+
+  .upcomingCard {
+    padding: 1.35rem 0.85rem;
+    border-radius: 16px;
+  }
+
+  .upcomingContent {
+    gap: 1rem;
+  }
+
+  .upcomingTitleBadge {
+    font-size: 1.55rem;
+  }
+
+  .upcomingHeading {
+    font-size: 1.2rem;
+    line-height: 1.25;
+    margin-bottom: 0.35rem;
+  }
+
+  .upcomingSub {
+    font-size: 0.88rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .upcomingFeatures {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem 0.4rem;
+    max-width: 100%;
+  }
+
+  .upcomingFeatures span {
+    font-size: 0.75rem;
+    gap: 0.3rem;
+    white-space: nowrap;
+  }
+
+  .bigPrice {
+    font-size: 1.55rem;
+  }
+
+  .depDateValue {
+    font-size: 1.15rem;
+  }
+
+  .btnUpcomingDetails {
+    width: 100%;
+    padding: 0.7rem 1.25rem;
+    font-size: 0.88rem;
+    text-align: center;
+    box-sizing: border-box;
+    border-radius: 50px;
+  }
+
+  .enquirySection {
+    margin-bottom: 2.5rem;
+    padding: 0 0.75rem;
+  }
+
+  .enquiryLeftCol {
+    padding: 1.35rem 1rem;
+    border-radius: 14px;
+  }
+
+  .enquiryHeading {
+    font-size: 1.35rem;
+  }
+
+  .enquirySub {
+    font-size: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .featureIcon {
+    width: 30px;
+    height: 30px;
+    font-size: 0.95rem;
+  }
+
+  .featureList li {
+    font-size: 0.85rem;
+    gap: 0.6rem;
+  }
+
+  .enquiryFormCard {
+    padding: 1.25rem 0.85rem;
+    border-radius: 14px;
+  }
+
+  .formInput {
+    font-size: 16px;
+    padding: 0.7rem 0.85rem;
+  }
+
+  .btnSubmitRed,
+  .btnWhatsappGreen {
+    min-height: 44px;
+    font-size: 0.95rem;
+  }
+
+  .noToursState {
+    padding: 2.5rem 1rem;
+    border-radius: 12px;
+  }
+
+  .noToursTitle {
+    font-size: 1.25rem;
+  }
+
+  .noToursText {
+    font-size: 0.875rem;
+  }
+
+  .resetFilterBtn {
+    min-height: 42px;
+    width: 100%;
+    max-width: 220px;
+  }
+}
+
+/* 4. ULTRA-COMPACT SCREENS (<= 360px) */
+@media (max-width: 360px) {
+  .heroTitle {
+    font-size: 1.5rem;
+  }
+
+  .overviewHeading,
+  .sectionTitle,
+  .upcomingHeading,
+  .enquiryHeading {
+    font-size: 1.15rem;
+  }
+
+  .upcomingFeatures {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .upcomingFeatures span {
+    font-size: 0.75rem;
+    justify-content: center;
+  }
+
+  .cardActionsRow {
+    flex-wrap: nowrap;
+    gap: 0.3rem;
+  }
+
+  .btnViewDetails,
+  .btnEnquireNow {
+    font-size: 0.72rem;
+    min-height: 36px;
+    padding: 0.45rem 0.2rem;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .btnWhatsappIcon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
   }
 }

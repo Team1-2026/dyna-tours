@@ -42,6 +42,7 @@ export interface VisaCountryCard {
   id: string;
   country: string;
   code: string;
+  flag?: string;
   flagUrl: string;
   visaType: string;
   processingTime: string;
@@ -74,7 +75,7 @@ export interface BlogPost {
 export interface Testimonial {
   id: string;
   name: string;
-  photo: string;
+  avatar?: string;
   location: string;
   destinationVisited: string;
   rating: number;
@@ -467,7 +468,6 @@ export const defaultTestimonials: Testimonial[] = [
   {
     id: 't1',
     name: 'Neenu Thomas',
-    photo: '',
     location: 'New Delhi',
     destinationVisited: 'Azerbaijan Tour',
     rating: 5,
@@ -478,7 +478,6 @@ export const defaultTestimonials: Testimonial[] = [
   {
     id: 't2',
     name: 'Suresh',
-    photo: '',
     location: 'Kochi, Kerala',
     destinationVisited: 'Lakshadweep',
     rating: 5,
@@ -489,7 +488,6 @@ export const defaultTestimonials: Testimonial[] = [
   {
     id: 't3',
     name: 'Sukanya & Friends',
-    photo: '/storage/uploads/whatsapp-image-2026-11-04-at-120532-pm_1793774156.jpeg',
     location: 'Bengaluru',
     destinationVisited: 'Bali',
     rating: 5,
@@ -500,7 +498,6 @@ export const defaultTestimonials: Testimonial[] = [
   {
     id: 't4',
     name: 'Priya Sundaram',
-    photo: '',
     location: 'Chennai',
     destinationVisited: 'Dubai & Abu Dhabi 6-Day Tour',
     rating: 5,

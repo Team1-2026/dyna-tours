@@ -1,3 +1,11 @@
+.pageContainer {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
 /* Country Page Layout */
 .countryHeader {
   background-color: var(--color-secondary-navy);

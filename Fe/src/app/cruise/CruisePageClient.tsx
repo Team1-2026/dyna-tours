@@ -85,15 +85,15 @@ export default function CruisePageClient({ initialPageData, initialCruises }: Pr
     <div className={styles.pageContainer}>
       {/* 1. Hero Banner */}
       <section
-        className={styles.heroBanner}
+        className={`${styles.heroBanner} responsive-hero-banner`}
         style={{ backgroundImage: `url(${bannerImage})` }}
       >
-        <div className={styles.heroOverlay} />
-        <div className={styles.heroContent}>
-          <nav className={styles.breadcrumb}>
-            <Link href="/">Home</Link> &gt; <span>Cruise</span>
-          </nav>
-          <h1 className={styles.heroTitle}>{pageData.banner_title || 'Cruise Holidays'}</h1>
+        <img src={bannerImage} alt="Cruise Holidays" className="mobile-hero-banner-img" />
+        <div className={`${styles.heroOverlay} responsive-hero-overlay`} />
+        <div className={`${styles.heroContent} responsive-hero-content`}>
+          <h1 className={styles.heroTitle}>
+            Cruise Holidays
+          </h1>
           <p className={styles.heroSubtitle}>
             {pageData.banner_tagline || "Sail in Luxury – Discover the World's Most Spectacular Cruise Journeys"}
           </p>
@@ -195,7 +195,7 @@ export default function CruisePageClient({ initialPageData, initialCruises }: Pr
             <a href="#enquiry-form" className="btn btn-primary btn-lg">
               {pageData.cta_button1_text || 'Enquire Now'}
             </a>
-            <a href="tel:+919847000000" className="btn btn-secondary btn-lg" style={{ color: '#fff', borderColor: '#fff' }}>
+            <a href="tel:+919746470555" className="btn btn-secondary btn-lg" style={{ color: '#fff', borderColor: '#fff' }}>
               {pageData.cta_button2_text || 'Talk to Expert'}
             </a>
           </div>

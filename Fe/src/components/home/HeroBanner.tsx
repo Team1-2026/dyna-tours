@@ -37,11 +37,31 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides }) => {
 
   return (
     <section 
-      className="relative w-full h-[85vh] sm:h-[88vh] min-h-[520px] sm:min-h-[640px] max-h-[920px] overflow-hidden bg-[#0C2745] text-white select-none"
+      className="relative w-full h-auto md:h-[520px] md:min-h-[520px] lg:h-[85vh] lg:min-h-[600px] lg:max-h-[840px] overflow-hidden bg-[#0C2745] text-white select-none"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Background Image / Video Slides with Fade Transition */}
+      {/* Mobile / Small-Device Uncropped Slide Media */}
+      <div className="block md:hidden relative w-full aspect-[16/9] overflow-hidden bg-slate-950">
+        {currentSlide.bgVideo ? (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="h-full w-full object-cover"
+            src={getImageUrl(currentSlide.bgVideo)}
+          />
+        ) : (
+          <img
+            src={getImageUrl(currentSlide.bgImage)}
+            alt={currentSlide.title}
+            className="h-full w-full object-cover"
+          />
+        )}
+      </div>
+
+      {/* Desktop / Tablet Background Image / Video Slides with Fade Transition */}
       <AnimatePresence mode="wait">
         <motion.div
           key={currentSlide.id}
@@ -49,7 +69,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides }) => {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 1.2, ease: [0.25, 1, 0.5, 1] }}
-          className="absolute inset-0 z-0"
+          className="hidden md:block absolute inset-0 z-0"
         >
           {currentSlide.bgVideo ? (
             <video
@@ -73,7 +93,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides }) => {
       </AnimatePresence>
 
       {/* Hero Content Overlay */}
-      <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-4 sm:px-6 lg:px-8 pb-20 pt-10 sm:pb-20 sm:pt-16">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-center bg-gradient-to-b from-[#0C2745] to-slate-950 md:bg-none px-4 sm:px-6 lg:px-8 pt-6 pb-14 md:h-full md:py-16">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentSlide.id + '-content'}

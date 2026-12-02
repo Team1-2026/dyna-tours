@@ -5,30 +5,34 @@
   overflow-x: hidden;
   background-color: #f8fafc;
   color: #1e293b;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
 }
 
 /* Hero Section */
 .hero {
   position: relative;
-  height: 500px;
-  min-height: 500px;
+  min-height: 380px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   background-size: cover;
-  background-position: center 30%;
+  background-position: center center;
   background-repeat: no-repeat;
   color: #ffffff;
-  padding: 6rem 1.5rem 4rem;
+  padding: 4rem 1.5rem;
   overflow: hidden;
+  margin-top: 0 !important;
   margin-bottom: 2.5rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .heroOverlay {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.65) 100%);
+  inset: 0;
+  background: linear-gradient(rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.65) 100%);
   z-index: 1;
 }
 
@@ -36,40 +40,85 @@
   position: relative;
   z-index: 2;
   max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
   padding: 0 20px;
+  width: 100%;
   animation: fadeInUp 1s ease-out;
+  box-sizing: border-box;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 0.35rem 0.95rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  margin-bottom: 1.25rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.breadcrumb a {
+  color: #93c5fd !important;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb a:hover {
+  color: #ffffff !important;
+  text-decoration: underline;
+}
+
+.breadcrumb span {
+  color: #94a3b8;
 }
 
 .heroHeadline {
-  color: #ffffff;
-  font-size: 3.25rem;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
   font-weight: 800;
+  color: #ffffff !important;
   margin-bottom: 1rem;
   line-height: 1.2;
   text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
 }
 
+.heroHighlight {
+  color: inherit;
+  font-weight: inherit;
+}
+
 .heroTagline {
-  color: #ffffff;
-  font-size: 1.25rem;
-  font-weight: 500;
-  margin-bottom: 2rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  color: #ffffff !important;
   opacity: 0.95;
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  font-weight: 500;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 .primaryButton {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-  color: white;
+  color: #ffffff !important;
+  border: none;
+  border-radius: 50px;
   padding: 1rem 2.5rem;
   font-size: 1.1rem;
   font-weight: 600;
-  border-radius: 50px;
   text-decoration: none;
   transition: all 0.3s ease;
   box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
-  border: none;
   cursor: pointer;
 }
 
@@ -193,14 +242,14 @@
   border-radius: 16px;
   overflow: hidden;
   height: 250px;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
   cursor: pointer;
   transition: all 0.4s ease;
 }
 
 .galleryItem:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }
 
 .galleryItem img {
@@ -227,8 +276,15 @@
 }
 
 @media (max-width: 640px) {
-  .formRowGrid,
-  .formRowGrid3,
+  .formRowGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formRowGrid3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
   .galleryGrid {
     grid-template-columns: 1fr;
   }
@@ -237,7 +293,10 @@
 /* Lightbox */
 .lightbox {
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: rgba(15, 23, 42, 0.95);
   z-index: 1000;
   display: flex;
@@ -391,7 +450,10 @@
 
 .ctaOverlay {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: rgba(15, 23, 42, 0.7);
   backdrop-filter: blur(3px);
   z-index: 1;
@@ -408,12 +470,14 @@
   font-size: 2.5rem;
   font-weight: 800;
   margin-bottom: 1rem;
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 .ctaText {
   font-size: 1.2rem;
   margin-bottom: 2rem;
-  opacity: 0.9;
+  color: rgba(255, 255, 255, 0.92) !important;
 }
 
 .ctaButtons {
@@ -458,7 +522,7 @@
   background: white;
   margin-bottom: 1rem;
   border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
   overflow: hidden;
   border: 1px solid #e2e8f0;
 }
@@ -507,6 +571,7 @@
   padding: 3.5rem 20px 5rem 20px;
   background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
   position: relative;
+  scroll-margin-top: 85px;
 }
 
 .overviewFormGrid {
@@ -536,6 +601,7 @@
   justify-content: space-between;
   height: 100%;
   box-sizing: border-box;
+  scroll-margin-top: 95px;
 }
 
 .overviewContent::before {
@@ -558,11 +624,13 @@
   letter-spacing: -0.02em;
 }
 
-.highlightText {
+.highlightText,
+.textRed {
   color: var(--color-primary-red, #e7282b);
   background: linear-gradient(135deg, #e7282b 0%, #b91c1c 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  display: inline;
 }
 
 .airlinesBadgeStrip {
@@ -583,7 +651,7 @@
   font-size: 0.78rem;
   font-weight: 700;
   color: #334155;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
 }
 
 .introParagraph {
@@ -618,7 +686,7 @@
   padding: 1.25rem 1.15rem;
   border-radius: 16px;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -669,7 +737,7 @@
   border-radius: 14px;
   border: 1px solid #e2e8f0;
   text-align: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
 }
 
 .trustStatNum {
@@ -690,40 +758,57 @@
   letter-spacing: 0.05em;
 }
 
-/* Flight Enquiry Form (Navy Background matching Hotel Enquiry Form) */
+/* Flight Enquiry Form with Aviation Travel Horizon Background */
 .formCard {
-  background: var(--color-secondary-navy, #0c2745);
+  position: relative;
+  background-color: #0b192c;
+  background-image:
+    linear-gradient(180deg, rgba(11, 25, 44, 0.94) 0%, rgba(15, 23, 42, 0.96) 50%, rgba(7, 18, 33, 0.98) 100%),
+    url('https://images.unsplash.com/photo-1542296332-2e4473faf563?q=80&w=1200&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: #ffffff;
   border-radius: var(--radius-xl, 20px);
-  padding: 2.25rem 2rem;
-  box-shadow: 0 20px 45px -10px rgba(12, 39, 69, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2.5rem 2.25rem;
+  box-shadow: 0 20px 45px -10px rgba(12, 39, 69, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   height: 100%;
   box-sizing: border-box;
+  scroll-margin-top: 85px;
+  overflow: hidden;
 }
 
 .formHeaderTitle {
-  font-size: 1.65rem;
+  font-size: 1.85rem;
   font-weight: 800;
   color: #ffffff;
   margin-bottom: 0.35rem;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
 .formHeaderSubtitle {
-  font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 1.25rem;
+  font-size: 0.925rem;
+  color: #cbd5e1;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .formSectionHeading {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--color-primary-red, #e7282b);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #38bdf8;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  padding-bottom: 0.35rem;
-  margin: 1.25rem 0 0.75rem 0;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  padding-bottom: 0.45rem;
+  margin: 1.5rem 0 0.85rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 .formSectionHeading:first-of-type {
@@ -733,7 +818,7 @@
 .flightForm {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 .formGroup {
@@ -750,70 +835,92 @@
 
 .formLabel {
   display: block;
-  font-size: 0.825rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  color: #ffffff !important;
+  color: #f8fafc !important;
   opacity: 1 !important;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.25rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
-.darkInput, .darkSelect, .darkTextarea {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+.darkInput,
+.darkSelect,
+.darkTextarea {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
   color: #ffffff;
-  border-radius: 8px;
-  padding: 0.65rem 0.85rem;
-  font-size: 0.9rem;
+  border-radius: 10px;
+  padding: 0.75rem 0.95rem;
+  font-size: 16px;
   width: 100%;
   box-sizing: border-box;
   transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
 }
 
-.darkInput::placeholder, .darkTextarea::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+.darkInput::placeholder,
+.darkTextarea::placeholder {
+  color: #94a3b8;
+  opacity: 1;
 }
 
 .darkSelect option {
-  background: var(--color-secondary-navy, #0c2745);
+  background: #0f172a;
   color: #ffffff;
+  padding: 8px;
 }
 
-.darkInput:focus, .darkSelect:focus, .darkTextarea:focus {
+.darkInput:focus,
+.darkSelect:focus,
+.darkTextarea:focus {
   outline: none;
-  background: rgba(255, 255, 255, 0.14);
-  border-color: var(--color-primary-red, #e7282b);
-  box-shadow: 0 0 0 3px rgba(231, 40, 43, 0.3);
+  background: rgba(15, 23, 42, 0.95);
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
 }
 
 .redSubmitBtn {
   width: 100%;
-  padding: 0.85rem;
-  font-weight: 700;
-  font-size: 1rem;
-  background: var(--color-primary-red, #dc2626);
+  min-height: 50px;
+  padding: 0.95rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
   color: #ffffff;
-  border-radius: 8px;
-  border: none;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   cursor: pointer;
   transition: all 0.2s ease;
-  margin-top: 0.5rem;
-  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.35);
+  margin-top: 0.85rem;
+  box-shadow: 0 4px 18px rgba(220, 38, 38, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.redSubmitBtn:hover {
-  background: #b91c1c;
-  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+.redSubmitBtn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 8px 25px rgba(220, 38, 38, 0.55);
   transform: translateY(-2px);
 }
 
+.redSubmitBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 .alertSuccess {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  padding: 0.85rem 1rem;
-  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  padding: 0.95rem 1.15rem;
+  border-radius: 10px;
   margin-bottom: 1.25rem;
-  font-size: 0.9rem;
+  font-size: 0.925rem;
   font-weight: 600;
+  line-height: 1.5;
 }
 
 /* Animations */
@@ -822,26 +929,302 @@
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* Responsive */
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+  .overviewFormGrid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .hero {
+    min-height: 255px !important;
+    padding: 2.75rem 1.5rem !important;
+    background-position: 22% center !important;
+  }
+}
+
 @media (max-width: 768px) {
   .hero {
-    height: 380px;
-    min-height: 380px;
-    max-height: 380px;
-    padding: 6rem 1rem 3rem;
+    height: auto !important;
+    min-height: 205px !important;
+    padding: 2rem 1rem !important;
+    overflow: hidden !important;
+    margin-bottom: 1.5rem;
+    text-align: center;
   }
-  .heroHeadline { font-size: 2.5rem; }
-  .heroTagline { font-size: 1.1rem; }
-  .formGrid { grid-template-columns: 1fr; }
-  .formGroupFull { grid-column: span 1; }
-  .submitBtn { grid-column: span 1; }
-  .sectionTitle { grid-column: span 1; }
-  .formContainer { padding: 1.5rem; }
-  .ctaButtons { flex-direction: column; }
+  .heroOverlay {
+    background: linear-gradient(rgba(15, 23, 42, 0.48) 0%, rgba(15, 23, 42, 0.74) 100%);
+  }
+
+  .heroContent {
+    max-width: 100%;
+    padding: 0 0.5rem;
+    text-align: center;
+  }
+
+  .heroContent::before {
+    inset: -0.5rem -0.5rem;
+  }
+
+  .heroOverline {
+    font-size: 0.72rem;
+    padding: 0.35rem 0.95rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumb {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .heroHeadline {
+    font-size: 2.15rem;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+    word-break: break-word;
+  }
+
+  .heroTagline {
+    font-size: 1rem;
+    line-height: 1.55;
+    margin-bottom: 1.75rem;
+  }
+
+  .primaryButton {
+    display: inline-flex;
+    width: auto;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 0.85rem 1.85rem;
+    font-size: 1rem;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+
+  .overviewSection {
+    padding: 2.25rem 1rem 3.5rem 1rem;
+    scroll-margin-top: 95px;
+  }
+
+  .overviewContent {
+    padding: 1.75rem 1.25rem;
+    border-radius: 18px;
+    scroll-margin-top: 95px;
+  }
+
+  .overviewTitleLeft {
+    font-size: 1.75rem;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .airlinesBadgeStrip {
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .airlineChip {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .overviewFeaturesGrid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .trustStatsRow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+  }
+
+  .trustStatCard {
+    padding: 0.85rem 0.5rem;
+    border-radius: 12px;
+  }
+
+  .trustStatNum {
+    font-size: 1.45rem;
+  }
+
+  .trustStatLabel {
+    font-size: 0.78rem;
+  }
+
+  .formCard {
+    padding: 1.75rem 1.25rem;
+    border-radius: 18px;
+    scroll-margin-top: 95px;
+  }
+
+  .formHeaderTitle {
+    font-size: 1.6rem;
+  }
+
+  .formHeaderSubtitle {
+    font-size: 0.88rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .whyBook {
+    padding: 3.5rem 1rem;
+  }
+
+  .whyBookTitle {
+    font-size: 1.85rem;
+  }
+
+  .benefitsGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .benefitCard {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .faqSection {
+    padding: 3.5rem 1rem;
+  }
+
+  .ctaBanner {
+    padding: 4rem 1.25rem;
+  }
+
+  .ctaHeading {
+    font-size: 1.85rem;
+  }
+
+  .ctaText {
+    font-size: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .ctaButtons {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.85rem;
+  }
+
+  .ctaButtons a {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    min-height: 185px !important;
+    padding: 1.5rem 0.75rem 2rem !important;
+  }
+
+  .heroContent::before {
+    inset: -0.25rem -0.25rem;
+  }
+
+  .heroOverline {
+    font-size: 0.68rem;
+    padding: 0.3rem 0.8rem;
+    letter-spacing: 0.08em;
+  }
+
+  .heroHeadline {
+    font-size: 1.75rem;
+    line-height: 1.25;
+  }
+
+  .heroTagline {
+    font-size: 0.925rem;
+    line-height: 1.5;
+  }
+
+  .overviewSection {
+    padding: 1.75rem 0.85rem 3rem 0.85rem;
+    scroll-margin-top: 90px;
+  }
+
+  .overviewContent {
+    padding: 1.5rem 1rem;
+    border-radius: 16px;
+    scroll-margin-top: 90px;
+  }
+
+  .overviewTitleLeft {
+    font-size: 1.4rem;
+    line-height: 1.28;
+  }
+
+  .trustStatsRow {
+    gap: 0.45rem;
+    padding-top: 1.25rem;
+  }
+
+  .trustStatCard {
+    padding: 0.75rem 0.35rem;
+    border-radius: 10px;
+  }
+
+  .trustStatNum {
+    font-size: 1.25rem;
+  }
+
+  .trustStatLabel {
+    font-size: 0.7rem;
+  }
+
+  .formCard {
+    padding: 1.35rem 0.95rem;
+    border-radius: 16px;
+    scroll-margin-top: 90px;
+  }
+
+  .formHeaderTitle {
+    font-size: 1.45rem;
+  }
+
+  .whyBookTitle {
+    font-size: 1.55rem;
+  }
+
+  .ctaHeading {
+    font-size: 1.55rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero {
+    min-height: 185px !important;
+    padding: 1.5rem 0.75rem 2rem !important;
+  }
+
+  .heroHeadline {
+    font-size: 1.5rem;
+  }
+
+  .overviewTitleLeft {
+    font-size: 1.25rem;
+  }
+
+  .formHeaderTitle {
+    font-size: 1.3rem;
+  }
+
+  .trustStatsRow {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
 }

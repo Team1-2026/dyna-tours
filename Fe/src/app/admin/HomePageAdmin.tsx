@@ -135,7 +135,11 @@ export default function HomePageAdmin() {
     }
   };
 
-  const handleTestimonialPhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>, tIdx: number) => {
+  /** Upload a customer profile avatar for a testimonial. */
+  const handleTestimonialAvatarUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    tIdx: number
+  ) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -144,23 +148,22 @@ export default function HomePageAdmin() {
       return;
     }
 
-    // Instant local preview so it is visible immediately while uploading
     const previewUrl = URL.createObjectURL(file);
     const withPreview = [...testimonials];
-    withPreview[tIdx].photo = previewUrl;
+    withPreview[tIdx] = { ...withPreview[tIdx], avatar: previewUrl };
     setTestimonials(withPreview);
 
     setUploadingTestimonialIdx(tIdx);
-    setSaveStatus(`Uploading content image for Review #${tIdx + 1}...`);
+    setSaveStatus(`Uploading profile avatar for Review #${tIdx + 1}...`);
     try {
       const uploaded = await api.uploadImage(file);
       const updated = [...testimonials];
-      updated[tIdx].photo = uploaded.url;
+      updated[tIdx] = { ...updated[tIdx], avatar: uploaded.url };
       setTestimonials(updated);
-      setSaveStatus(`✓ Review #${tIdx + 1} content image uploaded successfully!`);
+      setSaveStatus(`✓ Review #${tIdx + 1} profile avatar uploaded successfully!`);
       setTimeout(() => setSaveStatus(null), 3000);
     } catch (err: any) {
-      alert(err.message || 'Failed to upload photo file');
+      alert(err.message || 'Failed to upload profile avatar');
       setSaveStatus(null);
     } finally {
       setUploadingTestimonialIdx(null);
@@ -168,11 +171,12 @@ export default function HomePageAdmin() {
     }
   };
 
-  const handleRemoveTestimonialPhoto = (tIdx: number) => {
+  /** Clear the customer profile avatar for a testimonial. */
+  const handleRemoveTestimonialAvatar = (tIdx: number) => {
     const updated = [...testimonials];
-    updated[tIdx].photo = '';
+    updated[tIdx] = { ...updated[tIdx], avatar: '' };
     setTestimonials(updated);
-    setSaveStatus(`Removed image for Review #${tIdx + 1}`);
+    setSaveStatus(`Removed profile avatar for Review #${tIdx + 1}`);
     setTimeout(() => setSaveStatus(null), 2500);
   };
 
@@ -705,75 +709,90 @@ export default function HomePageAdmin() {
                   style={{ width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid #cbd5e1', marginBottom: '0.75rem' }}
                 />
 
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.25rem' }}>Review Content Image (Optional)</label>
-                <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-                  {t.photo && (
-                    <div style={{ position: 'relative', width: '70px', height: '50px', borderRadius: '8px', overflow: 'hidden', border: '1px solid #cbd5e1', background: '#f8fafc', flexShrink: 0 }}>
-                      <img
-                        src={getImageUrl(t.photo)}
-                        alt={t.name}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                        onError={(e) => {
-                          const target = e.currentTarget;
-                          if (!target.dataset.triedProduction && t.photo?.startsWith('/storage')) {
-                            target.dataset.triedProduction = 'true';
-                            target.src = `https://api.dynatours.com${t.photo}`;
-                          }
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.25rem' }}>
+                    Customer Profile Avatar (Optional)
+                  </label>
+                  <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+                    {t.avatar && (
+                      <div
+                        style={{
+                          position: 'relative',
+                          width: '48px',
+                          height: '48px',
+                          borderRadius: '9999px',
+                          overflow: 'hidden',
+                          border: '1px solid #cbd5e1',
+                          background: '#f8fafc',
+                          flexShrink: 0,
                         }}
+                      >
+                        <img
+                          src={getImageUrl(t.avatar)}
+                          alt={t.name}
+                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                          onError={(e) => {
+                            const target = e.currentTarget;
+                            if (!target.dataset.triedProduction && t.avatar?.startsWith('/storage')) {
+                              target.dataset.triedProduction = 'true';
+                              target.src = `https://api.dynatours.com${t.avatar}`;
+                            }
+                          }}
+                        />
+                      </div>
+                    )}
+
+                    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                      <input
+                        type="file"
+                        id={`testimonial-avatar-${idx}`}
+                        accept="image/*"
+                        style={{ display: 'none' }}
+                        onChange={(e) => handleTestimonialAvatarUpload(e, idx)}
                       />
-                    </div>
-                  )}
 
-                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-                    <input
-                      type="file"
-                      id={`testimonial-file-${idx}`}
-                      accept="image/*"
-                      style={{ display: 'none' }}
-                      onChange={(e) => handleTestimonialPhotoUpload(e, idx)}
-                    />
-
-                    <button
-                      type="button"
-                      disabled={uploadingTestimonialIdx === idx}
-                      onClick={() => document.getElementById(`testimonial-file-${idx}`)?.click()}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '0.35rem',
-                        padding: '0.55rem 0.9rem',
-                        background: uploadingTestimonialIdx === idx ? '#94a3b8' : '#0C2745',
-                        color: '#ffffff',
-                        border: 'none',
-                        borderRadius: '6px',
-                        fontWeight: 600,
-                        fontSize: '0.8rem',
-                        cursor: uploadingTestimonialIdx === idx ? 'not-allowed' : 'pointer',
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      <span>{uploadingTestimonialIdx === idx ? '⏳ Uploading...' : (t.photo ? '📤 Change Content Image' : '📁 Upload Content Image')}</span>
-                    </button>
-
-                    {t.photo && (
                       <button
                         type="button"
-                        onClick={() => handleRemoveTestimonialPhoto(idx)}
+                        disabled={uploadingTestimonialIdx === idx}
+                        onClick={() => document.getElementById(`testimonial-avatar-${idx}`)?.click()}
                         style={{
-                          padding: '0.55rem 0.75rem',
-                          background: '#fee2e2',
-                          color: '#b91c1c',
-                          border: '1px solid #fecaca',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '0.35rem',
+                          padding: '0.55rem 0.9rem',
+                          background: uploadingTestimonialIdx === idx ? '#94a3b8' : '#0C2745',
+                          color: '#ffffff',
+                          border: 'none',
                           borderRadius: '6px',
                           fontWeight: 600,
                           fontSize: '0.8rem',
-                          cursor: 'pointer',
+                          cursor: uploadingTestimonialIdx === idx ? 'not-allowed' : 'pointer',
+                          whiteSpace: 'nowrap',
                         }}
                       >
-                        Remove
+                        <span>{uploadingTestimonialIdx === idx ? '⏳ Uploading...' : (t.avatar ? '📤 Change Avatar' : '📁 Upload Avatar')}</span>
                       </button>
-                    )}
+
+                      {t.avatar && (
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveTestimonialAvatar(idx)}
+                          style={{
+                            padding: '0.55rem 0.75rem',
+                            background: '#fee2e2',
+                            color: '#b91c1c',
+                            border: '1px solid #fecaca',
+                            borderRadius: '6px',
+                            fontWeight: 600,
+                            fontSize: '0.8rem',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          Remove
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

@@ -81,21 +81,15 @@ function HotelsDirectoryContent() {
 
   return (
     <div className={styles.pageContainer}>
-      {/* 1. Banner Image */}
-      <div className={styles.bannerContainer}>
-        <img 
-          src="/images/hotels_banner.jpg" 
-          alt="Luxury Resort Banner" 
-          className={styles.bannerImage}
-        />
-        <div className={styles.bannerOverlay} />
-      </div>
-
-      {/* 2. Page Intro Content Below the Banner */}
-      <section className={styles.pageIntroSection}>
-        <div className="container">
-          <h1 className={styles.pageTitle}>Discover the Best Hotels for Your Perfect Vacation</h1>
-          <p className={styles.pageSubtitle}>
+      {/* 1. Hero Banner */}
+      <section className={`${styles.heroBanner} responsive-hero-banner`}>
+        <img src="/images/hotels_banner.jpg" alt="Discover the Best Hotels" className="mobile-hero-banner-img" />
+        <div className={`${styles.heroOverlay} responsive-hero-overlay`} />
+        <div className={`${styles.heroContent} responsive-hero-content`}>
+          <h1 className={styles.heroTitle}>
+            Discover the Best Hotels
+          </h1>
+          <p className={styles.heroSubtitle}>
             Browse our handpicked collection of luxury resorts, premium hotels, and scenic retreats designed for ultimate comfort.
           </p>
         </div>
@@ -160,10 +154,10 @@ function HotelsDirectoryContent() {
 
         {/* 3. Listings */}
         <div className={styles.listingTitleWrap}>
-          <h2 style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--color-secondary-navy)' }}>
+          <h2 className={styles.listingTitle}>
             Popular Hotels for Your Vacation
           </h2>
-          <p style={{ color: 'var(--color-text-secondary)' }}>
+          <p className={styles.listingSubtitle}>
             Showing {hotels.length} luxury options available
           </p>
         </div>
@@ -225,7 +219,7 @@ function HotelsDirectoryContent() {
                         </span>
                       )}
                     </div>
-                    <div style={{ padding: '1.75rem' }}>
+                    <div className={styles.hotelCardBody}>
                       <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-secondary-navy)', marginBottom: '0.5rem' }}>
                         {hotel.name}
                       </h3>

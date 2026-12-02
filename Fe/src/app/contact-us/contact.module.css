@@ -9,36 +9,37 @@
 }
 
 .container {
+  width: 100%;
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 1.5rem;
+  box-sizing: border-box;
 }
 
 /* 1. Hero Section */
 .heroSection {
   position: relative;
-  height: 480px;
-  min-height: 480px;
+  height: auto;
+  min-height: 380px;
   display: flex;
   align-items: center;
   justify-content: center;
   background-size: cover;
-  background-position: left center;
+  background-position: center center;
   background-repeat: no-repeat;
   color: #ffffff;
   text-align: center;
-  padding: 7rem 1.5rem 5rem;
+  padding: 4rem 1.5rem;
   overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
 }
 
 .heroOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(15, 23, 42, 0.45) 0%,
-    rgba(15, 23, 42, 0.65) 100%
-  );
+  background: linear-gradient(rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.65) 100%);
   z-index: 1;
 }
 
@@ -47,6 +48,9 @@
   z-index: 3;
   max-width: 850px;
   margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+  text-align: center;
 }
 
 .badge {
@@ -68,22 +72,30 @@
 }
 
 .heroTitle {
-  font-size: 3.75rem;
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
   font-weight: 800;
   line-height: 1.15;
   margin-bottom: 1.25rem;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: #ffffff !important;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+}
+
+.heroHighlight {
+  color: inherit;
+  font-weight: inherit;
 }
 
 .heroSubtitle {
-  font-size: 1.25rem;
-  line-height: 1.7;
-  color: #cbd5e1;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #ffffff !important;
   margin-bottom: 2.5rem;
   max-width: 720px;
   margin-left: auto;
   margin-right: auto;
+  opacity: 0.95;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 .heroActions {
@@ -472,6 +484,8 @@
   color: #475569;
   line-height: 1.65;
   margin-bottom: 1.5rem;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .phoneList,
@@ -490,6 +504,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .phoneLink:hover,
@@ -740,79 +756,237 @@
 }
 
 /* Media Queries */
+
+/* 1. Tablet Landscape & Standard Tablet (769px to 1024px) */
 @media (max-width: 1024px) {
-  .heroTitle {
-    font-size: 2.85rem;
+  .heroSection {
+    height: auto;
+    min-height: 255px !important;
+    padding: 2.75rem 1.5rem !important;
+    background-position: 18% center !important;
   }
+  .heroTitle {
+    font-size: 2.35rem;
+    line-height: 1.2;
+  }
+  .heroSubtitle {
+    font-size: 1rem;
+    max-width: 640px;
+    margin-bottom: 1.75rem;
+  }
+  .heroActions {
+    gap: 1rem;
+  }
+  .btnPrimary,
+  .btnSecondary {
+    padding: 0.9rem 1.85rem;
+    font-size: 0.95rem;
+  }
+
   .enquiryGrid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
-  .infoGrid,
-  .quickGrid,
-  .whyContactGrid {
+
+  /* Info Strip on Tablet: Address on top spanning 2 cols, Call & Email 50/50 below */
+  .infoStripSection {
+    padding: 3.5rem 0;
+  }
+  .infoGrid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .infoCol:first-child {
+    grid-column: 1 / -1;
+  }
+  .infoCol {
+    padding: 2rem 1.75rem;
+  }
+
+  /* Services Grid on Tablet: 3x3 clean grid */
+  .whyContactSection {
+    padding: 4rem 0;
+  }
+  .whyContactGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .whyContactCard {
+    padding: 1.5rem 1.25rem;
+    border-radius: 1.25rem;
+  }
+  .whyContactTitle {
+    font-size: 1.05rem;
+  }
+  .whyContactDesc {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  /* Map on Tablet */
+  .mapSection {
+    padding: 4rem 0;
+  }
+  .mapWrapper {
+    border-radius: 1.5rem;
+  }
+  .mapIframe {
+    height: 380px;
   }
 }
 
+/* 2. Small Tablet / Large Mobile (641px to 768px) */
 @media (max-width: 768px) {
   .container {
-    padding: 0 1rem;
+    padding: 0 1.25rem;
   }
+  .heroSection {
+    height: auto;
+    min-height: 215px !important;
+    padding: 2rem 1rem !important;
+  }
+  .heroOverlay {
+    background: linear-gradient(rgba(15, 23, 42, 0.52) 0%, rgba(15, 23, 42, 0.78) 100%);
+  }
+  .heroTitle {
+    font-size: 1.9rem;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+  .heroSubtitle {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+  .scrollIndicator {
+    display: none;
+  }
+  .sectionHeader {
+    margin-bottom: 2.5rem;
+  }
+  .sectionTitle {
+    font-size: 2rem;
+  }
+  .sectionSubtitle {
+    font-size: 1rem;
+  }
+
   .brandCard {
     padding: 2.25rem 1.5rem;
     border-radius: 1.25rem;
+  }
+  .brandTagline {
+    font-size: 1.5rem;
+  }
+  .brandDesc {
+    font-size: 0.95rem;
   }
   .formCard {
     padding: 2rem 1.5rem;
     border-radius: 1rem;
   }
-  .brandTagline {
-    font-size: 1.5rem;
+
+  /* Info grid: 1 column stacked */
+  .infoGrid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .infoCol:first-child {
+    grid-column: auto;
+  }
+  .infoCol {
+    padding: 1.75rem 1.5rem;
+    border-radius: 1.25rem;
+  }
+
+  /* Services Grid: 2 columns, last spans 2 */
+  .whyContactGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .whyContactCard:last-child {
+    grid-column: span 2;
+  }
+
+  .mapIframe {
+    height: 340px;
   }
 }
 
+/* 3. Standard Mobile (<= 640px) */
 @media (max-width: 640px) {
   .container {
-    padding: 0 0.875rem;
+    padding: 0 1rem;
   }
   .heroSection {
     height: auto;
-    min-height: 380px;
-    padding: 5rem 1rem 3rem;
+    min-height: 215px !important;
+    padding: 2rem 1rem !important;
   }
   .heroTitle {
-    font-size: 2rem;
+    font-size: 1.7rem;
+    line-height: 1.22;
+    margin-bottom: 0.65rem;
   }
   .heroSubtitle {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+  }
+  .heroActions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    gap: 0.75rem;
+  }
+  .btnPrimary,
+  .btnSecondary {
+    width: 100%;
+    justify-content: center;
+    padding: 0.875rem 1.5rem;
     font-size: 0.95rem;
+    min-height: 48px;
+    box-sizing: border-box;
+  }
+
+  .sectionHeader {
+    margin-bottom: 2rem;
   }
   .sectionTitle {
-    font-size: 1.75rem;
+    font-size: 1.65rem;
+    line-height: 1.25;
+  }
+  .sectionSubtitle {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .enquirySection {
+    padding: 2.5rem 0;
   }
   .brandCard {
-    padding: 1.5rem 0.875rem;
-    border-radius: 1rem;
+    padding: 1.75rem 1rem;
+    border-radius: 1.25rem;
   }
   .brandHeader {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
   }
   .brandTagline {
     font-size: 1.35rem;
   }
   .brandDesc {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     line-height: 1.6;
   }
   .formWrapper {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
   }
   .formCard {
-    padding: 1.25rem 0.875rem;
-    border-radius: 0.875rem;
+    padding: 1.5rem 1rem;
+    border-radius: 1rem;
   }
   .formTitle {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
   }
   .formSub {
     font-size: 0.85rem;
@@ -828,41 +1002,146 @@
   .input,
   .select,
   .textarea {
-    padding: 0.7rem 0.75rem;
-    font-size: 0.9rem;
+    padding: 0.75rem 0.85rem;
+    font-size: 16px; /* Prevents auto-zoom on iOS Safari */
+    border-radius: 0.65rem;
   }
   .submitBtn {
-    padding: 0.85rem;
+    padding: 0.9rem;
+    font-size: 0.95rem;
+    min-height: 48px;
+  }
+
+  .socialHeader {
+    font-size: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+  .socialRow {
+    justify-content: flex-start;
+    gap: 0.75rem;
+  }
+  .socialBtn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .infoStripSection {
+    padding: 2.5rem 0;
+  }
+  .infoGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .infoCol {
+    padding: 1.5rem 1.25rem;
+    border-radius: 1rem;
+  }
+  .infoIcon {
+    width: 46px;
+    height: 46px;
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .infoTitle {
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+  }
+  .infoBody {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.55;
+  }
+  .phoneList,
+  .emailList {
+    gap: 0.5rem;
+  }
+  .phoneLink,
+  .emailLink {
     font-size: 0.95rem;
   }
-  .infoGrid,
-  .quickGrid,
-  .whyContactGrid,
-  .hoursGrid {
-    grid-template-columns: 1fr;
+
+  .whyContactSection {
+    padding: 2.5rem 0;
   }
-  .hoursCard {
-    flex-direction: column;
-    text-align: center;
-    gap: 1.5rem;
-    padding: 2rem 1.5rem;
+  .whyContactGrid {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+  .whyContactCard {
+    padding: 1.25rem 1rem;
+    border-radius: 1rem;
+  }
+  .whyContactCard:last-child {
+    grid-column: auto;
+  }
+  .whyContactIcon {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 0.85rem;
+  }
+  .whyContactTitle {
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+  }
+  .whyContactDesc {
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .mapSection {
+    padding: 2.5rem 0;
+  }
+  .mapWrapper {
+    border-radius: 1.25rem;
   }
   .mapIframe {
-    height: 320px;
+    height: 280px;
   }
 }
 
+/* 4. Compact Mobile (<= 480px) */
 @media (max-width: 480px) {
   .container {
-    padding: 0 0.5rem;
+    padding: 0 0.75rem;
   }
+  .heroSection {
+    min-height: 185px !important;
+    padding: 1.5rem 0.75rem !important;
+  }
+  .heroTitle {
+    font-size: 1.55rem;
+    line-height: 1.2;
+    margin-bottom: 0.55rem;
+  }
+  .heroSubtitle {
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+  }
+  .heroActions {
+    max-width: 100%;
+    padding: 0;
+    gap: 0.65rem;
+  }
+  .btnPrimary,
+  .btnSecondary {
+    padding: 0.8rem 1.25rem;
+    font-size: 0.9rem;
+    min-height: 46px;
+  }
+
+  .sectionTitle {
+    font-size: 1.45rem;
+  }
+  .sectionSubtitle {
+    font-size: 0.85rem;
+  }
+  .sectionTag {
+    font-size: 0.75rem;
+  }
+
   .brandCard {
-    padding: 1.25rem 0.65rem;
-    border-radius: 0.875rem;
-  }
-  .formCard {
-    padding: 1.15rem 0.65rem;
-    border-radius: 0.75rem;
+    padding: 1.35rem 0.75rem;
+    border-radius: 1rem;
   }
   .brandLogoWrapper {
     margin-bottom: 0.75rem;
@@ -870,7 +1149,74 @@
   .brandLogo {
     height: 38px;
   }
+  .brandTagline {
+    font-size: 1.2rem;
+  }
+  .brandDesc {
+    font-size: 0.825rem;
+  }
+
+  .formCard {
+    padding: 1.25rem 0.75rem;
+    border-radius: 0.875rem;
+  }
+  .formTitle {
+    font-size: 1.2rem;
+  }
+  .formSub {
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .socialRow {
+    gap: 0.5rem;
+    justify-content: center;
+  }
+  .socialBtn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .infoCol {
+    padding: 1.25rem 0.875rem;
+    border-radius: 0.875rem;
+  }
+  .infoTitle {
+    font-size: 1.1rem;
+  }
+
+  .whyContactCard {
+    padding: 1.15rem 0.85rem;
+    border-radius: 0.875rem;
+  }
+
+  .mapIframe {
+    height: 250px;
+  }
+}
+
+/* 5. Tiny Mobile (<= 360px) */
+@media (max-width: 360px) {
+  .container {
+    padding: 0 0.5rem;
+  }
   .heroTitle {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
+  }
+  .heroSubtitle {
+    font-size: 0.825rem;
+  }
+  .brandCard {
+    padding: 1.15rem 0.5rem;
+  }
+  .formCard {
+    padding: 1rem 0.5rem;
+  }
+  .socialBtn {
+    width: 38px;
+    height: 38px;
+  }
+  .socialRow {
+    gap: 0.35rem;
   }
 }

@@ -111,7 +111,9 @@ export default function FlightEnquiryForm() {
       )}
 
       <form onSubmit={handleSubmit} className={styles.flightForm}>
-        <h3 className={styles.formSectionHeading}>Passenger Details</h3>
+        <h3 className={styles.formSectionHeading}>
+          <span>👤</span> Passenger Details
+        </h3>
         
         <div className={styles.formGroupFull}>
           <label className={styles.formLabel}>Full Name *</label>
@@ -131,7 +133,9 @@ export default function FlightEnquiryForm() {
           <input required type="email" name="email" value={formData.email} onChange={handleChange} className={styles.darkInput} placeholder="Email Address" />
         </div>
 
-        <h3 className={styles.formSectionHeading}>Travel Details</h3>
+        <h3 className={styles.formSectionHeading}>
+          <span>✈️</span> Travel Details
+        </h3>
         
         <div className={styles.formRowGrid}>
           <div className={styles.formGroup}>

@@ -17,69 +17,6 @@ export const FeaturedHotelsSection: React.FC<FeaturedHotelsSectionProps> = ({ ho
 
   const tabs = ['All', '5-Star', '4-Star', '3-Star'];
 
-  const defaultHotels = [
-    {
-      id: 'h1',
-      name: 'The Leela Palace Udaipur',
-      city: 'Udaipur, Rajasthan',
-      star_rating: 5,
-      starting_price: 32000,
-      show_price: true,
-      banner_image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
-      category: '5-Star',
-    },
-    {
-      id: 'h2',
-      name: 'Soneva Fushi Maldives',
-      city: 'Baa Atoll, Maldives',
-      star_rating: 5,
-      starting_price: 85000,
-      show_price: true,
-      banner_image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80',
-      category: '5-Star',
-    },
-    {
-      id: 'h3',
-      name: 'Kumarakom Lake Resort',
-      city: 'Kumarakom, Kerala',
-      star_rating: 4,
-      starting_price: 24000,
-      show_price: true,
-      banner_image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
-      category: '4-Star',
-    },
-    {
-      id: 'h4',
-      name: 'Taj Exotica Resort & Spa Goa',
-      city: 'Benaulim, Goa',
-      star_rating: 5,
-      starting_price: 28000,
-      show_price: true,
-      banner_image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
-      category: '5-Star',
-    },
-    {
-      id: 'h5',
-      name: 'Grand Hyatt Kochi',
-      city: 'Kochi, Kerala',
-      star_rating: 4,
-      starting_price: 18500,
-      show_price: true,
-      banner_image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80',
-      category: '4-Star',
-    },
-    {
-      id: 'h6',
-      name: 'Spice Tree Resort Munnar',
-      city: 'Munnar, Kerala',
-      star_rating: 3,
-      starting_price: 11500,
-      show_price: true,
-      banner_image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80',
-      category: '3-Star',
-    },
-  ];
-
   const getHotelStarRating = (hotel: any): number => {
     if (hotel.star_rating !== undefined && hotel.star_rating !== null) {
       const parsed = parseInt(String(hotel.star_rating), 10);
@@ -161,24 +98,15 @@ export const FeaturedHotelsSection: React.FC<FeaturedHotelsSectionProps> = ({ ho
     // 7. Contextual name matches for known hotels
     const nameLower = (hotel.name || '').toLowerCase();
     if (nameLower.includes('blanket')) return '/images/blanket_hotel_mist.jpg';
-    if (nameLower.includes('leela')) return 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80';
-    if (nameLower.includes('soneva') || nameLower.includes('maldives')) return '/images/maldives.png';
-    if (nameLower.includes('kumarakom')) return 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80';
-    if (nameLower.includes('taj exotica') || nameLower.includes('goa')) return 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80';
-    if (nameLower.includes('hyatt') || nameLower.includes('kochi')) return 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80';
-    if (nameLower.includes('spice tree') || nameLower.includes('munnar')) return '/images/blanket_camelia.jpg';
 
     return '/images/default_hotel.png';
   };
 
-  const combinedHotels = [...(hotels || [])];
-  defaultHotels.forEach((defHotel) => {
-    if (!combinedHotels.some((h: any) => (h.name && h.name.toLowerCase() === defHotel.name.toLowerCase()) || h.id === defHotel.id)) {
-      combinedHotels.push(defHotel as any);
-    }
-  });
+  const sourceHotels = hotels || [];
 
-  const sourceHotels = combinedHotels.length > 0 ? combinedHotels : (defaultHotels as any);
+  if (!sourceHotels || sourceHotels.length === 0) {
+    return null;
+  }
 
   const filteredHotels = sourceHotels.filter((hotel: any) => {
     if (activeTab === 'All') return true;
@@ -235,76 +163,84 @@ export const FeaturedHotelsSection: React.FC<FeaturedHotelsSectionProps> = ({ ho
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.3 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+            className={displayHotels.length > 0 ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" : "w-full"}
           >
-            {displayHotels.slice(0, 4).map((hotel: any, idx: number) => {
-              const imgUrl = getHotelCardImage(hotel);
-              const isShowPrice = isPriceEnabled(hotel.show_price);
-              const rawPrice = hotel.price !== undefined && hotel.price !== null && hotel.price !== '' 
-                ? Number(hotel.price) 
-                : (hotel.starting_price !== undefined && hotel.starting_price !== null && hotel.starting_price !== '' ? Number(hotel.starting_price) : 0);
-              const shouldShowPrice = isShowPrice && rawPrice > 0;
-              const rating = getHotelStarRating(hotel);
-              const location = hotel.city || hotel.location || hotel.destination?.name || 'Luxury Destination';
-              const hotelSlug = hotel.url_slug || hotel.id;
+            {displayHotels.length > 0 ? (
+              displayHotels.slice(0, 4).map((hotel: any, idx: number) => {
+                const imgUrl = getHotelCardImage(hotel);
+                const isShowPrice = isPriceEnabled(hotel.show_price);
+                const rawPrice = hotel.price !== undefined && hotel.price !== null && hotel.price !== '' 
+                  ? Number(hotel.price) 
+                  : (hotel.starting_price !== undefined && hotel.starting_price !== null && hotel.starting_price !== '' ? Number(hotel.starting_price) : 0);
+                const shouldShowPrice = isShowPrice && rawPrice > 0;
+                const rating = getHotelStarRating(hotel);
+                const location = hotel.city || hotel.location || hotel.destination?.name || 'Luxury Destination';
+                const hotelSlug = hotel.url_slug || hotel.id;
 
-              return (
-                <motion.div
-                  key={hotel.id || idx}
-                  whileHover={{ y: -8 }}
-                  transition={{ duration: 0.3 }}
-                  className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-lg"
-                >
-                  {/* Image */}
-                  <div className="relative h-60 w-full overflow-hidden">
-                    <ResolvedImage
-                      src={imgUrl}
-                      alt={hotel.name}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                return (
+                  <motion.div
+                    key={hotel.id || idx}
+                    whileHover={{ y: -8 }}
+                    transition={{ duration: 0.3 }}
+                    className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-lg"
+                  >
+                    {/* Image */}
+                    <div className="relative h-60 w-full overflow-hidden">
+                      <ResolvedImage
+                        src={imgUrl}
+                        alt={hotel.name}
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
 
-                    {/* Rating Tag */}
-                    <div className="absolute top-4 left-4 flex items-center gap-1 rounded-full bg-black/60 backdrop-blur-md px-3 py-1 text-xs font-bold text-amber-400 border border-white/10">
-                      <Star className="h-3.5 w-3.5 fill-amber-400" />
-                      <span>{rating} Star</span>
+                      {/* Rating Tag */}
+                      <div className="absolute top-4 left-4 flex items-center gap-1 rounded-full bg-black/60 backdrop-blur-md px-3 py-1 text-xs font-bold text-amber-400 border border-white/10">
+                        <Star className="h-3.5 w-3.5 fill-amber-400" />
+                        <span>{rating} Star</span>
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Content */}
-                  <div className="flex flex-1 flex-col justify-between p-6">
-                    <div>
-                      <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                        <MapPin className="h-3.5 w-3.5 text-red-500" />
-                        <span>{location}</span>
+                    {/* Content */}
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                          <MapPin className="h-3.5 w-3.5 text-red-500" />
+                          <span>{location}</span>
+                        </div>
+
+                        <h3 className="mt-2 text-lg font-bold text-slate-900 group-hover:text-amber-600 transition-colors line-clamp-1">
+                          {hotel.name}
+                        </h3>
                       </div>
 
-                      <h3 className="mt-2 text-lg font-bold text-slate-900 group-hover:text-amber-600 transition-colors line-clamp-1">
-                        {hotel.name}
-                      </h3>
-                    </div>
+                      <div className={`mt-6 flex items-center ${shouldShowPrice ? 'justify-between' : 'justify-end'} pt-4 border-t border-slate-100`}>
+                        {shouldShowPrice && (
+                          <div>
+                            <span className="block text-[10px] uppercase font-semibold text-slate-500">Per Night</span>
+                            <span className="text-lg font-extrabold text-slate-900">{formatPrice(rawPrice)}</span>
+                          </div>
+                        )}
 
-                    <div className={`mt-6 flex items-center ${shouldShowPrice ? 'justify-between' : 'justify-end'} pt-4 border-t border-slate-100`}>
-                      {shouldShowPrice && (
-                        <div>
-                          <span className="block text-[10px] uppercase font-semibold text-slate-500">Per Night</span>
-                          <span className="text-lg font-extrabold text-slate-900">{formatPrice(rawPrice)}</span>
-                        </div>
-                      )}
-
-                      <Link
-                        href={`/hotels/${hotelSlug}`}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-black shadow-md transition-all hover:bg-amber-300 group-hover:scale-105"
-                      >
-                        <span>Book Now</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
+                        <Link
+                          href={`/hotels/${hotelSlug}`}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-black shadow-md transition-all hover:bg-amber-300 group-hover:scale-105"
+                        >
+                          <span>Book Now</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
                     </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+                  </motion.div>
+                );
+              })
+            ) : (
+              <div className="py-12 text-center text-slate-500 bg-white rounded-2xl border border-slate-200/80 p-8 shadow-sm">
+                <Hotel className="h-10 w-10 text-slate-300 mx-auto mb-3" />
+                <p className="text-base font-semibold text-slate-700">No {activeTab !== 'All' ? activeTab : ''} hotels available</p>
+                <p className="text-xs text-slate-500 mt-1">Please select another star rating or browse our complete collection.</p>
+              </div>
+            )}
           </motion.div>
         </AnimatePresence>
 

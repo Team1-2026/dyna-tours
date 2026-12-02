@@ -27,7 +27,7 @@ class ContactPageSeeder extends Seeder
                 // Office Details
                 'office_name' => 'Dyna Tours India Head Office',
                 'office_address' => 'First Floor, Marks Square Building, M C Road, Above Yes Bank, Ruby Nagar, P.O. Vazhappally, Changanassery, Kerala – 686103',
-                'google_maps_url' => 'https://maps.google.com/?q=Dyna+Tours+India+Changanassery',
+                'google_maps_url' => 'https://www.google.com/maps/place/Dyna+Tours+India/@9.4557682,76.5347182,965m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3b062608b965cfd7:0xb09f2d678d6e23e2!8m2!3d9.4557682!4d76.5347182!16s%2Fg%2F1wn322kq?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
 
                 'phone_numbers' => [
                     ['label' => 'Primary Support', 'number' => '+91 98461 50005'],
@@ -49,11 +49,11 @@ class ContactPageSeeder extends Seeder
                 'brand_description' => "Travel with confidence. Whether you're planning a holiday, business trip, honeymoon, visa application, or group tour, our experts are ready to assist you every step of the way.",
 
                 'social_links' => [
-                    ['platform' => 'Instagram', 'url' => 'https://instagram.com/dynatours', 'icon' => 'Instagram'],
-                    ['platform' => 'Facebook', 'url' => 'https://facebook.com/dynatours', 'icon' => 'Facebook'],
-                    ['platform' => 'YouTube', 'url' => 'https://youtube.com/@dynatours', 'icon' => 'Youtube'],
-                    ['platform' => 'LinkedIn', 'url' => 'https://linkedin.com/company/dynatours', 'icon' => 'Linkedin'],
-                    ['platform' => 'X (Twitter)', 'url' => 'https://x.com/dynatours', 'icon' => 'Twitter']
+                    ['platform' => 'Facebook', 'url' => 'https://www.facebook.com/DynaToursIndia/', 'icon' => 'Facebook'],
+                    ['platform' => 'Instagram', 'url' => 'https://www.instagram.com/dynatours/', 'icon' => 'Instagram'],
+                    ['platform' => 'X (Twitter)', 'url' => 'https://x.com/Dynatoursindia', 'icon' => 'X'],
+                    ['platform' => 'YouTube', 'url' => 'https://www.youtube.com/@DYNA-TOURS-INDIA', 'icon' => 'Youtube'],
+                    ['platform' => 'LinkedIn', 'url' => 'https://www.linkedin.com/company/dyna-tours/', 'icon' => 'Linkedin']
                 ],
 
                 // Quick Contact Cards
@@ -88,7 +88,7 @@ class ContactPageSeeder extends Seeder
                 ],
 
                 // Map Embed
-                'map_embed_url' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3936.574488349272!2d76.5412!3d9.4442!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b062548ad7281f7%3A0x6b44c8033ef6691c!2sChanganassery%2C%20Kerala!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin'
+                'map_embed_url' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3936.3!2d76.5347182!3d9.4557682!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b062608b965cfd7%3A0xb09f2d678d6e23e2!2sDyna%20Tours%20India!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin'
             ]);
         }
     }

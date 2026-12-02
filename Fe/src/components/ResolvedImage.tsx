@@ -75,18 +75,50 @@ export default function ResolvedImage({ src, alt, className, style, onClick, fil
     }
   }, [src]);
   
-  const combinedStyle = { ...style, ...(onClick ? { cursor: 'pointer' } : {}) };
+  const hasObjectFitClass = Boolean(
+    className && /\bobject-(cover|contain|fill|none|scale-down)\b/.test(className)
+  );
+
+  const fillStyle: React.CSSProperties = fill
+    ? {
+        position: 'absolute',
+        top: 0,
+        right: 0,
+        bottom: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+        ...(hasObjectFitClass ? {} : { objectFit: 'cover' }),
+      }
+    : {};
+
+  const combinedStyle: React.CSSProperties = {
+    ...fillStyle,
+    ...style,
+    ...(onClick ? { cursor: 'pointer' } : {}),
+  };
 
   if (loading) {
-    return <div style={{ minHeight: '100px', width: '100%', backgroundColor: '#f0f0f0', ...combinedStyle }} className={className} />;
+    return (
+      <div
+        style={{
+          ...(fill ? {} : { minHeight: '100px', width: '100%' }),
+          backgroundColor: '#f0f0f0',
+          ...combinedStyle,
+        }}
+        className={className}
+      />
+    );
   }
 
-  return <img 
-    src={imgSrc || resolved || fallback} 
-    alt={alt} 
-    className={className} 
-    onClick={onClick} 
-    onError={() => setImgSrc(fallback)}
-    style={Object.keys(combinedStyle).length > 0 ? combinedStyle : undefined} 
-  />;
+  return (
+    <img
+      src={imgSrc || resolved || fallback}
+      alt={alt}
+      className={className}
+      onClick={onClick}
+      onError={() => setImgSrc(fallback)}
+      style={Object.keys(combinedStyle).length > 0 ? combinedStyle : undefined}
+    />
+  );
 }

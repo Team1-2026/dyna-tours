@@ -1,74 +1,81 @@
+.pageContainer {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
 /* Hero Section */
 .heroSection {
   position: relative;
-  height: 480px;
-  min-height: 480px;
-  max-height: 480px;
+  min-height: 380px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   background-image: url('/images/visa_banner.jpg');
   background-size: cover;
-  background-position: center 35%;
+  background-position: center center;
   background-repeat: no-repeat;
   color: white;
-  padding: 7rem 1.5rem 5rem;
+  padding: 4rem 1.5rem;
   overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 0 !important;
 }
 
 .heroOverlay {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: linear-gradient(180deg, rgba(10, 25, 47, 0.35) 0%, rgba(10, 25, 47, 0.65) 100%);
+  inset: 0;
+  background: linear-gradient(rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.65) 100%);
   z-index: 1;
 }
 
 .heroContent {
   position: relative;
   z-index: 2;
-  max-width: 800px;
+  max-width: 850px;
   margin: 0 auto;
   text-align: center;
+  padding: 0 20px;
+  width: 100%;
+  box-sizing: border-box;
   animation: fadeInUp 0.8s ease-out;
 }
 
-.badge {
-  display: inline-block;
-  padding: 0.4rem 1.2rem;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 50px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: #ffffff;
-  margin-bottom: 1.25rem;
-}
-
 .heroTitle {
-  font-size: 3.25rem;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
   font-weight: 800;
   margin-bottom: 1rem;
-  color: #ffffff;
-  line-height: 1.15;
-  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  color: #ffffff !important;
+  line-height: 1.2;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+  letter-spacing: -0.02em;
+}
+
+.heroHighlight {
+  color: inherit;
+  font-weight: inherit;
 }
 
 .heroSubtitle {
-  font-size: 1.2rem;
-  color: #e2e8f0;
-  max-width: 650px;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: #ffffff !important;
+  max-width: 700px;
   margin: 0 auto;
   line-height: 1.6;
   opacity: 0.95;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 .searchSection {
   background-color: #f8fafc;
   padding: 2.5rem 1rem 3.5rem;
+  scroll-margin-top: 95px;
 }
 
 .searchCard {
@@ -80,6 +87,7 @@
   max-width: 800px;
   margin: 0 auto;
   border: 1px solid rgba(226, 232, 240, 0.8);
+  scroll-margin-top: 95px;
 }
 
 .visaIntroBlock {
@@ -93,6 +101,8 @@
   border-radius: var(--radius-xl, 24px);
   box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
   transition: all 0.3s ease;
+  overflow: hidden;
+  scroll-margin-top: 95px;
 }
 
 .visaIntroBlock::before {
@@ -104,7 +114,7 @@
   width: 100px;
   height: 4px;
   background: linear-gradient(90deg, var(--color-primary-red, #dc2626), #f87171);
-  border-radius: 4px 4px 0 0;
+  border-radius: 0 0 4px 4px;
 }
 
 .introBadgeWrapper {
@@ -146,6 +156,7 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
+  white-space: nowrap;
 }
 
 .introText {
@@ -155,6 +166,8 @@
   max-width: 720px;
   margin: 0 auto 2rem;
   font-weight: 450;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .introFeaturesGrid {
@@ -202,12 +215,14 @@
 /* Wave Divider */
 .waveDivider {
   position: absolute;
-  bottom: -1px; /* prevents 1px gap */
+  bottom: -1px;
+  /* prevents 1px gap */
   left: 0;
   width: 100%;
   overflow: hidden;
   line-height: 0;
-  transform: rotate(180deg); /* if SVG is top-aligned, flip it to point down to the next section */
+  transform: rotate(180deg);
+  /* if SVG is top-aligned, flip it to point down to the next section */
   z-index: 5;
 }
 
@@ -274,19 +289,229 @@
   color: var(--color-text-muted);
 }
 
+@media (max-width: 1024px) {
+  .heroSection {
+    height: auto;
+    min-height: 255px !important;
+    max-height: none;
+    padding: 2.75rem 1.5rem !important;
+    background-position: 20% center !important;
+  }
+
+  .heroTitle {
+    font-size: 2.35rem;
+  }
+
+  .visaIntroBlock {
+    margin: 3rem auto 1rem;
+    padding: 2.5rem 2rem;
+  }
+
+  .introTitle {
+    font-size: 2rem;
+  }
+}
+
 @media (max-width: 768px) {
   .heroSection {
-    padding: 6rem 0;
+    height: auto !important;
+    min-height: 205px !important;
+    max-height: none !important;
+    padding: 2rem 1rem !important;
+    overflow: hidden !important;
   }
+
+  .heroOverlay {
+    background: linear-gradient(rgba(15, 23, 42, 0.45) 0%, rgba(15, 23, 42, 0.72) 100%);
+  }
+
   .heroTitle {
-    font-size: 2.5rem;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+    word-break: break-word;
   }
+
+  .heroSubtitle {
+    font-size: 0.925rem;
+    line-height: 1.5;
+  }
+
+  .searchSection {
+    padding: 2rem 1rem 2.5rem;
+  }
+
+  .searchCard {
+    padding: 1.5rem 1.25rem;
+    border-radius: 18px;
+  }
+
   .searchForm {
     flex-direction: column;
     align-items: stretch;
+    gap: 1rem;
   }
+
   .searchBtn {
     width: 100%;
+    min-height: 48px;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .selectInput {
+    min-height: 48px;
+    font-size: 16px;
+    border-radius: 10px;
+  }
+
+  .visaIntroBlock {
+    margin: 2.25rem auto 1rem;
+    padding: 2rem 1.35rem 1.75rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+  }
+
+  .visaIntroBlock::before {
+    width: 80px;
+    height: 4px;
+  }
+
+  .introTitle {
+    font-size: 1.7rem;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+    word-break: break-word;
+  }
+
+  .introText {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin: 0 auto 1.5rem;
+    max-width: 100%;
+  }
+
+  .introFeaturesGrid {
+    gap: 0.65rem;
+    padding-top: 1.25rem;
+  }
+
+  .introFeatureItem {
+    padding: 0.5rem 1rem;
+    font-size: 0.825rem;
+  }
+
+  .visaCard {
+    padding: 1rem 1.15rem;
+    gap: 1rem;
+  }
+
+  .flagIcon {
+    width: 60px;
+    height: 60px;
+    font-size: 2.75rem;
+  }
+
+  .countryName {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroSection {
+    min-height: 175px !important;
+    padding: 1.5rem 0.75rem !important;
+  }
+
+  .heroTitle {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  .heroSubtitle {
+    font-size: 0.85rem;
+  }
+
+  .searchCard {
+    padding: 1.25rem 1rem;
+    border-radius: 16px;
+  }
+
+  .visaIntroBlock {
+    margin: 1.75rem auto 1rem;
+    padding: 1.65rem 1rem 1.5rem;
+    border-radius: 16px;
+  }
+
+  .visaIntroBlock::before {
+    width: 70px;
+    height: 3.5px;
+  }
+
+  .introBadge {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.9rem;
+    letter-spacing: 0.05em;
+  }
+
+  .introBadgeWrapper {
+    margin-bottom: 0.85rem;
+  }
+
+  .introTitle {
+    font-size: 1.45rem;
+    line-height: 1.32;
+    margin-bottom: 0.85rem;
+  }
+
+  .introText {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0 auto 1.25rem;
+  }
+
+  .introFeaturesGrid {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+    padding-top: 1rem;
+  }
+
+  .introFeatureItem {
+    width: 100%;
+    justify-content: center;
+    padding: 0.55rem 0.75rem;
+    box-sizing: border-box;
+  }
+
+  .visaCard {
+    padding: 0.85rem 1rem;
+    gap: 0.85rem;
+  }
+
+  .flagIcon {
+    width: 52px;
+    height: 52px;
+    font-size: 2.25rem;
+  }
+
+  .countryName {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .heroTitle {
+    font-size: 1.5rem;
+  }
+
+  .introTitle {
+    font-size: 1.3rem;
+  }
+
+  .visaIntroBlock {
+    padding: 1.5rem 0.85rem;
   }
 }
 
@@ -444,6 +669,7 @@
   .stampedContainer {
     grid-template-columns: 1fr;
   }
+
   .stampedList {
     grid-template-columns: 1fr;
   }
@@ -470,8 +696,10 @@
 
 .zigzagWrapper {
   position: absolute;
-  top: 25px; /* Align with center of top icon */
-  bottom: 25px; /* Align with center of bottom icon */
+  top: 25px;
+  /* Align with center of top icon */
+  bottom: 25px;
+  /* Align with center of bottom icon */
   left: 0;
   right: 0;
   z-index: 0;
@@ -512,18 +740,23 @@
 
 .processStep:nth-child(odd) {
   text-align: center;
-  justify-content: flex-start; /* Box goes to top */
-  padding-top: 70px; /* Space for top icon */
+  justify-content: flex-start;
+  /* Box goes to top */
+  padding-top: 70px;
+  /* Space for top icon */
 }
 
 .processStep:nth-child(even) {
   text-align: center;
-  justify-content: flex-end; /* Box goes to bottom */
-  padding-bottom: 70px; /* Space for bottom icon */
+  justify-content: flex-end;
+  /* Box goes to bottom */
+  padding-bottom: 70px;
+  /* Space for bottom icon */
 }
 
 .processStep:last-child {
-  padding-right: 40px; /* Prevent the last box from touching the V-shape line */
+  padding-right: 40px;
+  /* Prevent the last box from touching the V-shape line */
 }
 
 .processStep:hover {
@@ -604,9 +837,12 @@
     padding: 2rem 0 0;
     margin: 4rem auto 0;
   }
+
   .zigzagWrapper {
-    display: none; /* Hide SVG on mobile */
+    display: none;
+    /* Hide SVG on mobile */
   }
+
   .processTimeline::before {
     content: '';
     position: absolute;
@@ -620,6 +856,7 @@
     background-size: 4px 20px;
     transform: none;
   }
+
   .processTimeline::after {
     bottom: -20px;
     top: auto;
@@ -627,18 +864,21 @@
     right: auto;
     transform: rotate(180deg);
   }
+
   .processStep {
     width: 100%;
     height: auto;
     padding: 0 0 0 60px;
     margin-bottom: 2rem;
   }
+
   .processStep:nth-child(odd),
   .processStep:nth-child(even) {
     text-align: left;
     justify-content: flex-start;
   }
-  .stepNumber, 
+
+  .stepNumber,
   .processStep:nth-child(odd) .stepNumber,
   .processStep:nth-child(even) .stepNumber {
     top: 20px;
@@ -646,10 +886,12 @@
     left: 25px;
     transform: translateX(-50%);
   }
+
   .stepContent {
     position: relative;
     height: auto;
   }
+
   .processStep:nth-child(odd) .stepContent::after,
   .processStep:nth-child(even) .stepContent::after {
     left: -20px;
@@ -829,20 +1071,23 @@
   text-align: left;
 }
 
-/* Enquiry Form */
+/* ==========================================================================
+   Enquiry Form Section
+   ========================================================================== */
 .enquiryWrapper {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1.15fr;
   align-items: stretch;
   background: var(--color-secondary-navy);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-xl, 24px);
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  margin-top: 2rem;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+  margin: 1.5rem auto 0;
+  width: 100%;
 }
 
 .enquiryText {
-  padding: 4rem;
+  padding: 3.5rem 3rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -850,40 +1095,52 @@
 
 /* Override global title colors for the dark background */
 .enquiryText :global(.section-subtitle) {
-  color: #ffb3b4; /* Light red/pink for contrast */
+  color: #ffb3b4;
+  /* Light red/pink for contrast */
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: block;
 }
 
 .enquiryText :global(.section-title) {
-  color: white;
+  color: #ffffff;
   margin-bottom: 1rem;
+  font-size: 2.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .enquiryDesc {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.05rem;
   margin: 0 0 2rem;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .secureBadge {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-md);
-  color: white;
+  gap: 0.875rem;
+  padding: 0.875rem 1.15rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md, 12px);
+  color: rgba(255, 255, 255, 0.95);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 
 .secureBadge svg {
-  color: var(--color-primary-red);
+  color: #ff4d4f;
+  flex-shrink: 0;
 }
 
 .enquiryFormCard {
-  background: white;
-  padding: 4rem 3rem;
+  background: #ffffff;
+  padding: 3.5rem 3rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -892,7 +1149,8 @@
 .formGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  gap: 1.25rem;
+  width: 100%;
 }
 
 .inputGroupFull {
@@ -910,116 +1168,363 @@
 .formGrid label {
   font-size: 0.875rem;
   font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: var(--color-secondary-navy);
+  margin-bottom: 0.45rem;
+  color: var(--color-secondary-navy, #0f172a);
+}
+
+.phoneInputRow {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  width: 100%;
+}
+
+.countryCodeSelect {
+  height: 48px;
+  min-height: 48px;
+  padding: 0 0.5rem;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--color-border, #cbd5e1);
+  background-color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-secondary-navy, #0f172a);
+  outline: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  width: 90px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.countryCodeSelect:focus {
+  border-color: var(--color-primary-red, #dc2626);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.phoneInput {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+.formGrid input:not([type="checkbox"]):not([type="radio"]),
+.formGrid select {
+  height: 48px;
+  min-height: 48px;
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--color-border, #cbd5e1);
+  background-color: #ffffff;
+  font-size: 0.925rem;
+  color: var(--color-secondary-navy, #0f172a);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.formGrid textarea {
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--color-border, #cbd5e1);
+  background-color: #ffffff;
+  font-size: 0.925rem;
+  color: var(--color-secondary-navy, #0f172a);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+  min-height: 85px;
+  width: 100%;
+}
+
+.formGrid input:focus,
+.formGrid select:focus,
+.formGrid textarea:focus {
+  border-color: var(--color-primary-red, #dc2626);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
 }
 
 .submitBtn {
-  margin-top: 1rem;
-  height: 54px;
+  margin-top: 0.5rem;
+  height: 50px;
+  min-height: 50px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: var(--radius-md, 10px);
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+  transition: all var(--transition-fast, 0.2s);
+}
+
+.submitBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
 }
 
 .successMessage {
   text-align: center;
-  padding: 3rem 1rem;
+  padding: 3rem 1.5rem;
 }
 
 .successMessage svg {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .successMessage h3 {
   font-size: 1.5rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   color: var(--color-secondary-navy);
 }
 
 .successMessage p {
   color: var(--color-text-secondary);
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
+  line-height: 1.6;
 }
 
 .errorMessage {
   grid-column: span 2;
-  padding: 1rem;
+  padding: 0.85rem 1rem;
   background: #fee2e2;
   color: #b91c1c;
   border-radius: var(--radius-md);
   text-align: center;
   font-weight: 500;
+  font-size: 0.9rem;
 }
 
-@media (max-width: 992px) {
+/* Tablet Screens (1024px and below) */
+@media (max-width: 1024px) {
   .enquiryWrapper {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    max-width: 740px;
+    margin: 1rem auto 0;
+    border-radius: 20px;
   }
+
   .enquiryText {
-    padding-right: 0;
+    padding: 3rem 2.5rem 2.25rem;
     text-align: center;
+    align-items: center;
+  }
+
+  .enquiryText :global(.section-title) {
+    font-size: 2rem;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+    text-align: center;
+  }
+
+  .enquiryDesc {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 620px;
+    margin: 0 auto 1.75rem;
+    text-align: center;
+  }
+
+  .secureBadge {
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: left;
+    justify-content: center;
+  }
+
+  .enquiryFormCard {
+    padding: 2.75rem 2.5rem;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
   }
 }
 
-@media (max-width: 640px) {
+/* Mobile Screens (768px and below) */
+@media (max-width: 768px) {
+  .enquiryWrapper {
+    margin: 0.5rem auto 0;
+    border-radius: 18px;
+    max-width: 100%;
+  }
+
+  .enquiryText {
+    padding: 2.25rem 1.25rem 1.5rem;
+    text-align: center;
+    align-items: center;
+  }
+
+  .enquiryText :global(.section-subtitle) {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.35rem;
+  }
+
+  .enquiryText :global(.section-title) {
+    font-size: 1.65rem;
+    line-height: 1.25;
+    margin-bottom: 0.65rem;
+  }
+
+  .enquiryDesc {
+    font-size: 0.925rem;
+    line-height: 1.55;
+    margin: 0 auto 1.25rem;
+    max-width: 100%;
+  }
+
+  .secureBadge {
+    padding: 0.75rem 1rem;
+    font-size: 0.825rem;
+    border-radius: 10px;
+    gap: 0.75rem;
+    justify-content: center;
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .enquiryFormCard {
+    padding: 1.75rem 1.25rem;
+  }
+
   .formGrid {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
+
   .inputGroupHalf,
   .inputGroupFull {
     grid-column: span 1;
   }
-  .enquiryFormCard {
-    padding: 1.5rem;
+
+  .formGrid label {
+    font-size: 0.825rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .countryCodeSelect {
+    width: 90px;
+    height: 48px;
+    min-height: 48px;
+    font-size: 0.85rem;
+  }
+
+  .phoneInput {
+    height: 48px;
+    min-height: 48px;
+  }
+
+  .formGrid input:not([type="checkbox"]):not([type="radio"]),
+  .formGrid select {
+    height: 48px;
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .submitBtn {
+    height: 48px;
+    min-height: 48px;
+    font-size: 1rem;
+    border-radius: 10px;
+    margin-top: 0.5rem;
   }
 }
 
-/* Floating Action Button (Mobile) */
+/* Small Mobile Screens (480px and below) */
+@media (max-width: 480px) {
+  .enquiryWrapper {
+    border-radius: 16px;
+  }
+
+  .enquiryText {
+    padding: 1.75rem 1rem 1.25rem;
+  }
+
+  .enquiryText :global(.section-title) {
+    font-size: 1.45rem;
+    line-height: 1.25;
+  }
+
+  .enquiryDesc {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .secureBadge {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.775rem;
+    gap: 0.5rem;
+    border-radius: 8px;
+  }
+
+  .enquiryFormCard {
+    padding: 1.35rem 0.875rem;
+  }
+
+  .formGrid {
+    gap: 0.9rem;
+  }
+
+  .countryCodeSelect {
+    width: 82px;
+    height: 46px;
+    min-height: 46px;
+    font-size: 0.8rem;
+    padding: 0 0.35rem;
+  }
+
+  .phoneInput {
+    height: 46px;
+    min-height: 46px;
+  }
+
+  .formGrid input:not([type="checkbox"]):not([type="radio"]),
+  .formGrid select {
+    height: 46px;
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .submitBtn {
+    height: 46px;
+    min-height: 46px;
+    font-size: 0.95rem;
+    border-radius: 8px;
+  }
+}
+
+/* Floating Action Button (Mobile) - Disabled in favor of global ChatWidget */
 .floatingCTA {
-  display: none;
+  display: none !important;
 }
 
 @media (max-width: 768px) {
   .floatingCTA {
-    display: flex;
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 60px;
-    height: 60px;
-    background-color: #25D366; /* WhatsApp green */
-    color: white;
-    border-radius: var(--radius-full);
-    align-items: center;
-    justify-content: center;
-    box-shadow: var(--shadow-lg);
-    z-index: 100;
-    transition: transform var(--transition-fast);
-  }
-  .floatingCTA:active {
-    transform: scale(0.95);
+    display: none !important;
   }
 }
 
 @media (max-width: 992px) {
-  .featuresGrid, .gridContainer {
+
+  .featuresGrid,
+  .gridContainer {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .processStep::after {
     display: none;
   }
-  .enquiryWrapper {
-    grid-template-columns: 1fr;
-  }
-  .enquiryText {
-    padding: 3rem 2rem;
-  }
-  .enquiryFormCard {
-    padding: 3rem 2rem;
-  }
+
 }
 
 @media (max-width: 640px) {
-  .featuresGrid, .gridContainer {
+
+  .featuresGrid,
+  .gridContainer {
     grid-template-columns: 1fr;
   }
 }
@@ -1102,21 +1607,24 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .journeyCard {
   background: white;
   border-radius: 20px;
-  padding: 3.5rem 1.5rem 1.5rem;
+  padding: 3.5rem 1.5rem 1.75rem;
   position: relative;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
   text-align: center;
-  border: 1px solid rgba(0,0,0,0.05);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
   height: 100%;
+  box-sizing: border-box;
   transition: all var(--transition-fast);
 }
 
@@ -1138,9 +1646,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 1rem;
-  box-shadow: 0 4px 10px rgba(231, 40, 43, 0.3);
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(231, 40, 43, 0.35);
   z-index: 10;
 }
 
@@ -1156,9 +1664,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
   color: var(--color-secondary-navy);
-  border: 1px solid rgba(0,0,0,0.02);
+  border: 1px solid rgba(0, 0, 0, 0.04);
   z-index: 10;
 }
 
@@ -1168,29 +1676,216 @@
 }
 
 .journeyCardTitle {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--color-secondary-navy);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.35;
 }
 
 .journeyCardDesc {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--color-text-secondary);
   line-height: 1.6;
   margin-bottom: 0;
 }
 
-@media (max-width: 992px) {
+.processSubtitle {
+  color: var(--color-primary-red);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.processMainTitle {
+  color: var(--color-secondary-navy);
+  font-size: 2.35rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.processPlaneDivider {
+  margin: 0.35rem 0 0.85rem 0;
+  transform: rotate(90deg);
+  display: inline-block;
+}
+
+.processIntro {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+  color: #475569;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+/* Tablet Responsive: 2-column balanced grid */
+@media (max-width: 1024px) {
+  .journeyWrapper {
+    margin: 3rem auto 1.5rem;
+  }
+
+  .journeyGrid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    row-gap: 2rem;
+    column-gap: 1.5rem;
+  }
+
+  .journeyCardWrapper {
+    padding: 1.75rem 0 0;
+  }
+
+  .journeySvgContainer {
+    display: none;
+  }
+
+  .journeyCard {
+    padding: 3.25rem 1.25rem 1.5rem;
+  }
+
+  .processMainTitle {
+    font-size: 2rem;
+  }
+}
+
+/* Mobile Devices: 1-column with clean compact spacing */
+@media (max-width: 768px) {
+  .journeyWrapper {
+    margin: 2.25rem auto 1rem;
+  }
+
   .journeyGrid {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
-    row-gap: 2rem;
+    row-gap: 1.5rem;
+    column-gap: 0;
   }
+
   .journeyCardWrapper {
-    padding: 2rem 0;
+    padding: 1.5rem 0 0;
+    width: 100%;
   }
-  .journeySvgContainer {
-    display: none;
+
+  .journeyCard {
+    padding: 2.85rem 1.25rem 1.35rem;
+    border-radius: 18px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .journeyCardNumber {
+    top: -12px;
+    left: 16px;
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  .journeyCardIconWrapper {
+    top: -24px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .journeyCardIconWrapper svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .journeyCardTitle {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .journeyCardDesc {
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .processMainTitle {
+    font-size: 1.75rem;
+    line-height: 1.25;
+  }
+
+  .processIntro {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+}
+
+/* Small Mobile Screens */
+@media (max-width: 480px) {
+  .journeyWrapper {
+    margin: 1.75rem auto 0.75rem;
+  }
+
+  .journeyGrid {
+    row-gap: 1.35rem;
+  }
+
+  .journeyCardWrapper {
+    padding: 1.35rem 0 0;
+  }
+
+  .journeyCard {
+    padding: 2.65rem 1rem 1.25rem;
+    border-radius: 16px;
+  }
+
+  .journeyCardNumber {
+    top: -10px;
+    left: 14px;
+    width: 32px;
+    height: 32px;
+    font-size: 0.825rem;
+  }
+
+  .journeyCardIconWrapper {
+    top: -22px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .journeyCardIconWrapper svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .journeyCardTitle {
+    font-size: 0.98rem;
+    line-height: 1.3;
+    margin-bottom: 0.4rem;
+  }
+
+  .journeyCardDesc {
+    font-size: 0.825rem;
+    line-height: 1.5;
+  }
+
+  .processMainTitle {
+    font-size: 1.45rem;
+    line-height: 1.28;
+  }
+
+  .processIntro {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 360px) {
+  .processMainTitle {
+    font-size: 1.35rem;
+  }
+
+  .journeyCard {
+    padding: 2.5rem 0.85rem 1.15rem;
   }
 }

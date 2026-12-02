@@ -10,6 +10,23 @@ use Illuminate\Http\JsonResponse;
 class HomePageController extends Controller
 {
     /**
+     * Normalize legacy offer CTA labels (e.g. "Book Your Cruise" -> "Book Cruise").
+     */
+    private function normalizeOfferCtas(array $offers, bool &$dirty): array
+    {
+        return array_map(function ($offer) use (&$dirty) {
+            if (is_array($offer) && isset($offer['ctaText'])) {
+                $trimmed = trim((string) $offer['ctaText']);
+                if (strcasecmp($trimmed, 'Book Your Cruise') === 0) {
+                    $offer['ctaText'] = 'Book Cruise';
+                    $dirty = true;
+                }
+            }
+            return $offer;
+        }, $offers);
+    }
+
+    /**
      * Get the Home page data.
      */
     public function show(): JsonResponse
@@ -97,6 +114,30 @@ class HomePageController extends Controller
                 $about['video_thumbnail'] = 'https://img.youtube.com/vi/oH89HVptUpY/maxresdefault.jpg';
                 $dirty = true;
             }
+            $testimonials = $page->testimonials ?? null;
+            if (is_array($testimonials)) {
+                $testimonialsDirty = false;
+                $cleanedTestimonials = array_map(function ($item) use (&$testimonialsDirty) {
+                    if (is_array($item) && array_key_exists('photo', $item)) {
+                        unset($item['photo']);
+                        $testimonialsDirty = true;
+                    }
+                    return $item;
+                }, $testimonials);
+                if ($testimonialsDirty) {
+                    $page->testimonials = $cleanedTestimonials;
+                    $dirty = true;
+                }
+            }
+            $offers = $page->offers ?? null;
+            if (is_array($offers)) {
+                $offersDirty = false;
+                $cleanedOffers = $this->normalizeOfferCtas($offers, $offersDirty);
+                if ($offersDirty) {
+                    $page->offers = $cleanedOffers;
+                    $dirty = true;
+                }
+            }
             if ($dirty) {
                 $page->about = $about;
                 $page->save();
@@ -133,6 +174,20 @@ class HomePageController extends Controller
             'og_description' => 'nullable|string',
             'og_image' => 'nullable|string',
         ]);
+
+        if (!empty($validated['testimonials']) && is_array($validated['testimonials'])) {
+            $validated['testimonials'] = array_map(function ($item) {
+                if (is_array($item)) {
+                    unset($item['photo']);
+                }
+                return $item;
+            }, $validated['testimonials']);
+        }
+
+        if (!empty($validated['offers']) && is_array($validated['offers'])) {
+            $ignoredDirty = false;
+            $validated['offers'] = $this->normalizeOfferCtas($validated['offers'], $ignoredDirty);
+        }
 
         $page->fill($validated);
         $page->save();

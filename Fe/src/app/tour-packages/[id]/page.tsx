@@ -108,7 +108,7 @@ export default function TourDetailsPage({ params }: PageProps) {
         <p style={{ color: 'var(--color-text-secondary)', marginBottom: '2rem' }}>
           The tour package you are trying to view does not exist or has been moved.
         </p>
-        <Link href="/tours" className="btn btn-primary">
+        <Link href="/holidays" className="btn btn-primary">
           Back to Explore
         </Link>
       </div>
@@ -141,7 +141,7 @@ export default function TourDetailsPage({ params }: PageProps) {
 
     try {
       // Submit as an enquiry to the backend
-      await api.submitEnquiry({
+      const res = await api.submitEnquiry({
         type: 'package',
         target_id: tour.title,
         name: fullName,
@@ -154,9 +154,10 @@ export default function TourDetailsPage({ params }: PageProps) {
         message: message,
       });
 
-      // Generate booking reference e.g., DYNA-58492
+      // Generate enquiry reference e.g., DYNA-ENQ-58492
       const randomDigits = Math.floor(10000 + Math.random() * 90000);
-      const ref = `DYNA-${randomDigits}`;
+      const enquiryId = res?.enquiry?.id;
+      const ref = enquiryId ? `DYNA-ENQ-${String(enquiryId).padStart(5, '0')}` : `DYNA-ENQ-${randomDigits}`;
       setBookingRef(ref);
 
       // Create new booking record for localStorage
@@ -226,7 +227,7 @@ export default function TourDetailsPage({ params }: PageProps) {
         <div className={styles.breadcrumbs}>
           <Link href="/">Home</Link>
           <span className={styles.breadcrumbSeparator}>/</span>
-          <Link href="/tours">Tour Packages</Link>
+          <Link href="/holidays">Tour Packages</Link>
           <span className={styles.breadcrumbSeparator}>/</span>
           <span className={styles.currentBreadcrumb}>{tour.title}</span>
         </div>
@@ -264,7 +265,7 @@ export default function TourDetailsPage({ params }: PageProps) {
         {/* Layout Grid */}
         <div className={styles.grid}>
           {/* Left Column: Details & Tabs */}
-          <div>
+          <div className={styles.leftColumn}>
             {/* Main Picture */}
             <div className={styles.gallery} onClick={() => setIsZoomOpen(true)} style={{ cursor: 'pointer', overflow: 'hidden' }}>
               <ResolvedImage
@@ -284,11 +285,11 @@ export default function TourDetailsPage({ params }: PageProps) {
 
             {/* Quick Info */}
             {tour.quickInfo && tour.quickInfo.length > 0 && (
-              <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.25rem', marginBottom: '1.75rem', flexWrap: 'wrap', width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}>
                 {tour.quickInfo.map((info: any, i: number) => (
-                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1.25rem', backgroundColor: '#fff', borderRadius: '2rem', border: '1px solid #e2e8f0', boxShadow: '0 1px 2px rgba(0,0,0,0.05)', fontSize: '0.9rem', fontWeight: 600, color: 'var(--color-secondary-navy)' }}>
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1rem', backgroundColor: '#fff', borderRadius: '2rem', border: '1px solid #e2e8f0', boxShadow: '0 1px 2px rgba(0,0,0,0.05)', fontSize: '0.88rem', fontWeight: 600, color: 'var(--color-secondary-navy)', maxWidth: '100%', boxSizing: 'border-box', overflowWrap: 'break-word', wordBreak: 'break-word' }}>
                     <span dangerouslySetInnerHTML={{ __html: info.icon }} />
-                    <span>{info.text}</span>
+                    <span style={{ overflowWrap: 'break-word', wordBreak: 'break-word' }}>{info.text}</span>
                   </div>
                 ))}
               </div>
@@ -303,17 +304,21 @@ export default function TourDetailsPage({ params }: PageProps) {
               const destinations = overviewObj?.destinationsCovered || '';
               const idealTravelers = overviewObj?.idealTravelers || '';
 
+              if (!introText && !summaryText && !destinations && !idealTravelers) {
+                return null;
+              }
+
               return (
-                <div style={{ backgroundColor: '#fff', borderRadius: '1rem', padding: '2rem', marginBottom: '2rem', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #f1f5f9' }}>
+                <div className={styles.overviewContainer}>
                   <h2 className={styles.contentTitle}>Package Overview</h2>
 
                   {/* Introduction */}
                   {introText && (
-                    <div style={{ marginBottom: (summaryText || tour.description) ? '1.25rem' : '0' }}>
-                      <div style={{ color: '#dc2626', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>
+                    <div className={styles.overviewBlock}>
+                      <div className={styles.sectionSubheading}>
                         Introduction
                       </div>
-                      <p className={`${styles.overviewText} adminRichContent`} style={{ whiteSpace: 'pre-wrap' }}>
+                      <p className={`${styles.overviewText} adminRichContent`}>
                         {introText}
                       </p>
                     </div>
@@ -321,13 +326,11 @@ export default function TourDetailsPage({ params }: PageProps) {
 
                   {/* Package Summary */}
                   {(summaryText || (!introText && tour.description)) && (
-                    <div>
-                      {introText && (
-                        <div style={{ color: 'var(--color-secondary-navy)', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem', marginTop: '1.25rem' }}>
-                          Package Summary
-                        </div>
-                      )}
-                      <p className={`${styles.overviewText} adminRichContent`} style={{ whiteSpace: 'pre-wrap' }}>
+                    <div className={styles.overviewBlock}>
+                      <div className={styles.sectionSubheading}>
+                        Package Summary
+                      </div>
+                      <p className={`${styles.overviewText} adminRichContent`}>
                         {summaryText || tour.description}
                       </p>
                     </div>
@@ -335,25 +338,43 @@ export default function TourDetailsPage({ params }: PageProps) {
 
                   {/* Destinations Covered & Ideal Travelers */}
                   {(destinations || idealTravelers) && (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid #f1f5f9' }}>
+                    <div className={styles.overviewMetaGrid}>
                       {destinations && (
-                        <div style={{ backgroundColor: '#f8fafc', padding: '0.85rem 1.25rem', borderRadius: '0.5rem', border: '1px solid #e2e8f0' }}>
-                          <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 700, display: 'block', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
-                            Destinations Covered
-                          </span>
-                          <span style={{ color: 'var(--color-secondary-navy)', fontWeight: 600, fontSize: '0.95rem' }}>
-                            {destinations}
-                          </span>
+                        <div className={styles.overviewMetaCard}>
+                          <div className={styles.overviewMetaIcon}>
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                              <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                          </div>
+                          <div className={styles.overviewMetaContent}>
+                            <span className={styles.overviewMetaLabel}>
+                              Destinations Covered
+                            </span>
+                            <span className={styles.overviewMetaValue}>
+                              {destinations}
+                            </span>
+                          </div>
                         </div>
                       )}
                       {idealTravelers && (
-                        <div style={{ backgroundColor: '#f8fafc', padding: '0.85rem 1.25rem', borderRadius: '0.5rem', border: '1px solid #e2e8f0' }}>
-                          <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 700, display: 'block', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
-                            Ideal Travelers
-                          </span>
-                          <span style={{ color: 'var(--color-secondary-navy)', fontWeight: 600, fontSize: '0.95rem' }}>
-                            {idealTravelers}
-                          </span>
+                        <div className={styles.overviewMetaCard}>
+                          <div className={styles.overviewMetaIcon}>
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                              <circle cx="9" cy="7" r="4"></circle>
+                              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                          </div>
+                          <div className={styles.overviewMetaContent}>
+                            <span className={styles.overviewMetaLabel}>
+                              Ideal Travelers
+                            </span>
+                            <span className={styles.overviewMetaValue}>
+                              {idealTravelers}
+                            </span>
+                          </div>
                         </div>
                       )}
                     </div>
@@ -362,14 +383,16 @@ export default function TourDetailsPage({ params }: PageProps) {
               );
             })()}
             
-            <div style={{ backgroundColor: '#fff', borderRadius: '1rem', padding: '2rem', marginBottom: '2rem', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #f1f5f9' }}>
+            <div className={styles.highlightsContainer}>
               <h3 className={styles.contentTitle}>Key Highlights</h3>
               {tour.highlights && tour.highlights.filter((h: string) => h && h.trim()).length > 0 ? (
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div className={styles.keyHighlightsGrid}>
                   {tour.highlights.filter((h: string) => h && h.trim()).map((highlight: string, index: number) => (
-                    <div key={index} style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '0.5rem', display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                      <span style={{ fontSize: '1.25rem' }}>✨</span>
-                      <span style={{ color: 'var(--color-secondary-navy)', fontWeight: 500, fontSize: '0.95rem' }}>{highlight}</span>
+                    <div key={index} className={styles.highlightCard}>
+                      <span className={styles.highlightBulletBadge} aria-hidden="true">
+                        <span className={styles.highlightBulletDot} />
+                      </span>
+                      <span className={styles.highlightText}>{highlight}</span>
                     </div>
                   ))}
                 </div>
@@ -380,7 +403,7 @@ export default function TourDetailsPage({ params }: PageProps) {
 
             {/* Tab Navigation */}
             <div className={styles.tabsContainer}>
-              <ul className={styles.tabList} style={{ borderBottom: '1px solid #e2e8f0', marginBottom: '2rem', paddingBottom: '0' }}>
+              <ul className={styles.tabList}>
                 <li>
                   <button 
                     className={`${styles.tabBtn} ${activeTab === 'itinerary' ? styles.activeTabBtn : ''}`}
@@ -423,12 +446,12 @@ export default function TourDetailsPage({ params }: PageProps) {
                 {activeTab === 'itinerary' && (
                   <div>
                     {tour.routeOverview && tour.routeOverview.length > 0 && (
-                      <div style={{ marginBottom: '2rem', padding: '1.5rem', backgroundColor: '#f8fafc', borderRadius: '0.5rem', border: '1px solid #e2e8f0' }}>
+                      <div className={styles.routeOverviewBox}>
                         <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--color-secondary-navy)', marginBottom: '1rem' }}>Route Overview</h3>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
                           {tour.routeOverview.map((route: any, index: number) => (
                             <React.Fragment key={index}>
-                              <span style={{ fontWeight: 500, color: 'var(--color-text-primary)' }}>
+                              <span style={{ fontWeight: 500, color: 'var(--color-text-primary)', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
                                 {route.nights} {route.nights === 1 ? 'Night' : 'Nights'}
                                 {route.days ? ` / ${route.days} ${route.days === 1 ? 'Day' : 'Days'}` : ''} {route.destination}
                               </span>
@@ -462,7 +485,7 @@ export default function TourDetailsPage({ params }: PageProps) {
                               onClick={() => toggleDay(day.day)}
                             >
                               <div className={styles.accordionHeaderLeft}>
-                                <span className={styles.dayBadge}>DAY {day.day}</span>
+                                <span className={styles.dayBadge}>Day {String(day.day).replace(/^day\s*/i, '')}</span>
                                 {cleanTitle && <span className={styles.accordionTitle}>{cleanTitle}</span>}
                               </div>
                               <svg 
@@ -478,86 +501,104 @@ export default function TourDetailsPage({ params }: PageProps) {
                               </svg>
                             </button>
                             <div className={`${styles.accordionContent} ${isExpanded ? styles.contentExpanded : ''}`}>
-                              <div className={styles.itineraryGrid}>
-                                <div className={styles.itineraryLeft}>
-                                  <div className={styles.introOverline}>Day Overview</div>
-                                  <p className={styles.accordionDesc}>{day.description}</p>
-                                  
-                                  {(day.sightseeing || day.meals || day.hotel || day.transport) && (
-                                    <div className={styles.infoBoxGrid}>
-                                      {day.sightseeing && (
-                                        <div className={styles.infoBox}>
-                                          <div className={styles.infoBoxIcon}>
-                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="#e11d48" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-                                              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                              <circle cx="12" cy="12" r="3"></circle>
-                                            </svg>
-                                          </div>
-                                          <div className={styles.infoBoxContent}>
-                                            <span className={styles.infoBoxTitle}>Sightseeing</span>
-                                            <span className={styles.infoBoxSubtitle}>{day.sightseeing}</span>
-                                          </div>
-                                        </div>
-                                      )}
-                                      {day.meals && (
-                                        <div className={styles.infoBox}>
-                                          <div className={styles.infoBoxIcon}>
-                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="#e11d48" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-                                              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
-                                              <path d="M7 2v20"></path>
-                                              <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
-                                            </svg>
-                                          </div>
-                                          <div className={styles.infoBoxContent}>
-                                            <span className={styles.infoBoxTitle}>Meals</span>
-                                            <span className={styles.infoBoxSubtitle}>{day.meals}</span>
-                                          </div>
-                                        </div>
-                                      )}
-                                      {day.hotel && (
-                                        <div className={styles.infoBox}>
-                                          <div className={styles.infoBoxIcon}>
-                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="#e11d48" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-                                              <path d="M2 4v16"></path>
-                                              <path d="M2 8h18a2 2 0 0 1 2 2v10"></path>
-                                              <path d="M2 17h20"></path>
-                                              <path d="M6 8v9"></path>
-                                            </svg>
-                                          </div>
-                                          <div className={styles.infoBoxContent}>
-                                            <span className={styles.infoBoxTitle}>Hotel</span>
-                                            <span className={styles.infoBoxSubtitle}>{day.hotel}</span>
-                                          </div>
-                                        </div>
-                                      )}
-                                      {day.transport && (
-                                        <div className={styles.infoBox}>
-                                          <div className={styles.infoBoxIcon}>
-                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="#e11d48" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-                                              <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path>
-                                              <circle cx="7" cy="17" r="2"></circle>
-                                              <path d="M9 17h6"></path>
-                                              <circle cx="17" cy="17" r="2"></circle>
-                                            </svg>
-                                          </div>
-                                          <div className={styles.infoBoxContent}>
-                                            <span className={styles.infoBoxTitle}>Transport</span>
-                                            <span className={styles.infoBoxSubtitle}>{day.transport}</span>
-                                          </div>
+                              {(() => {
+                                const rawImages = [day.image, ...(Array.isArray(day.gallery) ? day.gallery : [])].filter(Boolean);
+                                const allImages = Array.from(new Set(rawImages));
+                                const displayImages = allImages.slice(0, 4);
+                                const hasGallery = displayImages.length > 0;
+
+                                const hotelVal = day.hotel || day.stay;
+                                const formatValue = (val: any, label: string) => {
+                                  if (!val) return '';
+                                  const str = String(val).trim();
+                                  if (str.toLowerCase() === label.toLowerCase() || str.toLowerCase() === 'yes' || str.toLowerCase() === 'true') {
+                                    return 'Included';
+                                  }
+                                  return str;
+                                };
+
+                                const sightseeingText = formatValue(day.sightseeing, 'sightseeing');
+                                const mealsText = formatValue(day.meals, 'meals');
+                                const hotelText = formatValue(hotelVal, 'hotel');
+                                const transportText = formatValue(day.transport, 'transport');
+
+                                const hasAmenities = Boolean(sightseeingText || mealsText || hotelText || transportText);
+
+                                return (
+                                  <div className={`${styles.itineraryGrid} ${hasGallery ? styles.itineraryGridWithGallery : ''}`}>
+                                    <div className={styles.itineraryLeft}>
+                                      <div className={styles.introOverline}>Day Overview</div>
+                                      <p className={styles.accordionDesc}>{day.description}</p>
+                                      
+                                      {hasAmenities && (
+                                        <div className={styles.infoBoxGrid}>
+                                          {sightseeingText && (
+                                            <div className={styles.infoBox}>
+                                              <div className={styles.infoBoxIcon}>
+                                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                                                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                  <circle cx="12" cy="12" r="3"></circle>
+                                                </svg>
+                                              </div>
+                                              <div className={styles.infoBoxContent}>
+                                                <span className={styles.infoBoxTitle}>Sightseeing</span>
+                                                <span className={styles.infoBoxSubtitle}>{sightseeingText}</span>
+                                              </div>
+                                            </div>
+                                          )}
+                                          {mealsText && (
+                                            <div className={styles.infoBox}>
+                                              <div className={styles.infoBoxIcon}>
+                                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                                                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                                                  <path d="M7 2v20"></path>
+                                                  <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                                                </svg>
+                                              </div>
+                                              <div className={styles.infoBoxContent}>
+                                                <span className={styles.infoBoxTitle}>Meals</span>
+                                                <span className={styles.infoBoxSubtitle}>{mealsText}</span>
+                                              </div>
+                                            </div>
+                                          )}
+                                          {hotelText && (
+                                            <div className={styles.infoBox}>
+                                              <div className={styles.infoBoxIcon}>
+                                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                                                  <path d="M2 4v16"></path>
+                                                  <path d="M2 8h18a2 2 0 0 1 2 2v10"></path>
+                                                  <path d="M2 17h20"></path>
+                                                  <path d="M6 8v9"></path>
+                                                </svg>
+                                              </div>
+                                              <div className={styles.infoBoxContent}>
+                                                <span className={styles.infoBoxTitle}>Hotel</span>
+                                                <span className={styles.infoBoxSubtitle}>{hotelText}</span>
+                                              </div>
+                                            </div>
+                                          )}
+                                          {transportText && (
+                                            <div className={styles.infoBox}>
+                                              <div className={styles.infoBoxIcon}>
+                                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                                                  <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path>
+                                                  <circle cx="7" cy="17" r="2"></circle>
+                                                  <path d="M9 17h6"></path>
+                                                  <circle cx="17" cy="17" r="2"></circle>
+                                                </svg>
+                                              </div>
+                                              <div className={styles.infoBoxContent}>
+                                                <span className={styles.infoBoxTitle}>Transport</span>
+                                                <span className={styles.infoBoxSubtitle}>{transportText}</span>
+                                              </div>
+                                            </div>
+                                          )}
                                         </div>
                                       )}
                                     </div>
-                                  )}
 
-                                </div>
-
-                                { (day.image || (day.gallery && day.gallery.length > 0) || day.logistics) && (() => {
-                                  const rawImages = [day.image, ...(Array.isArray(day.gallery) ? day.gallery : [])].filter(Boolean);
-                                  const allImages = Array.from(new Set(rawImages));
-                                  const displayImages = allImages.slice(0, 4);
-                                  return (
-                                    <div className={styles.galleryColumn}>
-                                      {displayImages.length > 0 && (
+                                    {hasGallery && (
+                                      <div className={styles.galleryColumn}>
                                         <div className={styles.thumbnailRow} style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
                                           {displayImages.map((imgUrl: string, idx: number) => {
                                             const isLastAndMore = idx === 3 && allImages.length > 4;
@@ -573,13 +614,11 @@ export default function TourDetailsPage({ params }: PageProps) {
                                             );
                                           })}
                                         </div>
-                                      )}
-                                      
-
-                                    </div>
-                                  );
-                                })()}
-                              </div>
+                                      </div>
+                                    )}
+                                  </div>
+                                );
+                              })()}
                             </div>
                           </div>
                         );
@@ -659,7 +698,7 @@ export default function TourDetailsPage({ params }: PageProps) {
                             ))}
                           </ul>
                         ) : (
-                          <p className={`${styles.overviewText} adminRichContent`} style={{ whiteSpace: 'pre-wrap' }}>
+                          <p className={`${styles.overviewText} adminRichContent`}>
                             {tour.termsAndConditions}
                           </p>
                         )}
@@ -688,7 +727,7 @@ export default function TourDetailsPage({ params }: PageProps) {
                           ))}
                         </ul>
                       ) : (
-                        <p className={`${styles.overviewText} adminRichContent`} style={{ whiteSpace: 'pre-wrap' }}>
+                        <p className={`${styles.overviewText} adminRichContent`}>
                           {tour.cancellationPolicy}
                         </p>
                       )
@@ -778,7 +817,7 @@ export default function TourDetailsPage({ params }: PageProps) {
               {/* Row 3: Phone No */}
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Phone No</label>
-                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', width: '100%' }}>
+                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}>
                   <CountryCodeSelect 
                     value={countryCode} 
                     onChange={setCountryCode} 
@@ -787,7 +826,7 @@ export default function TourDetailsPage({ params }: PageProps) {
                       border: '1px solid rgba(255, 255, 255, 0.15)', 
                       color: '#ffffff', 
                       padding: '0.65rem 0.35rem', 
-                      width: '85px',
+                      width: '78px',
                       flexShrink: 0,
                       borderRadius: 'var(--radius-md, 8px)'
                     }} 
@@ -796,7 +835,7 @@ export default function TourDetailsPage({ params }: PageProps) {
                     type="tel" 
                     placeholder="Contact number"
                     required 
-                    style={{ flex: 1, minWidth: 0 }}
+                    style={{ flex: 1, minWidth: 0, width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                   />
@@ -852,7 +891,7 @@ export default function TourDetailsPage({ params }: PageProps) {
                 type="submit" 
                 disabled={isSubmitting}
               >
-                {isSubmitting ? 'Securing Booking...' : 'Request Reservation'}
+                {isSubmitting ? 'Submitting Enquiry...' : 'Submit Holiday Enquiry'}
               </button>
             </form>
           </aside>

@@ -21,6 +21,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.dynatours.com'),
   title: 'Dyna Tours | Luxury Tours & Curated Travel Experiences',
   description: 'Embark on unforgettable journeys across the globe with Dyna Tours. We design bespoke and premium travel packages featuring Zermatt, Kyoto, Amalfi Coast, and Serengeti.',
   keywords: ['travel agency', 'luxury tours', 'vacation packages', 'swiss alps tour', 'kyoto temple tour', 'amalfi coast travel', 'serengeti safari'],
@@ -47,7 +48,7 @@ export default function RootLayout({
         flexDirection: 'column', 
         minHeight: '100vh',
         width: '100%',
-        maxWidth: '100vw',
+        maxWidth: '100%',
         overflowX: 'hidden',
         fontFamily: 'var(--font-manrope), sans-serif',
         // Define Font Variables mapping
@@ -55,7 +56,7 @@ export default function RootLayout({
         ['--font-headings' as any]: 'var(--font-manrope), sans-serif'
       }}>
         <Navbar />
-        <main className="main-content" style={{ flex: '1 0 auto' }}>
+        <main className="main-content" style={{ flex: '1 0 auto', width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'hidden' }}>
           {children}
         </main>
         <Footer />

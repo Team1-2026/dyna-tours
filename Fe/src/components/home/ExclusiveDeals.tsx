@@ -66,6 +66,8 @@ export const ExclusiveDeals: React.FC<ExclusiveDealsProps> = ({ offers }) => {
           {offers.map((offer, idx) => {
             const isFeatured = idx === activeIndex;
             const targetUrl = offer.linkTo || offer.ctaLink || '/contact';
+            const rawCta = (offer.ctaText || 'Claim Offer').trim();
+            const ctaLabel = rawCta.toLowerCase() === 'book your cruise' ? 'Book Cruise' : rawCta;
 
             return (
               <motion.div
@@ -96,11 +98,11 @@ export const ExclusiveDeals: React.FC<ExclusiveDealsProps> = ({ offers }) => {
                 </Link>
 
                 {/* Offer Details */}
-                <div className="p-6 flex flex-col justify-between h-[210px]">
+                <div className="p-5 xl:p-6 flex flex-col justify-between min-h-[205px]">
                   <div>
                     <div className="flex items-center gap-2 text-xs text-amber-400 font-medium mb-1">
-                      <Clock className="h-3.5 w-3.5" />
-                      <span>{offer.validity}</span>
+                      <Clock className="h-3.5 w-3.5 shrink-0" />
+                      <span className="truncate">{offer.validity}</span>
                     </div>
                     <Link href={targetUrl} className="block">
                       <h3 className="text-lg font-bold text-white group-hover:text-amber-300 transition-colors line-clamp-1">
@@ -112,18 +114,18 @@ export const ExclusiveDeals: React.FC<ExclusiveDealsProps> = ({ offers }) => {
                     </p>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between pt-4 border-t border-white/10">
+                  <div className="mt-4 flex items-center justify-between gap-2 pt-4 border-t border-white/10">
                     {offer.code && (
-                      <span className="text-[11px] font-mono text-neutral-400 bg-white/5 px-2.5 py-1 rounded-md border border-white/10">
+                      <span className="min-w-0 truncate whitespace-nowrap text-[10.5px] xl:text-[11px] font-mono text-neutral-400 bg-white/5 px-2 py-1 rounded-md border border-white/10">
                         Use Code: <strong className="text-white">{offer.code}</strong>
                       </span>
                     )}
                     <Link
                       href={targetUrl}
-                      className="ml-auto inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300 transition-colors"
+                      className="ml-auto shrink-0 whitespace-nowrap inline-flex items-center gap-1 text-[11px] xl:text-xs font-bold text-amber-400 hover:text-amber-300 transition-colors"
                     >
-                      <span>{offer.ctaText || 'Claim Offer'}</span>
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                      <span>{ctaLabel}</span>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
                 </div>

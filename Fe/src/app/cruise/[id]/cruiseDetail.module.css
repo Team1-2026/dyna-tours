@@ -2,57 +2,105 @@
   min-height: 100vh;
   background-color: #f8fafc;
   padding-bottom: 5rem;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 .heroBanner {
   position: relative;
-  height: 420px;
+  min-height: 380px;
   background-size: cover;
-  background-position: center;
+  background-position: center center;
+  background-repeat: no-repeat;
   display: flex;
   align-items: center;
   color: #ffffff;
+  padding: 4rem 1.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
 }
 
 .heroOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.5) 0%, rgba(15, 23, 42, 0.85) 100%);
+  background: linear-gradient(rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.65) 100%);
+  z-index: 1;
 }
 
 .heroContent {
   position: relative;
   z-index: 2;
-  max-width: 900px;
+  max-width: 850px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .breadcrumb {
-  font-size: 0.85rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  font-size: 0.875rem;
+  color: #cbd5e1;
+  margin-bottom: 1.25rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  flex-wrap: wrap;
 }
 
 .breadcrumb a {
-  color: #ffffff;
-  text-decoration: underline;
+  color: #94a3b8 !important;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb a:hover {
+  color: #ffffff !important;
+}
+
+.breadcrumb span {
+  color: #cbd5e1;
+  word-break: break-word;
 }
 
 .cruiseTitle {
-  font-size: 2.75rem;
+  font-size: 2.85rem;
   font-weight: 800;
-  margin-bottom: 0.75rem;
   line-height: 1.2;
+  margin-bottom: 0.85rem;
+  color: #ffffff !important;
+  letter-spacing: -0.02em;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .metaBadgeRow {
   display: flex;
-  gap: 1.25rem;
   align-items: center;
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.9);
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.metaBadgeRow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  max-width: 100%;
+  word-break: break-word;
 }
 
 .detailLayout {
@@ -60,12 +108,14 @@
   grid-template-columns: 1fr 360px;
   gap: 2.5rem;
   margin-top: 3rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-@media (max-width: 1024px) {
-  .detailLayout {
-    grid-template-columns: 1fr;
-  }
+.detailLayout > * {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
 }
 
 .sectionBlock {
@@ -75,6 +125,10 @@
   margin-bottom: 2rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
   border: 1px solid #e2e8f0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .blockTitle {
@@ -84,14 +138,26 @@
   margin-bottom: 1.25rem;
   border-bottom: 2px solid #f1f5f9;
   padding-bottom: 0.75rem;
+  word-break: break-word;
+}
+
+.overviewText {
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 /* Gallery */
 .galleryGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .galleryThumb {
@@ -101,6 +167,7 @@
   border-radius: 0.75rem;
   cursor: pointer;
   transition: transform 0.2s ease;
+  display: block;
 }
 
 .galleryThumb:hover {
@@ -110,8 +177,10 @@
 /* Highlights */
 .highlightsGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .highlightCard {
@@ -124,6 +193,8 @@
   font-size: 0.95rem;
   font-weight: 600;
   color: #0f172a;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 /* Itinerary */
@@ -131,23 +202,75 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .itineraryDay {
   border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
   overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .itineraryHeader {
   background-color: #f8fafc;
-  padding: 1rem 1.25rem;
+  padding: 1.15rem 1.5rem;
   font-weight: 700;
   color: #0f172a;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.itineraryHeader:hover,
+.itineraryHeaderActive {
+  background-color: #f1f5f9;
+}
+
+.dayBadgeTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.dayBadge {
+  background-color: #0f172a;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.dayTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-secondary-navy, #0f172a);
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.accordionChevron {
+  color: #94a3b8;
+  transition: transform 0.25s ease, color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.chevronRotated {
+  transform: rotate(180deg);
+  color: var(--color-primary-red, #dc2626);
 }
 
 .itineraryContent {
@@ -156,12 +279,17 @@
   font-size: 0.95rem;
   line-height: 1.7;
   font-family: var(--font-manrope), sans-serif;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
 }
 
 .itineraryContent * {
   font-family: var(--font-manrope), sans-serif !important;
   font-size: 0.95rem !important;
   line-height: 1.7 !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
 }
 
 /* Includes Excludes */
@@ -169,6 +297,12 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.incExcGrid > div {
+  min-width: 0;
 }
 
 .checkList {
@@ -177,6 +311,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  margin: 0;
 }
 
 .checkItem {
@@ -186,22 +321,28 @@
   font-size: 0.95rem;
   color: #334155;
   line-height: 1.5;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .checkIcon {
   color: #16a34a;
   font-weight: bold;
+  flex-shrink: 0;
 }
 
 .crossIcon {
   color: #dc2626;
   font-weight: bold;
+  flex-shrink: 0;
 }
 
 /* Sticky Form Sidebar */
 .stickySidebar {
   position: sticky;
   top: 100px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .sidebarCard {
@@ -210,6 +351,8 @@
   padding: 2rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   border: 1px solid #e2e8f0;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .sidebarPrice {
@@ -217,12 +360,14 @@
   font-weight: 800;
   color: #dc2626;
   margin-bottom: 1.5rem;
+  word-break: break-word;
 }
 
 /* Accordion FAQs */
 .faqItem {
   border-bottom: 1px solid #e2e8f0;
   padding: 1rem 0;
+  box-sizing: border-box;
 }
 
 .faqQuestion {
@@ -232,10 +377,201 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem;
+  word-break: break-word;
 }
 
 .faqAnswer {
   margin-top: 0.75rem;
   color: #475569;
   line-height: 1.6;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Related Cruises */
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.relatedGrid > div {
+  min-width: 0;
+}
+
+/* ========================================================
+   RESPONSIVE BREAKPOINTS (Tablets & Mobile Optimization)
+   ======================================================== */
+
+@media (max-width: 1024px) {
+  .detailLayout {
+    grid-template-columns: 100%;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .stickySidebar {
+    position: static;
+  }
+
+  .heroBanner {
+    min-height: 270px !important;
+    padding: 3rem 1.5rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroBanner {
+    height: auto;
+    min-height: 220px !important;
+    padding: 2.25rem 1rem !important;
+  }
+
+  .cruiseTitle {
+    font-size: 2rem;
+    line-height: 1.25;
+  }
+
+  .sectionBlock {
+    padding: 1.5rem 1.25rem;
+    border-radius: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .sidebarCard {
+    padding: 1.5rem 1.25rem;
+    border-radius: 1rem;
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .galleryThumb {
+    height: 130px;
+    border-radius: 0.625rem;
+  }
+
+  .highlightsGrid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .incExcGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .itineraryHeader {
+    padding: 1rem 1.15rem;
+  }
+
+  .dayTitle {
+    font-size: 0.95rem;
+  }
+
+  .itineraryContent {
+    padding: 1rem 1.15rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroBanner {
+    min-height: 195px !important;
+    padding: 1.75rem 0.75rem !important;
+  }
+
+  .cruiseTitle {
+    font-size: 1.65rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .breadcrumb {
+    font-size: 0.75rem;
+    gap: 0.35rem 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .metaBadgeRow {
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+  }
+
+  .metaBadgeRow span {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.65rem;
+  }
+
+  .detailLayout {
+    margin-top: 1.25rem;
+    gap: 1.25rem;
+  }
+
+  .sectionBlock {
+    padding: 1.25rem 0.95rem;
+    border-radius: 0.875rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .blockTitle {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .sidebarCard {
+    padding: 1.25rem 0.95rem;
+    border-radius: 0.875rem;
+  }
+
+  .sidebarPrice {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .galleryThumb {
+    height: 105px;
+    border-radius: 0.5rem;
+  }
+
+  .itineraryHeader {
+    padding: 0.85rem 0.9rem;
+    gap: 0.5rem;
+  }
+
+  .dayBadgeTitle {
+    gap: 0.5rem;
+  }
+
+  .dayBadge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.55rem;
+  }
+
+  .dayTitle {
+    font-size: 0.875rem;
+  }
+
+  .itineraryContent {
+    padding: 0.85rem 0.9rem;
+    font-size: 0.875rem;
+  }
+
+  .itineraryContent * {
+    font-size: 0.875rem !important;
+  }
+
+  .relatedGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
 }

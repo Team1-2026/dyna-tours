@@ -22,12 +22,10 @@ export default function VisaHeroBanner({ countries }: VisaHeroBannerProps) {
   return (
     <>
       {/* 1. Hero Banner Image Section */}
-      <section className={styles.heroSection}>
-        <div className={styles.heroOverlay} />
-        <div className={styles.heroContent}>
-          <div className={styles.badge}>
-            <span>✈️ Global Travel Assistance</span>
-          </div>
+      <section className={`${styles.heroSection} responsive-hero-banner`}>
+        <img src="/images/visa_banner.jpg" alt="Visa Services & Assistance" className="mobile-hero-banner-img" />
+        <div className={`${styles.heroOverlay} responsive-hero-overlay`} />
+        <div className={`${styles.heroContent} responsive-hero-content`}>
           <h1 className={styles.heroTitle}>
             Visa Services & Assistance
           </h1>
@@ -86,7 +84,8 @@ export default function VisaHeroBanner({ countries }: VisaHeroBannerProps) {
             </div>
 
             <h2 className={styles.introTitle}>
-              Apply for Your Tourist Visa <span className={styles.titleHighlight}>with Confidence</span>
+              Apply for Your Tourist Visa{' '}
+              <span className={styles.titleHighlight}>with Confidence</span>
             </h2>
 
             <p className={styles.introText}>

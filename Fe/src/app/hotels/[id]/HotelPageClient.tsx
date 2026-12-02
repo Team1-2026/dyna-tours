@@ -264,21 +264,17 @@ export default function HotelPageClient({ initialHotel, initialRelatedHotels, id
     <div className={styles.pageContainer}>
       {/* 1. Header Top Banner Image (Task 45 & Task 29) */}
       <section 
+        className={`${styles.detailHeroBanner} responsive-hero-banner`}
         style={{ 
-          backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.7)), url(${topBannerUrl})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          padding: '4.5rem 0',
-          color: '#ffffff',
-          textAlign: 'center',
-          marginBottom: '2rem'
+          backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.7)), url(${topBannerUrl})`
         }}
       >
-        <div className="container">
-          <h1 style={{ color: '#ffffff', fontSize: '2.5rem', fontWeight: 800, marginBottom: '0.5rem', textShadow: '0 2px 8px rgba(0,0,0,0.6)' }}>
+        <img src={topBannerUrl} alt={hotel.banner_heading || hotel.name} className="mobile-hero-banner-img" />
+        <div className="container responsive-hero-content">
+          <h1 className={styles.detailHeroTitle}>
             {hotel.banner_heading || hotel.name}
           </h1>
-          <p style={{ color: '#ffffff', fontSize: '1.15rem', opacity: 0.95, textShadow: '0 1px 4px rgba(0,0,0,0.6)', maxWidth: '800px', margin: '0 auto' }}>
+          <p className={styles.detailHeroTagline}>
             {hotel.banner_tagline || `${hotel.location} • ${hotel.category} Luxury Experience`}
           </p>
         </div>
@@ -471,14 +467,14 @@ export default function HotelPageClient({ initialHotel, initialRelatedHotels, id
         </div>
 
         {/* 2-Column Grid Row Below Gallery */}
-        <div className={styles.detailGrid} style={{ paddingTop: '1rem' }}>
+        <div className={styles.detailGrid}>
           
           {/* Left Side: Details */}
-          <div>
+          <div className={styles.detailLeftCol}>
 
             {/* SECTION 1: About the Hotel Details (Task 30 & Task 51) */}
             {hotel.show_details !== false && hotel.about && (
-              <div style={{ background: '#ffffff', padding: '2rem', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-premium)', marginBottom: '2rem', border: '1px solid var(--color-border)' }}>
+              <div className={styles.detailSectionCard}>
                 <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--color-secondary-navy)', marginBottom: '1rem' }}>
                   About the Hotel
                 </h2>
@@ -532,7 +528,7 @@ export default function HotelPageClient({ initialHotel, initialRelatedHotels, id
 
             {/* Hotel Video Tour */}
             {hotel.video_url && (
-              <div style={{ background: '#ffffff', padding: '2.5rem', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-premium)', marginBottom: '2.5rem', border: '1px solid var(--color-border)' }}>
+              <div className={styles.detailSectionCard}>
                 <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--color-secondary-navy)', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   🎥 Video Tour
                 </h2>
@@ -558,7 +554,7 @@ export default function HotelPageClient({ initialHotel, initialRelatedHotels, id
 
             {/* SECTION 2: Amenities (Inside Left 6-Column Size) */}
             {hotel.facilities && hotel.facilities.length > 0 && (
-              <div style={{ background: '#ffffff', padding: '2rem', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-premium)', marginBottom: '2rem', border: '1px solid var(--color-border)' }}>
+              <div className={styles.detailSectionCard}>
                 <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--color-secondary-navy)', marginBottom: '1rem' }}>
                   Amenities
                 </h2>
@@ -785,7 +781,7 @@ export default function HotelPageClient({ initialHotel, initialRelatedHotels, id
               <h2 style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--color-secondary-navy)' }}>
                 Available Room Categories
               </h2>
-              <p style={{ color: 'var(--color-text-secondary)', marginBottom: '2rem' }}>
+              <p style={{ fontSize: '0.95rem', lineHeight: '1.6', color: 'var(--color-text-secondary)', marginBottom: '2rem' }}>
                 Select from our premium accommodations. Rates include breakfast.
               </p>
 
@@ -817,7 +813,7 @@ export default function HotelPageClient({ initialHotel, initialRelatedHotels, id
                         <h3 className={styles.roomTitle}>{room.type}</h3>
                         
                         {room.description && (
-                          <p style={{ fontSize: '0.85rem', color: 'var(--color-text-secondary)', marginBottom: '1rem', lineHeight: '1.6' }}>
+                          <p style={{ fontSize: '0.95rem', color: 'var(--color-text-secondary)', marginBottom: '1rem', lineHeight: '1.65' }}>
                             {room.description}
                           </p>
                         )}

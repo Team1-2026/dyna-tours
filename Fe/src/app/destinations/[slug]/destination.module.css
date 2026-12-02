@@ -11,23 +11,27 @@
 /* Hero Banner Section */
 .heroBanner {
   position: relative;
-  height: 460px;
-  min-height: 460px;
-  max-height: 460px;
+  min-height: 380px;
   background-size: cover;
-  background-position: center;
+  background-position: center center;
+  background-repeat: no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #ffffff;
+  padding: 4rem 1.5rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  overflow: hidden;
 }
 
 .heroOverlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(to bottom, rgba(12, 39, 69, 0.4), rgba(12, 39, 69, 0.85));
+  inset: 0;
+  background: linear-gradient(rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.65) 100%);
+  z-index: 1;
 }
 
 .heroContent {
@@ -35,8 +39,11 @@
   z-index: 2;
   text-align: center;
   color: #ffffff;
-  max-width: 800px;
-  padding: 0 1.5rem;
+  max-width: 850px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
 }
 
 .parentBadge {
@@ -53,17 +60,63 @@
 }
 
 .heroTitle {
-  font-size: 3.5rem;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
   font-weight: 800;
-  color: #ffffff;
+  color: #ffffff !important;
   margin-bottom: 1rem;
-  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+}
+
+.heroHighlight {
+  color: inherit;
+  font-weight: inherit;
 }
 
 .heroSubtitle {
-  font-size: 1.25rem;
-  font-weight: 400;
-  opacity: 0.9;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  color: #ffffff !important;
+  opacity: 0.95;
+  max-width: 720px;
+  margin: 0 auto;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 1024px) {
+  .heroBanner {
+    min-height: 270px !important;
+    padding: 3rem 1.5rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroBanner {
+    min-height: 220px !important;
+    padding: 2.25rem 1rem !important;
+  }
+  .heroTitle {
+    font-size: 1.85rem;
+    margin-bottom: 0.65rem;
+  }
+  .heroSubtitle {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroBanner {
+    min-height: 190px !important;
+    padding: 1.75rem 0.75rem !important;
+  }
+  .heroTitle {
+    font-size: 1.55rem;
+  }
+  .heroSubtitle {
+    font-size: 0.875rem;
+  }
 }
 
 /* Two Column Grid for Overview & Plan Your Trip (6 cols each) */

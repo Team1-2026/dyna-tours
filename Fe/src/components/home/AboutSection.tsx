@@ -61,25 +61,25 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
   return (
     <>
-      <section className="bg-[#0C2745] py-24 text-white relative overflow-hidden">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#0C2745] py-14 sm:py-20 lg:py-24 text-white relative overflow-hidden w-full">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
             
             {/* Left Side: Video Thumbnail with Circular Play Button */}
             <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="lg:col-span-6 relative"
+              transition={{ duration: 0.7 }}
+              className="lg:col-span-6 relative w-full min-w-0"
             >
               <div 
                 onClick={() => setIsVideoOpen(true)}
-                className="relative overflow-hidden rounded-3xl border border-white/10 shadow-2xl group cursor-pointer"
+                className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 shadow-2xl group cursor-pointer"
               >
                 <div
-                  className="h-[260px] sm:h-[400px] md:h-[500px] w-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                  className="aspect-video w-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                   style={{ backgroundImage: `url('${getImageUrl(displayThumbnail)}')` }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-neutral-950/30 to-transparent" />
@@ -90,15 +90,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                     e.stopPropagation();
                     setIsVideoOpen(true);
                   }}
-                  className="absolute inset-0 m-auto flex h-14 w-14 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-red-600/90 text-white shadow-2xl backdrop-blur-md transition-all duration-300 hover:scale-115 hover:bg-red-500 group-hover:shadow-red-600/40"
+                  className="absolute inset-0 m-auto flex h-14 w-14 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-red-600/90 text-white shadow-2xl backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-red-500 group-hover:shadow-red-600/40"
                   aria-label="Play Brand Video"
                 >
                   <Play className="h-6 w-6 sm:h-8 sm:w-8 fill-white ml-0.5 sm:ml-1" />
                 </button>
 
                 {/* Experience Badge */}
-                <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 flex items-center gap-2.5 sm:gap-3 rounded-2xl bg-neutral-900/90 p-3 sm:p-4 border border-white/10 backdrop-blur-md">
-                  <span className="text-2xl sm:text-4xl font-extrabold text-amber-400">{yearsExperience}+</span>
+                <div className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 flex items-center gap-2 sm:gap-3 rounded-xl sm:rounded-2xl bg-neutral-900/90 px-3 py-2 sm:p-4 border border-white/10 backdrop-blur-md">
+                  <span className="text-xl sm:text-4xl font-extrabold text-amber-400 leading-none">{yearsExperience}+</span>
                   <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-neutral-300 leading-snug">
                     Years of Travel<br />Excellence
                   </span>
@@ -108,31 +108,31 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
             {/* Right Side: Content & Animated Counter Stats */}
             <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="lg:col-span-6 flex flex-col justify-center"
+              transition={{ duration: 0.7 }}
+              className="lg:col-span-6 w-full min-w-0 flex flex-col justify-center"
             >
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-red-500">
+              <span className="block text-center lg:text-left text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.25em] text-red-500">
                 {subtitle}
               </span>
 
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl text-white leading-tight">
+              <h2 className="mt-2 text-center lg:text-left text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
                 {title}
               </h2>
 
-              <p className="mt-4 text-[0.95rem] text-slate-300 leading-[1.7] font-normal" style={{ fontFamily: 'var(--font-manrope), sans-serif' }}>
+              <p className="mt-4 text-center lg:text-left text-sm sm:text-[0.95rem] text-slate-300 leading-[1.7] font-normal max-w-2xl mx-auto lg:mx-0" style={{ fontFamily: 'var(--font-manrope), sans-serif' }}>
                 {description1}
               </p>
 
-              <p className="mt-3 text-[0.95rem] text-slate-300 leading-[1.7] font-normal" style={{ fontFamily: 'var(--font-manrope), sans-serif' }}>
+              <p className="mt-3 text-center lg:text-left text-sm sm:text-[0.95rem] text-slate-300 leading-[1.7] font-normal max-w-2xl mx-auto lg:mx-0" style={{ fontFamily: 'var(--font-manrope), sans-serif' }}>
                 {description2}
               </p>
 
               {/* Highlights */}
               <div 
-                className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-[0.95rem] font-medium text-slate-200"
+                className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 text-sm sm:text-[0.95rem] font-medium text-slate-200 w-fit sm:w-full max-w-md sm:max-w-none mx-auto lg:mx-0"
                 style={{ fontFamily: 'var(--font-manrope), sans-serif' }}
               >
                 <div className="flex items-center gap-2.5">
@@ -154,23 +154,23 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               </div>
 
               {/* Counter Statistics Grid */}
-              <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10">
+              <div className="mt-7 sm:mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-white/10 w-full items-stretch">
                 {stats.map((stat) => {
                   const Icon = getStatIcon(stat.iconName);
                   return (
                     <motion.div
                       key={stat.id}
-                      initial={{ scale: 0.9, opacity: 0 }}
+                      initial={{ scale: 0.94, opacity: 0 }}
                       whileInView={{ scale: 1, opacity: 1 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.5 }}
-                      className="text-center p-3 rounded-2xl bg-neutral-900/60 border border-white/5"
+                      transition={{ duration: 0.45 }}
+                      className="flex flex-col items-center justify-center text-center p-3 sm:p-3.5 rounded-2xl bg-neutral-900/60 border border-white/5 min-w-0"
                     >
-                      <Icon className="h-5 w-5 text-amber-400 mx-auto mb-1" />
-                      <div className="text-2xl font-extrabold text-white">
+                      <Icon className="h-5 w-5 text-amber-400 mx-auto mb-1 shrink-0" />
+                      <div className="text-xl sm:text-2xl font-extrabold text-white leading-tight">
                         {stat.number}{stat.suffix}
                       </div>
-                      <div className="text-[11px] text-neutral-400 mt-0.5 leading-tight">
+                      <div className="text-[11px] text-neutral-400 mt-1 leading-tight break-words">
                         {stat.label}
                       </div>
                     </motion.div>
@@ -179,10 +179,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               </div>
 
               {/* CTA Button */}
-              <div className="mt-8">
+              <div className="mt-7 sm:mt-8 flex justify-center lg:justify-start">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-8 py-3.5 text-sm font-semibold text-white shadow-xl shadow-red-600/30 transition-all hover:scale-105 hover:from-red-500 hover:to-rose-500"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-7 sm:px-8 py-3 sm:py-3.5 text-sm font-semibold text-white shadow-xl shadow-red-600/30 transition-all hover:scale-105 hover:from-red-500 hover:to-rose-500"
                 >
                   <span>Read More About Us</span>
                   <ArrowRight className="h-4 w-4" />

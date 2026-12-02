@@ -12,6 +12,7 @@ interface ImageZoomModalProps {
 
 export default function ImageZoomModal({ isOpen, onClose, images, initialIndex }: ImageZoomModalProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -53,12 +54,30 @@ export default function ImageZoomModal({ isOpen, onClose, images, initialIndex }
     setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const diff = touchStartX - touchEndX;
+    if (diff > 50) {
+      handleNext();
+    } else if (diff < -50) {
+      handlePrev();
+    }
+    setTouchStartX(null);
+  };
+
   const currentImageUrl = images[currentIndex] || '';
 
   return (
     <div 
       style={styles.overlay} 
       onClick={onClose}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
       {/* Top bar controls */}
       <div style={styles.topBar}>
@@ -82,7 +101,7 @@ export default function ImageZoomModal({ isOpen, onClose, images, initialIndex }
       {images.length > 1 && (
         <button 
           type="button"
-          style={{ ...styles.navBtn, left: '24px' }} 
+          style={{ ...styles.navBtn, left: 'clamp(8px, 3vw, 24px)' }} 
           onClick={handlePrev}
           aria-label="Previous image"
         >
@@ -106,7 +125,7 @@ export default function ImageZoomModal({ isOpen, onClose, images, initialIndex }
       {images.length > 1 && (
         <button 
           type="button"
-          style={{ ...styles.navBtn, right: '24px' }} 
+          style={{ ...styles.navBtn, right: 'clamp(8px, 3vw, 24px)' }} 
           onClick={handleNext}
           aria-label="Next image"
         >
@@ -139,7 +158,7 @@ const styles = {
     top: 0,
     left: 0,
     right: 0,
-    padding: '20px 30px',
+    padding: 'clamp(12px, 3vw, 20px) clamp(16px, 4vw, 30px)',
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -193,12 +212,12 @@ const styles = {
     position: 'absolute' as const,
     top: '50%',
     transform: 'translateY(-50%)',
-    background: 'rgba(255, 255, 255, 0.08)',
-    border: '1px solid rgba(255, 255, 255, 0.15)',
+    background: 'rgba(255, 255, 255, 0.12)',
+    border: '1px solid rgba(255, 255, 255, 0.2)',
     color: '#ffffff',
-    fontSize: '20px',
-    width: '54px',
-    height: '54px',
+    fontSize: 'clamp(16px, 4vw, 20px)',
+    width: 'clamp(40px, 8vw, 54px)',
+    height: 'clamp(40px, 8vw, 54px)',
     borderRadius: '50%',
     cursor: 'pointer',
     display: 'flex',

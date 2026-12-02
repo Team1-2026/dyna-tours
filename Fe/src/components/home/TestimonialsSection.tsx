@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Star, Quote, ChevronLeft, ChevronRight, CheckCircle2, MapPin, X, ZoomIn } from 'lucide-react';
+import { Star, Quote, ChevronLeft, ChevronRight, CheckCircle2, MapPin } from 'lucide-react';
 import { Testimonial, defaultTestimonials } from '@/data/homeData';
 import { getImageUrl } from '@/lib/api';
 
@@ -10,11 +10,38 @@ interface TestimonialsSectionProps {
   testimonials?: Testimonial[];
 }
 
+const GOOGLE_AVATAR_COLORS = [
+  '#1A73E8', // Google Blue
+  '#D93025', // Google Red
+  '#188038', // Google Green
+  '#E37400', // Google Amber/Orange
+  '#8430CE', // Google Purple
+  '#007B83', // Google Teal
+  '#C2185B', // Deep Rose
+  '#3949AB', // Indigo
+];
+
+/** Deterministic Google-Reviews-style background color derived from reviewer name. */
+function getAvatarColor(name: string): string {
+  const clean = (name || 'Traveller').trim();
+  let hash = 0;
+  for (let i = 0; i < clean.length; i++) {
+    hash = clean.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return GOOGLE_AVATAR_COLORS[Math.abs(hash) % GOOGLE_AVATAR_COLORS.length];
+}
+
+/** First uppercase initial for Google-Reviews-style letter avatars. */
+function getAvatarInitial(name: string): string {
+  const clean = (name || 'T').trim();
+  return clean ? clean.charAt(0).toUpperCase() : 'T';
+}
+
 export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testimonials = defaultTestimonials }) => {
   const list = (testimonials && testimonials.length > 0) ? testimonials : defaultTestimonials;
   const [startIndex, setStartIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [selectedModalImage, setSelectedModalImage] = useState<string | null>(null);
+  const [failedAvatars, setFailedAvatars] = useState<Record<string, boolean>>({});
   const [cardsPerView, setCardsPerView] = useState(3);
 
   useEffect(() => {
@@ -151,48 +178,70 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testim
                   <p className="text-slate-700 text-[0.95rem] leading-relaxed italic mb-5 relative z-10 line-clamp-4">
                     "{testimonial.review}"
                   </p>
-
-                  {/* Optional Review Content Image (e.g. WhatsApp review screenshot or customer tour photo) */}
-                  {testimonial.photo && !testimonial.photo.includes('unsplash.com') && (
-                    <div className="mb-4 relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm group/img">
-                      <img
-                        src={getImageUrl(testimonial.photo)}
-                        alt={`Review by ${testimonial.name}`}
-                        className="w-full h-44 object-cover object-top hover:scale-105 transition-transform duration-300 cursor-pointer"
-                        onClick={() => setSelectedModalImage(getImageUrl(testimonial.photo))}
-                        onError={(e) => {
-                          const target = e.currentTarget;
-                          if (!target.dataset.triedProduction && testimonial.photo?.startsWith('/storage')) {
-                            target.dataset.triedProduction = 'true';
-                            target.src = `https://api.dynatours.com${testimonial.photo}`;
-                          } else {
-                            target.style.display = 'none';
-                          }
-                        }}
-                      />
-                      <div 
-                        onClick={() => setSelectedModalImage(getImageUrl(testimonial.photo))}
-                        className="absolute inset-0 bg-black/25 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center cursor-pointer gap-1.5"
-                      >
-                        <span className="bg-white/95 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-full shadow-md backdrop-blur-sm flex items-center gap-1.5">
-                          <ZoomIn className="h-3.5 w-3.5 text-amber-500" />
-                          View Image
-                        </span>
-                      </div>
-                    </div>
-                  )}
                 </div>
 
-                {/* Bottom Reviewer Information (No avatar circle) */}
+                {/* Bottom Reviewer Information (Google-Reviews-style Avatar & Profile) */}
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3 relative z-10">
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-base font-bold text-slate-900 truncate group-hover:text-amber-600 transition-colors">
-                      {testimonial.name}
-                    </h3>
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                    {/* Customer Profile Picture or Google-style Colored Initial Avatar */}
+                    <div className="relative h-11 w-11 shrink-0">
+                      {testimonial.avatar && !failedAvatars[testimonial.id] ? (
+                        <img
+                          src={getImageUrl(testimonial.avatar)}
+                          alt={testimonial.name}
+                          className="h-11 w-11 rounded-full object-cover ring-2 ring-slate-100 shadow-sm"
+                          onError={(e) => {
+                            const target = e.currentTarget;
+                            if (!target.dataset.triedProduction && testimonial.avatar?.startsWith('/storage')) {
+                              target.dataset.triedProduction = 'true';
+                              target.src = `https://api.dynatours.com${testimonial.avatar}`;
+                            } else {
+                              setFailedAvatars((prev) => ({ ...prev, [testimonial.id]: true }));
+                            }
+                          }}
+                        />
+                      ) : (
+                        <div
+                          className="h-11 w-11 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-sm ring-2 ring-white select-none"
+                          style={{ backgroundColor: getAvatarColor(testimonial.name) }}
+                          aria-hidden="true"
+                        >
+                          {getAvatarInitial(testimonial.name)}
+                        </div>
+                      )}
+
+                      {/* Mini Google-Reviews-style Verified Badge */}
+                      <span
+                        className="absolute -bottom-0.5 -right-0.5 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-slate-200/80"
+                        title="Verified Traveller"
+                      >
+                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden="true">
+                          <circle cx="12" cy="12" r="10" fill="#1A73E8" />
+                          <path
+                            d="M9.5 12.2l1.8 1.8 3.7-4"
+                            fill="none"
+                            stroke="#ffffff"
+                            strokeWidth="2.3"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-[0.95rem] font-bold text-slate-900 truncate group-hover:text-amber-600 transition-colors leading-tight">
+                        {testimonial.name}
+                      </h3>
+                      <p className="text-xs text-slate-500 truncate mt-0.5">
+                        {[testimonial.location, testimonial.date].filter(Boolean).join(' • ') || 'Verified Traveller'}
+                      </p>
+                    </div>
                   </div>
-                  <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1 shrink-0">
+
+                  <span className="text-[11px] font-semibold text-emerald-600 flex items-center gap-1 shrink-0 bg-emerald-50/80 px-2.5 py-1 rounded-full border border-emerald-100">
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                    Verified Customer
+                    <span>Verified</span>
                   </span>
                 </div>
               </motion.div>
@@ -215,32 +264,6 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testim
                 aria-label={`Go to review ${idx + 1}`}
               />
             ))}
-          </div>
-        )}
-
-        {/* Full Image Preview Modal */}
-        {selectedModalImage && (
-          <div 
-            className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 backdrop-blur-sm"
-            onClick={() => setSelectedModalImage(null)}
-          >
-            <div 
-              className="relative max-w-3xl max-h-[90vh] bg-white rounded-2xl overflow-hidden p-2 shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button 
-                onClick={() => setSelectedModalImage(null)}
-                className="absolute top-4 right-4 z-10 bg-black/70 text-white rounded-full p-2 hover:bg-black transition-colors"
-                aria-label="Close Preview"
-              >
-                <X className="h-5 w-5" />
-              </button>
-              <img 
-                src={selectedModalImage} 
-                alt="Review attachment preview" 
-                className="max-h-[82vh] w-auto max-w-full object-contain rounded-xl mx-auto" 
-              />
-            </div>
           </div>
         )}
 

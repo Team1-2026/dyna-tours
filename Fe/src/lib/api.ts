@@ -1798,6 +1798,10 @@ export const getPackages = async (): Promise<any[]> => {
 
   const mapPackage = (p: any) => ({
     ...p,
+    name: p.name || p.title || '',
+    title: p.title || p.name || '',
+    destinationName: p.destinationName || p.destination || '',
+    citiesCovered: p.citiesCovered || p.cities_covered || p.overview?.destinationsCovered || p.overview?.destinations_covered || (Array.isArray(p.route_overview) && p.route_overview.length > 0 ? p.route_overview.join(', ') : '') || p.destination || '',
     durationDays: p.duration_days ?? p.durationDays ?? 1,
     durationNights: p.duration_nights ?? p.durationNights ?? 0,
     reviewsCount: p.reviews_count ?? p.reviewsCount ?? 0,
@@ -1921,6 +1925,10 @@ export const getPackageById = async (id: string): Promise<any | null> => {
       }
       return {
         ...serverPkg,
+        name: serverPkg.name || serverPkg.title || '',
+        title: serverPkg.title || serverPkg.name || '',
+        destinationName: serverPkg.destinationName || serverPkg.destination || '',
+        citiesCovered: serverPkg.citiesCovered || serverPkg.cities_covered || serverPkg.overview?.destinationsCovered || serverPkg.overview?.destinations_covered || (Array.isArray(serverPkg.route_overview) && serverPkg.route_overview.length > 0 ? serverPkg.route_overview.join(', ') : '') || serverPkg.destination || '',
         durationDays: serverPkg.duration_days ?? serverPkg.durationDays ?? 1,
         durationNights: serverPkg.duration_nights ?? serverPkg.durationNights ?? 0,
         reviewsCount: serverPkg.reviews_count ?? serverPkg.reviewsCount ?? 0,
@@ -2584,6 +2592,23 @@ export const setSectionVisibility = (visibility: SectionVisibility): void => {
     localStorage.setItem('dyna_section_visibility', JSON.stringify(visibility));
     window.dispatchEvent(new Event('dyna_section_visibility_changed'));
   }
+};
+
+export interface NewsletterSubscribeResponse {
+  message: string;
+  already_subscribed?: boolean;
+  email_sent?: boolean;
+  mailer?: string;
+}
+
+// --- Newsletter API ---
+export const newsletterApi = {
+  subscribe: async (email: string): Promise<NewsletterSubscribeResponse> => {
+    return await apiFetch<NewsletterSubscribeResponse>('/newsletter/subscribe', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    });
+  },
 };
 
 

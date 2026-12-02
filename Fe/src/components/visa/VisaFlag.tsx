@@ -36,34 +36,57 @@ export const emojiToCountryCode = (flagEmoji?: string): string | null => {
 export const countryNameToCode = (name?: string): string | null => {
   if (!name) return null;
   const clean = name.toLowerCase().trim();
+  const compact = clean.replace(/[\s_-]+/g, '');
 
   const aliasMap: Record<string, string> = {
     'uae': 'ae',
     'dubai': 'ae',
+    'unitedarabemirates': 'ae',
     'uk': 'gb',
-    'great britain': 'gb',
+    'unitedkingdom': 'gb',
+    'greatbritain': 'gb',
     'england': 'gb',
     'scotland': 'gb',
     'wales': 'gb',
     'usa': 'us',
+    'unitedstates': 'us',
     'america': 'us',
+    'newzealand': 'nz',
+    'southkorea': 'kr',
     'korea': 'kr',
+    'hongkong': 'hk',
     'bali': 'id',
     'türkiye': 'tr',
+    'turkiye': 'tr',
+    'czechia': 'cz',
+    'czechrepublic': 'cz',
     'schengen': 'eu',
     'europe': 'eu',
+    'srilanka': 'lk',
+    'southafrica': 'za',
+    'saudiarabia': 'sa',
   };
 
   if (aliasMap[clean]) return aliasMap[clean];
+  if (aliasMap[compact]) return aliasMap[compact];
 
-  const matched = COUNTRIES_LIST.find(c => c.name.toLowerCase() === clean);
+  const matched = COUNTRIES_LIST.find(
+    (c) =>
+      c.name.toLowerCase() === clean ||
+      c.name.toLowerCase().replace(/[\s_-]+/g, '') === compact
+  );
   if (matched) return matched.code.toLowerCase();
 
   // Partial match fallback
   for (const [alias, code] of Object.entries(aliasMap)) {
-    if (clean.includes(alias)) return code;
+    if (clean.includes(alias) || compact.includes(alias)) return code;
   }
-  const partial = COUNTRIES_LIST.find(c => c.name.toLowerCase().includes(clean) || clean.includes(c.name.toLowerCase()));
+  const partial = COUNTRIES_LIST.find(
+    (c) =>
+      c.name.toLowerCase().includes(clean) ||
+      clean.includes(c.name.toLowerCase()) ||
+      c.name.toLowerCase().replace(/[\s_-]+/g, '').includes(compact)
+  );
   if (partial) return partial.code.toLowerCase();
 
   return null;

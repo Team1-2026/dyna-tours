@@ -207,7 +207,7 @@ class AboutPageController extends Controller
 
                 // 10. Call To Action (CTA)
                 'cta_title' => "Let's Plan Your Next Adventure",
-                'cta_description' => 'Connect with our travel experts today and let us create a customized travel experience tailored to your exact needs and preferences.',
+                'cta_description' => 'Connect with our travel experts and let us create a customized travel experience tailored to your needs.',
                 'cta_bg_image' => 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2000&q=80',
                 'cta_primary_btn_text' => 'Enquire Now',
                 'cta_primary_btn_url' => '/#enquiry',
@@ -241,6 +241,12 @@ class AboutPageController extends Controller
             $page->director2_title = 'Director';
             $page->director2_signature = 'Rinchu Merry Rajan';
             $page->director2_image = '/images/rinchu_merry_rajan.jpg';
+            $dirty = true;
+        }
+        if ($page->cta_secondary_btn_url !== 'https://wa.me/919746470555' || $page->cta_secondary_btn_text !== 'WhatsApp Us' || str_contains($page->cta_description ?? '', 'exact needs')) {
+            $page->cta_description = 'Connect with our travel experts and let us create a customized travel experience tailored to your needs.';
+            $page->cta_secondary_btn_text = 'WhatsApp Us';
+            $page->cta_secondary_btn_url = 'https://wa.me/919746470555';
             $dirty = true;
         }
         if ($dirty) {

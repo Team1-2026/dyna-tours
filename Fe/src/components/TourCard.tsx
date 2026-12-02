@@ -77,12 +77,12 @@ export default function TourCard({ tour, layout = 'vertical' }: TourCardProps) {
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
         <span className={styles.categoryBadge}>{tour.category}</span>
-        {isPriceEnabled(tour.show_price) && (
+        {isPriceEnabled(tour.show_price) && tour.price && Number(tour.price) > 0 ? (
           <div className={styles.priceBadge}>
             <span className={styles.priceLabel}>From</span>
-            <span className={styles.priceValue}>₹{tour.price.toLocaleString('en-IN')}</span>
+            <span className={styles.priceValue}>₹{Number(tour.price).toLocaleString('en-IN')}</span>
           </div>
-        )}
+        ) : null}
       </div>
 
       {/* Tour Content */}
@@ -147,7 +147,7 @@ export default function TourCard({ tour, layout = 'vertical' }: TourCardProps) {
         {/* Card Actions */}
         <div className={`${styles.footer} ${styles.footerActions}`}>
           <Link 
-            href={`/holidays/${tour.holidayCategory && tour.holidayCategory.length > 0 ? tour.holidayCategory[0].toLowerCase().replace(/ /g, '-') : 'all-packages'}/${tour.id}`} 
+            href={`/tour-packages/${tour.slug || tour.id}`} 
             className="btn btn-primary"
             style={{ padding: '0.5rem', backgroundColor: '#0f172a', borderColor: '#0f172a', color: 'white', textAlign: 'center', fontSize: '0.875rem' }}
           >
