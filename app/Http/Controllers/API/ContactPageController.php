@@ -5,9 +5,9 @@ namespace App\Http\Controllers\API;
 use App\Http\Controllers\Controller;
 use App\Models\ContactPage;
 use App\Models\Enquiry;
+use App\Services\EnquiryMailerService;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Mail;
 
 class ContactPageController extends Controller
 {
@@ -158,7 +158,7 @@ class ContactPageController extends Controller
     /**
      * Submit Contact Form (Public Endpoint).
      */
-    public function submit(Request $request): JsonResponse
+    public function submit(Request $request, EnquiryMailerService $enquiryMailer): JsonResponse
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
@@ -181,24 +181,7 @@ class ContactPageController extends Controller
             'message' => $validated['message'],
         ]);
 
-        // Optional Email Notification to Admin
-        $adminEmail = env('ADMIN_EMAIL', 'info@dynatoursindia.com');
-        try {
-            Mail::raw(
-                "New Contact Us Enquiry Received!\n\n".
-                "Name: {$enquiry->name}\n".
-                "Email: {$enquiry->email}\n".
-                "Phone: {$enquiry->phone}\n".
-                "Travellers: {$enquiry->num_people}\n".
-                "Travel Date: {$enquiry->travel_date}\n\n".
-                "Message:\n{$enquiry->message}\n",
-                function ($message) use ($adminEmail) {
-                    $message->to($adminEmail)->subject('New Contact Us Enquiry - Dyna Tours');
-                }
-            );
-        } catch (\Exception $e) {
-            // Ignore mail delivery failure in dev
-        }
+        $enquiryMailer->sendForEnquiry($enquiry, $request->input('page_url', $request->headers->get('referer')));
 
         return response()->json([
             'message' => 'Thank you for getting in touch! Our travel experts will respond shortly.',

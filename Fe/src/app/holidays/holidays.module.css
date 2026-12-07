@@ -575,29 +575,25 @@
 @media (max-width: 768px) {
   .categoryTabs {
     display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    justify-content: flex-start;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    justify-content: center;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-    padding: 0.5rem 1rem 0.85rem;
-    margin: 1.25rem 0 1.75rem;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    padding: 0.25rem 0.25rem 0.5rem;
+    margin: 1.25rem auto 1.75rem;
     gap: 0.5rem;
   }
 
-  .categoryTabs::-webkit-scrollbar {
-    display: none;
-  }
-
   .tabBtn {
-    flex-shrink: 0;
-    white-space: nowrap;
-    padding: 0.45rem 1.15rem;
-    font-size: 0.88rem;
+    flex-shrink: 1;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    line-height: 1.3;
   }
 }
 

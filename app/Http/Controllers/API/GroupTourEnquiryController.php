@@ -4,8 +4,8 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Models\GroupTourEnquiry;
+use App\Services\EnquiryMailerService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 
 class GroupTourEnquiryController extends Controller
 {
@@ -20,7 +20,7 @@ class GroupTourEnquiryController extends Controller
         return response()->json($query->get());
     }
 
-    public function store(Request $request)
+    public function store(Request $request, EnquiryMailerService $enquiryMailer)
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
@@ -38,17 +38,7 @@ class GroupTourEnquiryController extends Controller
         }
 
         $enquiry = GroupTourEnquiry::create($validated);
-
-        // Send email to admin
-        $adminEmail = env('ADMIN_EMAIL', 'admin@dynatours.com');
-        try {
-            Mail::raw("New Group Tour Enquiry from {$enquiry->name}\nEmail: {$enquiry->email}\nPhone: {$enquiry->phone}\nTravellers: {$enquiry->num_travellers}\nMessage: {$enquiry->message}", function($message) use ($adminEmail) {
-                $message->to($adminEmail)
-                        ->subject('New Group Tour Enquiry');
-            });
-        } catch (\Exception $e) {
-            // Ignore email errors in development
-        }
+        $enquiryMailer->sendForGroupTourEnquiry($enquiry, $request->input('page_url', $request->headers->get('referer')));
 
         return response()->json(['message' => 'Enquiry submitted successfully', 'enquiry' => $enquiry], 201);
     }

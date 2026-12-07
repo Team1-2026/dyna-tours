@@ -234,16 +234,20 @@
 
 .drawerOpen {
   max-height: calc(100vh - 68px);
+  max-height: calc(100dvh - 68px);
   opacity: 1;
   visibility: visible;
+  overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 .mobileNavList {
   display: flex;
   flex-direction: column;
   list-style: none;
-  padding: 1.25rem 1.25rem calc(1.75rem + env(safe-area-inset-bottom, 0px));
+  padding: 1.25rem 1.25rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
   gap: 1.15rem;
 }
 
@@ -284,18 +288,18 @@
 }
 
 .mobileSubmenuContainer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height var(--transition-normal) ease-out, padding var(--transition-fast);
+  display: none;
   padding: 0 1rem;
   background: var(--color-secondary-navy-light);
   border-radius: var(--radius-md);
 }
 
 .mobileSubmenuContainer.submenuOpen {
-  max-height: 500px;
+  display: block;
   padding: 1rem;
   margin-top: 0.5rem;
+  max-height: none;
+  overflow: visible;
 }
 
 .mobileSubmenuHeader {
@@ -309,7 +313,7 @@
 
 .mobileSubmenuGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem 1rem;
 }
 
@@ -318,6 +322,8 @@
   font-weight: 500;
   color: var(--color-text-secondary);
   padding: 0.25rem 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .mobileSubmenuLink:hover {

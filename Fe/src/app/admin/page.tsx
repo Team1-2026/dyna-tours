@@ -21,6 +21,7 @@ import StaffAdmin from './StaffAdmin';
 import CruiseAdmin from './CruiseAdmin';
 import HomePageAdmin from './HomePageAdmin';
 import SeoAdmin from './SeoAdmin';
+import ChangePasswordAdmin from './ChangePasswordAdmin';
 import SectionVisibilityToggle from '@/components/admin/SectionVisibilityToggle';
 
 type TabType = 'dashboard' | 'homePage' | 'seo' | 'enquiries' | 'crm' | 'destinations' | 'hotels' | 'bookings' | 'offers' | 'settings' | 'facilities' | 'packages' | 'visas' | 'flights' | 'groupTours' | 'groupTourPage' | 'groupTourEnquiries' | 'aboutPage' | 'contactPage' | 'staff' | 'cruise';
@@ -75,6 +76,7 @@ const ROOM_AMENITIES_LIST = [
 export default function AdminDashboard() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<TabType>('hotels');
+  const mainContentRef = useRef<HTMLDivElement | null>(null);
 
   // Core data states
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
@@ -210,6 +212,13 @@ export default function AdminDashboard() {
       sessionStorage.setItem('admin_is_creating_hotel', String(isCreatingHotel));
     }
   }, [activeTab, selectedDestId, selectedHotelId, isCreatingDest, isCreatingHotel]);
+
+  useEffect(() => {
+    mainContentRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [activeTab]);
 
   // Creation form states
   const [newDest, setNewDest] = useState<Partial<Destination>>({
@@ -2020,11 +2029,11 @@ export default function AdminDashboard() {
           
           <div 
             className={`${styles.menuItem} ${activeTab === 'settings' ? styles.menuItemActive : ''}`}
-            onClick={() => { setActiveTab('settings'); }}
+            onClick={() => { setActiveTab('settings'); setIsSidebarOpen(false); }}
           >
             <div className={styles.menuItemLabel}>
-              <span>⚙️</span>
-              <span>Settings</span>
+              <span>🔒</span>
+              <span>Change Password</span>
             </div>
           </div>
 
@@ -2042,7 +2051,7 @@ export default function AdminDashboard() {
       </aside>
 
       {/* Main Panel Content Area */}
-      <div className={styles.adminMainContent}>
+      <div className={styles.adminMainContent} ref={mainContentRef}>
         
         {/* Top Header Bar */}
         <header className={styles.mainHeader}>
@@ -2078,7 +2087,7 @@ export default function AdminDashboard() {
               )}
               {activeTab === 'bookings' && 'Bookings Management'}
               {activeTab === 'offers' && 'Offers Management'}
-              {activeTab === 'settings' && 'System Settings'}
+              {activeTab === 'settings' && 'Account Settings & Change Password'}
               {activeTab === 'facilities' && 'Amenities'}
             </span>
           </div>
@@ -4245,9 +4254,9 @@ export default function AdminDashboard() {
           )}
 
           {/* ==========================================
-             PLACEHOLDER MODULES (BOOKINGS, OFFERS, SETTINGS)
+             PLACEHOLDER MODULES (BOOKINGS, OFFERS)
              ========================================== */}
-          {(activeTab === 'bookings' || activeTab === 'offers' || activeTab === 'settings') && (
+          {(activeTab === 'bookings' || activeTab === 'offers') && (
             <div className={styles.formCard} style={{ minHeight: '300px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
               <span style={{ fontSize: '3rem', marginBottom: '1rem' }}>🏗️</span>
               <h3 className={styles.formCardTitle} style={{ borderBottom: 'none', paddingBottom: 0, textTransform: 'capitalize' }}>
@@ -4258,6 +4267,8 @@ export default function AdminDashboard() {
               </p>
             </div>
           )}
+
+          {activeTab === 'settings' && <ChangePasswordAdmin />}
 
           {activeTab === 'groupTours' && <GroupToursAdmin />}
           {activeTab === 'groupTourPage' && <GroupTourPageAdmin />}

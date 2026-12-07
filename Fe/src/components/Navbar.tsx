@@ -50,6 +50,16 @@ export default function Navbar() {
     setMobileHolidaysOpen(false);
   }, [pathname]);
 
+  // Lock background page scroll while mobile drawer is open so vertical touch scrolling stays inside the drawer
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
+
   const defaultDomestic = [
     { name: 'Kerala', path: '/destinations/kerala', slug: 'kerala' },
     { name: 'Tamil Nadu', path: '/destinations/tamil-nadu', slug: 'tamil-nadu' },

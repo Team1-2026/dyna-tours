@@ -631,6 +631,21 @@ export const api = {
     }
   },
 
+  getCurrentUser: async (): Promise<{ id: number; name: string; email: string }> => {
+    return apiFetch<{ id: number; name: string; email: string }>('/user');
+  },
+
+  changePassword: async (payload: {
+    current_password: string;
+    new_password: string;
+    new_password_confirmation: string;
+  }): Promise<{ message: string }> => {
+    return apiFetch<{ message: string }>('/change-password', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
   isAuthenticated: (): boolean => {
     return authHelper.getToken() !== null;
   },

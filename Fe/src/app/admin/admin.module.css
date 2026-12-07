@@ -681,10 +681,11 @@ input:checked + .slider:before {
 
 .adminLayout {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
   background: var(--color-bg-body);
   font-family: var(--font-sans);
-  margin-top: -80px; /* Offset public layout padding top */
+  margin-top: -76px; /* Offset public layout padding top */
 }
 
 .adminSidebar {
@@ -695,9 +696,7 @@ input:checked + .slider:before {
   flex-direction: column;
   flex-shrink: 0;
   border-right: 1px solid var(--color-border);
-  position: sticky;
-  top: 0;
-  height: 100vh;
+  height: 100%;
   z-index: 100;
   overflow-y: auto;
   transition: transform var(--transition-normal);
@@ -708,10 +707,18 @@ input:checked + .slider:before {
 }
 
 @media (max-width: 1024px) {
+  .adminLayout {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    margin-top: -68px;
+  }
+
   .adminSidebar {
     position: fixed;
     top: 0;
     left: 0;
+    height: 100vh;
     transform: translateX(-100%);
     z-index: 1000;
   }
@@ -841,24 +848,31 @@ input:checked + .slider:before {
 .adminMainContent {
   flex-grow: 1;
   min-width: 0;
+  height: 100%;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
+}
+
+@media (max-width: 1024px) {
+  .adminMainContent {
+    height: auto;
+    overflow-y: visible;
+  }
 }
 
 .mainHeader {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 99;
   height: 70px;
+  flex-shrink: 0;
   background: #ffffff;
   border-bottom: 1px solid var(--color-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 2rem;
-  position: sticky;
-  top: 0;
-  z-index: 99;
 }
 
 .headerLeft {

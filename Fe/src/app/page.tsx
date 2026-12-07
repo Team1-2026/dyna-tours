@@ -63,21 +63,25 @@ export default function Home() {
 
     async function loadHomeContent() {
       try {
-        // Fetch Packages
-        const packagesData = await getPackages().catch(() => []);
-        if (isMounted && packagesData && packagesData.length > 0) {
+        const [packagesData, destData, hotelData, visaData, homeCms] = await Promise.all([
+          getPackages().catch(() => []),
+          api.getDestinations().catch(() => []),
+          api.getHotels({ featured: true }).catch(() => []),
+          api.getVisas().catch(() => []),
+          homePageApi.getHomePageData().catch(() => null),
+        ]);
+
+        if (!isMounted) return;
+
+        if (packagesData && packagesData.length > 0) {
           setPackages(packagesData);
         }
 
-        // Fetch Destinations
-        const destData = await api.getDestinations().catch(() => []);
-        if (isMounted && destData && destData.length > 0) {
+        if (destData && destData.length > 0) {
           setDestinations(destData);
         }
 
-        // Fetch Featured Hotels
-        const hotelData = await api.getHotels({ featured: true }).catch(() => []);
-        if (isMounted && hotelData && hotelData.length > 0) {
+        if (hotelData && hotelData.length > 0) {
           setFeaturedHotels(hotelData);
         } else {
           const allHotelData = await api.getHotels().catch(() => []);
@@ -86,9 +90,7 @@ export default function Home() {
           }
         }
 
-        // Fetch Visas
-        const visaData = await api.getVisas().catch(() => []);
-        if (isMounted && visaData && visaData.length > 0) {
+        if (visaData && visaData.length > 0) {
           const formattedVisas: VisaCountryCard[] = visaData.map((v: any) => {
             const countryLabel = v.country || v.name || '';
             const explicitCode = v.code && v.code !== 'GL' ? String(v.code).trim() : '';
@@ -121,9 +123,7 @@ export default function Home() {
           setVisaCountries(formattedVisas);
         }
 
-        // Fetch CMS Home Data if configured in Laravel Admin Panel
-        const homeCms = await homePageApi.getHomePageData().catch(() => null);
-        if (isMounted && homeCms) {
+        if (homeCms) {
           if (homeCms.hero_slides) setHeroSlides(homeCms.hero_slides);
           if (homeCms.offers) setOffers(homeCms.offers);
           if (homeCms.themes) setThemes(homeCms.themes);
@@ -169,6 +169,7 @@ export default function Home() {
       <PopularDestinations 
         destinations={destinations}
         adminDescription={aboutData?.destinations_description}
+        isLoading={loading}
       />
 
       {/* 6. Theme Packages Grid */}

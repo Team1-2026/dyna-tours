@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Enquiry;
+use App\Services\EnquiryMailerService;
 use Illuminate\Http\Request;
 
 class EnquiryController extends Controller
@@ -20,7 +21,7 @@ class EnquiryController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, EnquiryMailerService $enquiryMailer)
     {
         $validated = $request->validate([
             'type' => 'required|string|in:destination,hotel,package,flight,visa,cruise,custom',
@@ -102,6 +103,7 @@ class EnquiryController extends Controller
         ])->toArray();
 
         $enquiry = Enquiry::create($modelData);
+        $enquiryMailer->sendForEnquiry($enquiry, $validated['page_url'] ?? $request->headers->get('referer'));
 
         return response()->json([
             'message' => 'Your enquiry has been submitted successfully!',

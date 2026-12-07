@@ -1,14 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Compass, ArrowRight, MapPin } from 'lucide-react';
 import ResolvedImage from '@/components/ResolvedImage';
 import { isDestinationDeleted } from '@/lib/api';
 
 interface DestinationItem {
   id: string;
+  url_slug?: string | null;
   name: string;
   type?: string | null;
   overview?: string | null;
@@ -20,6 +21,7 @@ interface DestinationItem {
 interface PopularDestinationsProps {
   destinations: DestinationItem[];
   adminDescription?: string;
+  isLoading?: boolean;
 }
 
 const dummyImagesByDestination: Record<string, string> = {
@@ -71,8 +73,10 @@ const getDestinationImage = (item: DestinationItem, idx: number) => {
 export const PopularDestinations: React.FC<PopularDestinationsProps> = ({
   destinations,
   adminDescription = 'Journey across breathtaking bucket-list destinations curated for unparalleled luxury and cultural discovery.',
+  isLoading = false,
 }) => {
   const [activeTab, setActiveTab] = useState<'international' | 'domestic'>('international');
+  const userChangedTabRef = useRef(false);
 
   const defaultDestinations: DestinationItem[] = [
     // International
@@ -158,23 +162,42 @@ export const PopularDestinations: React.FC<PopularDestinationsProps> = ({
 
   const activeDestinations = (destinations && destinations.length > 0)
     ? destinations
-        .filter(d => !('status' in d) || !(d as any).status || (d as any).status.toLowerCase() !== 'inactive')
-        .filter(d => !isDestinationDeleted(d.id))
+        .filter(d => !('status' in d) || !(d as any).status || String((d as any).status).trim().toLowerCase() !== 'inactive')
+        .filter(d => !isDestinationDeleted(d.id) && !isDestinationDeleted(d.url_slug))
+        .filter(d => !['other-domestic', 'other-international'].includes(String(d.url_slug || d.id || '').trim().toLowerCase()))
     : [];
 
-  const sanitizedDefaults = defaultDestinations.filter(d => !isDestinationDeleted(d.id));
-  const sourceData = activeDestinations.length >= 4 ? activeDestinations : (activeDestinations.length > 0 ? activeDestinations : sanitizedDefaults);
+  // Auto-select domestic tab on initial load if the backend only has active domestic destinations
+  useEffect(() => {
+    if (userChangedTabRef.current || activeDestinations.length === 0) return;
+    const hasIntl = activeDestinations.some(d => !d.type || String(d.type).trim().toLowerCase() === 'international');
+    const hasDom = activeDestinations.some(d => String(d.type || '').trim().toLowerCase() === 'domestic');
+    if (!hasIntl && hasDom && activeTab !== 'domestic') {
+      setActiveTab('domestic');
+    }
+  }, [activeDestinations, activeTab]);
 
-  const filtered = sourceData.filter((d) => {
+  const sanitizedDefaults = defaultDestinations.filter(d => !isDestinationDeleted(d.id));
+  const sourceData = activeDestinations.length > 0 ? activeDestinations : sanitizedDefaults;
+
+  const filteredByTab = sourceData.filter((d) => {
     if (!d.type) return true;
-    return String(d.type).toLowerCase() === activeTab;
+    return String(d.type).trim().toLowerCase() === activeTab;
   });
 
-  const displayList = filtered.length > 0 ? filtered : sourceData.filter((d) => String(d.type).toLowerCase() === activeTab);
-  
+  // Never leave the grid empty: fall back to defaults for this tab or any active destinations
+  const defaultsForTab = sanitizedDefaults.filter((d) => String(d.type || '').trim().toLowerCase() === activeTab);
+  const displayList =
+    filteredByTab.length > 0
+      ? filteredByTab
+      : defaultsForTab.length > 0
+      ? defaultsForTab
+      : sourceData;
+
   // 2 rows limit (4 items in alternating 2-col + 1-col asymmetric grid layout)
   const ROW_LIMIT = 4;
   const visibleList = displayList.slice(0, ROW_LIMIT);
+  const showSkeleton = isLoading && activeDestinations.length === 0;
 
   return (
     <section className="bg-white py-24 text-slate-900 relative overflow-hidden">
@@ -197,7 +220,7 @@ export const PopularDestinations: React.FC<PopularDestinationsProps> = ({
           {/* Filter Tabs */}
           <div className="flex items-center rounded-full border border-slate-200 bg-slate-100 p-1.5 self-start md:self-auto">
             <button
-              onClick={() => setActiveTab('international')}
+              onClick={() => { userChangedTabRef.current = true; setActiveTab('international'); }}
               className={`rounded-full px-6 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
                 activeTab === 'international'
                   ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-md'
@@ -207,7 +230,7 @@ export const PopularDestinations: React.FC<PopularDestinationsProps> = ({
               International
             </button>
             <button
-              onClick={() => setActiveTab('domestic')}
+              onClick={() => { userChangedTabRef.current = true; setActiveTab('domestic'); }}
               className={`rounded-full px-6 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
                 activeTab === 'domestic'
                   ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-md'
@@ -220,13 +243,25 @@ export const PopularDestinations: React.FC<PopularDestinationsProps> = ({
         </div>
 
         {/* Mixed Masonry / Grid */}
-        <AnimatePresence mode="wait">
+        {showSkeleton ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[280px] sm:auto-rows-[320px]">
+            {[0, 1, 2, 3].map((idx) => {
+              const isLarge = idx % 5 === 0 || idx % 5 === 3;
+              const colSpanClass = isLarge ? 'md:col-span-2' : 'md:col-span-1';
+              return (
+                <div
+                  key={idx}
+                  className={`h-[280px] sm:h-[320px] rounded-3xl bg-slate-200 animate-pulse ${colSpanClass}`}
+                />
+              );
+            })}
+          </div>
+        ) : (
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 0.6 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.25 }}
             className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[280px] sm:auto-rows-[320px]"
           >
             {visibleList.map((item, idx) => {
@@ -234,6 +269,7 @@ export const PopularDestinations: React.FC<PopularDestinationsProps> = ({
               const isLarge = idx % 5 === 0 || idx % 5 === 3;
               const colSpanClass = isLarge ? 'md:col-span-2' : 'md:col-span-1';
               const imgUrl = getDestinationImage(item, idx);
+              const destSlug = item.url_slug || item.id;
 
               return (
                 <motion.div
@@ -271,7 +307,7 @@ export const PopularDestinations: React.FC<PopularDestinationsProps> = ({
 
                     <div className="mt-4">
                       <Link
-                        href={`/destinations/${item.id}`}
+                        href={`/destinations/${destSlug}`}
                         className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/20 px-5 py-2 text-xs font-bold text-white backdrop-blur-md transition-all group-hover:bg-white group-hover:text-black"
                       >
                         <span>Explore Destination</span>
@@ -283,7 +319,7 @@ export const PopularDestinations: React.FC<PopularDestinationsProps> = ({
               );
             })}
           </motion.div>
-        </AnimatePresence>
+        )}
 
         {/* Explore All Destinations Button */}
         <div className="mt-12 text-center">

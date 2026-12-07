@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import styles from '../holidays.module.css';
 import HolidaysList from '@/components/HolidaysList';
+import { getHolidayCategoryBanner } from '@/lib/holidayBanners';
 
 import HolidayEnquiryForm from '@/components/HolidayEnquiryForm';
 
@@ -12,21 +13,7 @@ export default function CategoryPage({ params }: { params: Promise<{ category: s
     .map(w => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
 
-  // Get a specific image based on category for the banner
-  const getCategoryImage = () => {
-    const cat = resolvedParams.category.toLowerCase();
-    if (cat.includes('kerala')) return '/images/dream_domestic_bg.jpg';
-    if (cat.includes('domestic')) return '/images/dream_domestic_bg.jpg';
-    if (cat.includes('international')) return '/images/paris_france.png';
-    if (cat.includes('honeymoon')) return '/images/maldives.png';
-    if (cat.includes('luxury')) return '/images/amalfi_coast.png';
-    if (cat.includes('excursion') || cat.includes('day')) return '/images/swiss_alps.png';
-    if (cat.includes('family')) return '/images/serengeti_safari.png';
-    if (cat.includes('culture') || cat.includes('heritage')) return '/images/kyoto_japan.png';
-    if (cat.includes('adventure') || cat.includes('wildlife')) return '/images/serengeti_safari.png';
-    return '/images/holidays_banner.jpg';
-  };
-  const bgImage = getCategoryImage();
+  const bgImage = getHolidayCategoryBanner(resolvedParams.category);
 
   // Category overline subtitle
   const getOverline = () => {

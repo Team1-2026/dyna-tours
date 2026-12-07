@@ -39,12 +39,34 @@ return [
 
         'smtp' => [
             'transport' => 'smtp',
-            'scheme' => env('MAIL_SCHEME'),
+            'scheme' => env('MAIL_SCHEME', env('MAIL_ENCRYPTION') === 'ssl' ? 'smtps' : null),
             'url' => env('MAIL_URL'),
             'host' => env('MAIL_HOST', '127.0.0.1'),
             'port' => env('MAIL_PORT', 2525),
             'username' => env('MAIL_USERNAME'),
             'password' => env('MAIL_PASSWORD'),
+            'timeout' => null,
+            'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+        ],
+
+        'enquiry' => [
+            'transport' => 'smtp',
+            'scheme' => env('ENQUIRY_MAIL_SCHEME', env('ENQUIRY_MAIL_ENCRYPTION', env('MAIL_ENCRYPTION', 'tls')) === 'ssl' ? 'smtps' : 'smtp'),
+            'host' => env('ENQUIRY_MAIL_HOST', env('MAIL_HOST', 'mail.dynatours.com')),
+            'port' => (int) env('ENQUIRY_MAIL_PORT', env('MAIL_PORT', 587)),
+            'username' => env('ENQUIRY_MAIL_USERNAME', env('MAIL_USERNAME', 'enquiry@dynatours.com')),
+            'password' => env('ENQUIRY_MAIL_PASSWORD', env('MAIL_PASSWORD')),
+            'timeout' => null,
+            'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+        ],
+
+        'reply' => [
+            'transport' => 'smtp',
+            'scheme' => env('REPLY_MAIL_SCHEME', env('REPLY_MAIL_ENCRYPTION', 'ssl') === 'ssl' ? 'smtps' : 'smtp'),
+            'host' => env('REPLY_MAIL_HOST', env('MAIL_HOST', 'mail.dynatours.com')),
+            'port' => (int) env('REPLY_MAIL_PORT', 465),
+            'username' => env('REPLY_MAIL_USERNAME', 'reply@dynatours.com'),
+            'password' => env('REPLY_MAIL_PASSWORD'),
             'timeout' => null,
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
@@ -111,8 +133,28 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
+        'address' => env('MAIL_FROM_ADDRESS', 'enquiry@dynatours.com'),
+        'name' => env('MAIL_FROM_NAME', 'Dynatours'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Enquiry Routing & Auto-Reply Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Incoming website enquiries are sent to intake_address via the "enquiry"
+    | mailer, auto-forwarded to forward_address, and an acknowledgement reply
+    | is sent to the customer from reply_from_address via the "reply" mailer.
+    |
+    */
+
+    'enquiry_routing' => [
+        'intake_address' => env('ENQUIRY_INBOX_EMAIL', 'enquiry@dynatours.com'),
+        'forward_address' => env('ENQUIRY_FORWARD_EMAIL', 'dynatoursdigital@gmail.com'),
+        'from_address' => env('ENQUIRY_MAIL_FROM_ADDRESS', env('MAIL_FROM_ADDRESS', 'enquiry@dynatours.com')),
+        'from_name' => env('ENQUIRY_MAIL_FROM_NAME', env('MAIL_FROM_NAME', 'Dynatours')),
+        'reply_from_address' => env('REPLY_MAIL_FROM_ADDRESS', 'reply@dynatours.com'),
+        'reply_from_name' => env('REPLY_MAIL_FROM_NAME', env('MAIL_FROM_NAME', 'Dynatours')),
     ],
 
 ];

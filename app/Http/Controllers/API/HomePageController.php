@@ -27,6 +27,41 @@ class HomePageController extends Controller
     }
 
     /**
+     * Normalize legacy theme images to use the corresponding holidays category banners.
+     */
+    private function normalizeThemeImages(array $themes, bool &$dirty): array
+    {
+        return array_map(function ($theme) use (&$dirty) {
+            if (!is_array($theme)) {
+                return $theme;
+            }
+            $img = trim((string) ($theme['image'] ?? ''));
+            if ($img === '' || str_contains($img, 'unsplash.com')) {
+                $cat = strtolower(trim((string) (($theme['link'] ?? '') . ' ' . ($theme['name'] ?? ''))));
+                if (str_contains($cat, 'kerala') || str_contains($cat, 'domestic')) {
+                    $theme['image'] = '/images/dream_domestic_bg.jpg';
+                } elseif (str_contains($cat, 'international')) {
+                    $theme['image'] = '/images/paris_france.png';
+                } elseif (str_contains($cat, 'honeymoon')) {
+                    $theme['image'] = '/images/maldives.png';
+                } elseif (str_contains($cat, 'luxury')) {
+                    $theme['image'] = '/images/amalfi_coast.png';
+                } elseif (str_contains($cat, 'excursion') || str_contains($cat, 'day')) {
+                    $theme['image'] = '/images/swiss_alps.png';
+                } elseif (str_contains($cat, 'family') || str_contains($cat, 'adventure') || str_contains($cat, 'wildlife')) {
+                    $theme['image'] = '/images/serengeti_safari.png';
+                } elseif (str_contains($cat, 'culture') || str_contains($cat, 'heritage')) {
+                    $theme['image'] = '/images/kyoto_japan.png';
+                } else {
+                    $theme['image'] = '/images/holidays_banner.jpg';
+                }
+                $dirty = true;
+            }
+            return $theme;
+        }, $themes);
+    }
+
+    /**
      * Get the Home page data.
      */
     public function show(): JsonResponse
@@ -138,6 +173,15 @@ class HomePageController extends Controller
                     $dirty = true;
                 }
             }
+            $themes = $page->themes ?? null;
+            if (is_array($themes)) {
+                $themesDirty = false;
+                $cleanedThemes = $this->normalizeThemeImages($themes, $themesDirty);
+                if ($themesDirty) {
+                    $page->themes = $cleanedThemes;
+                    $dirty = true;
+                }
+            }
             if ($dirty) {
                 $page->about = $about;
                 $page->save();
@@ -187,6 +231,11 @@ class HomePageController extends Controller
         if (!empty($validated['offers']) && is_array($validated['offers'])) {
             $ignoredDirty = false;
             $validated['offers'] = $this->normalizeOfferCtas($validated['offers'], $ignoredDirty);
+        }
+
+        if (!empty($validated['themes']) && is_array($validated['themes'])) {
+            $ignoredThemesDirty = false;
+            $validated['themes'] = $this->normalizeThemeImages($validated['themes'], $ignoredThemesDirty);
         }
 
         $page->fill($validated);
