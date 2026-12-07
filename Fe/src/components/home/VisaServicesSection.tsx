@@ -114,6 +114,10 @@ export const VisaServicesSection: React.FC<VisaServicesSectionProps> = ({
                         <img
                           src={flagUrl}
                           alt={`${item.country} flag`}
+                          width={48}
+                          height={36}
+                          loading="lazy"
+                          decoding="async"
                           className="h-9 w-12 rounded-lg object-cover shadow-sm border border-white/20 transition-transform duration-300 group-hover:scale-105"
                         />
                       </Link>

@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
 import { HeroSlide } from '@/data/homeData';
 import { getImageUrl } from '@/lib/api';
+import ResolvedImage from '@/components/ResolvedImage';
 
 interface HeroBannerProps {
   slides: HeroSlide[];
@@ -41,35 +42,15 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides }) => {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Mobile / Small-Device Uncropped Slide Media */}
-      <div className="block md:hidden relative w-full aspect-[16/9] overflow-hidden bg-slate-950">
-        {currentSlide.bgVideo ? (
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="h-full w-full object-cover"
-            src={getImageUrl(currentSlide.bgVideo)}
-          />
-        ) : (
-          <img
-            src={getImageUrl(currentSlide.bgImage)}
-            alt={currentSlide.title}
-            className="h-full w-full object-cover"
-          />
-        )}
-      </div>
-
-      {/* Desktop / Tablet Background Image / Video Slides with Fade Transition */}
-      <AnimatePresence mode="wait">
+      {/* Responsive Single Slide Media (aspect-video above fold on mobile, full-bleed backdrop on desktop) */}
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={currentSlide.id}
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.2, ease: [0.25, 1, 0.5, 1] }}
-          className="hidden md:block absolute inset-0 z-0"
+          transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
+          className="relative w-full aspect-[16/9] md:aspect-auto md:absolute md:inset-0 md:z-0 overflow-hidden bg-slate-950"
         >
           {currentSlide.bgVideo ? (
             <video
@@ -77,82 +58,63 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides }) => {
               loop
               muted
               playsInline
+              preload="metadata"
               className="h-full w-full object-cover"
               src={getImageUrl(currentSlide.bgVideo)}
             />
           ) : (
-            <div
-              className="h-full w-full bg-cover bg-center bg-no-repeat transition-all duration-1000"
-              style={{ backgroundImage: `url('${getImageUrl(currentSlide.bgImage)}')` }}
+            <ResolvedImage
+              src={currentSlide.bgImage}
+              alt={currentSlide.title}
+              fill
+              priority
+              sizes="100vw"
+              quality={75}
+              className="object-cover object-center"
             />
           )}
-          {/* Multi-layered Premium Dark Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/50 to-neutral-950/40" />
-          <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/80 via-neutral-950/40 to-transparent" />
+          {/* Multi-layered Premium Dark Gradient Overlay (desktop) */}
+          <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/50 to-neutral-950/40" />
+          <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-neutral-950/80 via-neutral-950/40 to-transparent" />
         </motion.div>
       </AnimatePresence>
 
       {/* Hero Content Overlay */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-center bg-gradient-to-b from-[#0C2745] to-slate-950 md:bg-none px-4 sm:px-6 lg:px-8 pt-6 pb-14 md:h-full md:py-16">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={currentSlide.id + '-content'}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
             className="max-w-3xl"
           >
             {/* Tag / Badge */}
             {currentSlide.badge && (
-              <motion.div 
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 }}
-                className="mb-3 sm:mb-4 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold tracking-wider text-amber-300 uppercase backdrop-blur-md"
-              >
+              <div className="mb-3 sm:mb-4 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold tracking-wider text-amber-300 uppercase backdrop-blur-md">
                 <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-amber-400" />
                 <span>{currentSlide.badge}</span>
-              </motion.div>
+              </div>
             )}
 
             {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-[11px] font-bold tracking-[0.2em] sm:tracking-[0.25em] text-teal-400 uppercase sm:text-sm"
-            >
+            <p className="text-[11px] font-bold tracking-[0.2em] sm:tracking-[0.25em] text-teal-400 uppercase sm:text-sm">
               {currentSlide.subtitle}
-            </motion.p>
+            </p>
 
             {/* Main Title */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="mt-2 sm:mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl leading-[1.15]"
-            >
+            <h1 className="mt-2 sm:mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl leading-[1.15]">
               {currentSlide.title}
-            </motion.h1>
+            </h1>
 
             {/* Description */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="mt-3 sm:mt-4 text-sm text-neutral-300 sm:text-lg lg:text-xl font-light leading-relaxed max-w-2xl line-clamp-3 sm:line-clamp-none"
-            >
+            <p className="mt-3 sm:mt-4 text-sm text-neutral-300 sm:text-lg lg:text-xl font-light leading-relaxed max-w-2xl line-clamp-3 sm:line-clamp-none">
               {currentSlide.description}
-            </motion.p>
+            </p>
 
             {/* Call to Actions */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto"
-            >
+            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
               <Link
                 href={currentSlide.primaryCtaLink}
                 className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-red-600 to-rose-700 px-6 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold text-white shadow-xl shadow-red-600/30 transition-all duration-300 hover:scale-105 hover:from-red-500 hover:to-rose-600 focus:outline-none"
@@ -167,7 +129,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides }) => {
               >
                 <span>{currentSlide.secondaryCtaText}</span>
               </Link>
-            </motion.div>
+            </div>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -199,18 +161,23 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides }) => {
       </div>
 
       {/* Pagination Dots */}
-      <div className="absolute bottom-6 sm:bottom-10 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 sm:gap-2.5">
+      <div className="absolute bottom-5 sm:bottom-9 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1">
         {slides.map((_, idx) => (
           <button
             key={idx}
+            type="button"
             onClick={() => setCurrentIndex(idx)}
-            className={`h-2 sm:h-2.5 rounded-full transition-all duration-500 ${
-              idx === currentIndex
-                ? 'w-7 sm:w-8 bg-gradient-to-r from-red-500 to-amber-400'
-                : 'w-2 sm:w-2.5 bg-white/40 hover:bg-white/70'
-            }`}
+            className="flex min-h-[28px] min-w-[28px] items-center justify-center rounded-full p-1.5"
             aria-label={`Go to slide ${idx + 1}`}
-          />
+          >
+            <span
+              className={`block h-2 sm:h-2.5 rounded-full transition-all duration-500 ${
+                idx === currentIndex
+                  ? 'w-7 sm:w-8 bg-gradient-to-r from-red-500 to-amber-400'
+                  : 'w-2 sm:w-2.5 bg-white/45 hover:bg-white/75'
+              }`}
+            />
+          </button>
         ))}
       </div>
     </section>

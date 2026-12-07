@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import styles from './Navbar.module.css';
 
@@ -170,7 +171,7 @@ export default function Navbar() {
       <div className={`${styles.container} container`}>
         {/* Logo */}
         <Link href="/" className={styles.logo}>
-          <img src="/images/logo.jpg" alt="Dyna Tours" className={styles.logoImg} />
+          <Image src="/images/logo.jpg" alt="Dyna Tours" width={87} height={48} sizes="87px" priority className={styles.logoImg} />
         </Link>
 
         {/* Desktop Navigation */}

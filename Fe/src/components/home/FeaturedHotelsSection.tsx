@@ -126,7 +126,7 @@ export const FeaturedHotelsSection: React.FC<FeaturedHotelsSectionProps> = ({ ho
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-amber-600">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-amber-800">
               STAY COMFORTABLY
             </span>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl text-slate-900">
@@ -190,6 +190,7 @@ export const FeaturedHotelsSection: React.FC<FeaturedHotelsSectionProps> = ({ ho
                         src={imgUrl}
                         alt={hotel.name}
                         fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />

@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Compass, Heart, Users, Crown, Palmtree, Landmark, Sun, Binoculars, Briefcase, ArrowRight, Globe, MapPin, Sparkles } from 'lucide-react';
 import { TravelTheme } from '@/data/homeData';
-import { getImageUrl } from '@/lib/api';
 import { getHolidayCategoryBanner } from '@/lib/holidayBanners';
+import ResolvedImage from '@/components/ResolvedImage';
 
 interface ThemePackagesProps {
   themes: TravelTheme[];
@@ -167,15 +167,16 @@ export const ThemePackages: React.FC<ThemePackagesProps> = ({
                   className="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-950 h-72 shadow-lg hover:shadow-2xl transition-all duration-300"
                 >
                   {/* Background Image with Hover Scale */}
-                  <div
-                    className="h-full w-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                    style={{
-                      backgroundImage: `url('${getImageUrl(
-                        !theme.image || theme.image.includes('unsplash.com')
-                          ? getHolidayCategoryBanner(theme.link || theme.name)
-                          : theme.image
-                      )}')`,
-                    }}
+                  <ResolvedImage
+                    src={
+                      !theme.image || theme.image.includes('unsplash.com')
+                        ? getHolidayCategoryBanner(theme.link || theme.name)
+                        : theme.image
+                    }
+                    alt={theme.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   {/* Gradient Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-950/20" />

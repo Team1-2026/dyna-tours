@@ -20,10 +20,10 @@
   --font-headings: var(--font-manrope), sans-serif;
 
   /* Brand Colors */
-  --color-primary-red: #E7282B;
-  --color-primary-red-rgb: 231, 40, 43;
-  --color-primary-red-hover: #C61E21;
-  --color-primary-red-light: rgba(231, 40, 43, 0.08);
+  --color-primary-red: #DC2626;
+  --color-primary-red-rgb: 220, 38, 38;
+  --color-primary-red-hover: #B91C1C;
+  --color-primary-red-light: rgba(220, 38, 38, 0.08);
 
   --color-secondary-navy: #0C2745;
   --color-secondary-navy-rgb: 12, 39, 69;

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Manrope } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import ChatWidget from '@/components/ChatWidget';
+import DeferredChatWidget from '@/components/DeferredChatWidget';
 import './globals.css';
 
 // Premium Sans Font for Application
@@ -29,10 +29,8 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/images/logo-square.png', type: 'image/png' },
     ],
     shortcut: '/favicon.ico',
-    apple: '/images/logo-square.png',
   },
 };
 
@@ -43,6 +41,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${manrope.variable}`} suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://api.dynatours.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://api.dynatours.com" />
+      </head>
       <body style={{ 
         display: 'flex', 
         flexDirection: 'column', 
@@ -60,7 +62,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <ChatWidget />
+        <DeferredChatWidget />
       </body>
     </html>
   );

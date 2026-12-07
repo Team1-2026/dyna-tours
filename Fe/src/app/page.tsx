@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import dynamic from 'next/dynamic';
 import { 
   api, 
   getPackages, 
@@ -31,15 +31,16 @@ import { HeroBanner } from '@/components/home/HeroBanner';
 import { UniversalSearch } from '@/components/home/UniversalSearch';
 import { ExclusiveDeals } from '@/components/home/ExclusiveDeals';
 import { TrendingPackages } from '@/components/home/TrendingPackages';
-import { PopularDestinations } from '@/components/home/PopularDestinations';
-import { ThemePackages } from '@/components/home/ThemePackages';
-import { VisaServicesSection } from '@/components/home/VisaServicesSection';
 import { emojiToCountryCode, countryNameToCode, getVisaFlagUrl } from '@/components/visa/VisaFlag';
-import { FeaturedHotelsSection } from '@/components/home/FeaturedHotelsSection';
-import { AboutSection } from '@/components/home/AboutSection';
-import { LatestBlogs } from '@/components/home/LatestBlogs';
-import { TestimonialsSection } from '@/components/home/TestimonialsSection';
-import { FinalCTA } from '@/components/home/FinalCTA';
+
+const PopularDestinations = dynamic(() => import('@/components/home/PopularDestinations').then((m) => m.PopularDestinations));
+const ThemePackages = dynamic(() => import('@/components/home/ThemePackages').then((m) => m.ThemePackages));
+const VisaServicesSection = dynamic(() => import('@/components/home/VisaServicesSection').then((m) => m.VisaServicesSection));
+const FeaturedHotelsSection = dynamic(() => import('@/components/home/FeaturedHotelsSection').then((m) => m.FeaturedHotelsSection));
+const AboutSection = dynamic(() => import('@/components/home/AboutSection').then((m) => m.AboutSection));
+const LatestBlogs = dynamic(() => import('@/components/home/LatestBlogs').then((m) => m.LatestBlogs));
+const TestimonialsSection = dynamic(() => import('@/components/home/TestimonialsSection').then((m) => m.TestimonialsSection));
+const FinalCTA = dynamic(() => import('@/components/home/FinalCTA').then((m) => m.FinalCTA));
 
 export default function Home() {
   // State for dynamic CMS & API data

@@ -258,6 +258,7 @@ export const TrendingPackages: React.FC<TrendingPackagesProps> = ({
                         src={imgUrl}
                         alt={packageTitle}
                         fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
@@ -307,7 +308,7 @@ export const TrendingPackages: React.FC<TrendingPackagesProps> = ({
                         <div className="min-w-0 flex-1">
                           {hasPrice ? (
                             <>
-                              <span className="block text-[10px] sm:text-[11px] uppercase font-semibold text-slate-400 tracking-wider">
+                              <span className="block text-[10px] sm:text-[11px] uppercase font-semibold text-slate-600 tracking-wider">
                                 Starting From
                               </span>
                               <div className="text-base sm:text-xl font-extrabold text-slate-900 leading-tight">
@@ -317,7 +318,7 @@ export const TrendingPackages: React.FC<TrendingPackagesProps> = ({
                             </>
                           ) : (
                             <>
-                              <span className="block text-[10px] sm:text-[11px] uppercase font-semibold text-slate-400 tracking-wider">
+                              <span className="block text-[10px] sm:text-[11px] uppercase font-semibold text-slate-600 tracking-wider">
                                 Pricing
                               </span>
                               <span className="text-sm sm:text-base font-bold text-slate-700">

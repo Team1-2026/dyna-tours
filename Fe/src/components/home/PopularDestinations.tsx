@@ -206,7 +206,7 @@ export const PopularDestinations: React.FC<PopularDestinationsProps> = ({
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-600">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-700">
               EXPLORE INCREDIBLE DESTINATIONS
             </span>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl text-slate-900">
@@ -282,6 +282,7 @@ export const PopularDestinations: React.FC<PopularDestinationsProps> = ({
                     src={imgUrl}
                     alt={item.name}
                     fill
+                    sizes={isLarge ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, 33vw'}
                     className="object-cover object-center transition-transform duration-700 group-hover:scale-110"
                   />
                   

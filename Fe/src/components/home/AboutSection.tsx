@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import { Play, Award, Smile, Globe, ThumbsUp, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { VideoModal } from './VideoModal';
 import { StatCounter } from '@/data/homeData';
-import { getImageUrl } from '@/lib/api';
+import ResolvedImage from '@/components/ResolvedImage';
 
 interface AboutSectionProps {
   stats: StatCounter[];
@@ -78,10 +78,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 onClick={() => setIsVideoOpen(true)}
                 className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 shadow-2xl group cursor-pointer"
               >
-                <div
-                  className="aspect-video w-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                  style={{ backgroundImage: `url('${getImageUrl(displayThumbnail)}')` }}
-                />
+                <div className="relative aspect-video w-full overflow-hidden">
+                  <ResolvedImage
+                    src={displayThumbnail}
+                    alt={title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-neutral-950/30 to-transparent" />
 
                 {/* Circular Play Button */}

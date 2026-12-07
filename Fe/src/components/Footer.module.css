@@ -148,7 +148,7 @@
 }
 
 .newsletterInput::placeholder {
-  color: #64748b;
+  color: #94a3b8;
 }
 
 .newsletterInput:focus {
@@ -187,7 +187,7 @@
 
 .copyright {
   font-size: 0.875rem;
-  color: #64748b;
+  color: #94a3b8;
 }
 
 .bottomLinks {
@@ -197,7 +197,7 @@
 
 .bottomLinks a {
   font-size: 0.875rem;
-  color: #64748b;
+  color: #94a3b8;
 }
 
 .bottomLinks a:hover {

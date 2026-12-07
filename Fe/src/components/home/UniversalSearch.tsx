@@ -216,10 +216,11 @@ export const UniversalSearch: React.FC = () => {
                 className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5 items-end"
               >
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-holiday-dest" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Destination
                   </label>
                   <DestinationAutocomplete
+                    id="us-holiday-dest"
                     value={holidayDest}
                     onChange={setHolidayDest}
                     placeholder="Where to? (e.g. Europe, Bali)"
@@ -229,12 +230,14 @@ export const UniversalSearch: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-holiday-type" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Holiday Type
                   </label>
                   <div className="relative">
                     <Tag className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 z-10 pointer-events-none" />
                     <select
+                      id="us-holiday-type"
+                      aria-label="Holiday Type"
                       value={holidayType}
                       onChange={(e) => setHolidayType(e.target.value)}
                       style={fieldStyle}
@@ -255,12 +258,14 @@ export const UniversalSearch: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-holiday-duration" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Duration
                   </label>
                   <div className="relative">
                     <Clock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 z-10 pointer-events-none" />
                     <select
+                      id="us-holiday-duration"
+                      aria-label="Duration"
                       value={holidayDuration}
                       onChange={(e) => setHolidayDuration(e.target.value)}
                       style={fieldStyle}
@@ -276,12 +281,14 @@ export const UniversalSearch: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-holiday-date" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Travel Date
                   </label>
                   <div className="relative">
                     <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 z-10 pointer-events-none" />
                     <input
+                      id="us-holiday-date"
+                      aria-label="Travel Date"
                       type="date"
                       min={getTodayDateString()}
                       value={holidayDate}
@@ -323,10 +330,11 @@ export const UniversalSearch: React.FC = () => {
                 className="grid grid-cols-1 gap-3 sm:gap-3.5 sm:grid-cols-2 lg:grid-cols-5 items-end"
               >
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-hotel-dest" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Destination / Hotel Name
                   </label>
                   <DestinationAutocomplete
+                    id="us-hotel-dest"
                     value={hotelDest}
                     onChange={setHotelDest}
                     placeholder="City or Hotel Name"
@@ -336,12 +344,14 @@ export const UniversalSearch: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-hotel-checkin" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Check-In
                   </label>
                   <div className="relative">
                     <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 z-10 pointer-events-none" />
                     <input
+                      id="us-hotel-checkin"
+                      aria-label="Check-In Date"
                       type="date"
                       min={getTodayDateString()}
                       value={checkIn}
@@ -360,12 +370,14 @@ export const UniversalSearch: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-hotel-checkout" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Check-Out
                   </label>
                   <div className="relative">
                     <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 z-10 pointer-events-none" />
                     <input
+                      id="us-hotel-checkout"
+                      aria-label="Check-Out Date"
                       type="date"
                       min={checkIn || getTodayDateString()}
                       value={checkOut}
@@ -384,12 +396,14 @@ export const UniversalSearch: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-hotel-guests" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Guests & Rooms
                   </label>
                   <div className="relative">
                     <Users className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 z-10 pointer-events-none" />
                     <select
+                      id="us-hotel-guests"
+                      aria-label="Guests and Rooms"
                       value={guests}
                       onChange={(e) => setGuests(e.target.value)}
                       style={fieldStyle}
@@ -427,12 +441,14 @@ export const UniversalSearch: React.FC = () => {
                 className="grid grid-cols-1 gap-3 sm:gap-3.5 sm:grid-cols-2 lg:grid-cols-4 items-end"
               >
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-visa-country" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Destination Country
                   </label>
                   <div className="relative">
                     <Globe className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-amber-500 z-10 pointer-events-none" />
                     <select
+                      id="us-visa-country"
+                      aria-label="Destination Country"
                       value={visaCountry}
                       onChange={(e) => setVisaCountry(e.target.value)}
                       style={fieldStyle}
@@ -451,12 +467,14 @@ export const UniversalSearch: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-visa-type" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Visa Type
                   </label>
                   <div className="relative">
                     <FileText className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 z-10 pointer-events-none" />
                     <select
+                      id="us-visa-type"
+                      aria-label="Visa Type"
                       value={visaType}
                       onChange={(e) => setVisaType(e.target.value)}
                       style={fieldStyle}
@@ -470,12 +488,14 @@ export const UniversalSearch: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-visa-nationality" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Passport Nationality
                   </label>
                   <div className="relative">
                     <Users className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 z-10 pointer-events-none" />
                     <input
+                      id="us-visa-nationality"
+                      aria-label="Passport Nationality"
                       type="text"
                       placeholder="e.g. Indian"
                       value={nationality}
@@ -509,12 +529,14 @@ export const UniversalSearch: React.FC = () => {
                 className="grid grid-cols-1 gap-3 sm:gap-3.5 sm:grid-cols-3 items-end"
               >
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-cruise-dest" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Cruise Destination
                   </label>
                   <div className="relative">
                     <Ship className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-blue-500 z-10 pointer-events-none" />
                     <select
+                      id="us-cruise-dest"
+                      aria-label="Cruise Destination"
                       value={cruiseDest}
                       onChange={(e) => setCruiseDest(e.target.value)}
                       style={fieldStyle}
@@ -530,12 +552,14 @@ export const UniversalSearch: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-cruise-line" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Cruise Line
                   </label>
                   <div className="relative">
                     <Compass className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 z-10 pointer-events-none" />
                     <select
+                      id="us-cruise-line"
+                      aria-label="Cruise Line"
                       value={cruiseLine}
                       onChange={(e) => setCruiseLine(e.target.value)}
                       style={fieldStyle}
@@ -574,10 +598,11 @@ export const UniversalSearch: React.FC = () => {
                 className="grid grid-cols-1 gap-3 sm:gap-3.5 sm:grid-cols-3 items-end"
               >
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-group-dest" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Group Tour Destination
                   </label>
                   <DestinationAutocomplete
+                    id="us-group-dest"
                     value={groupDest}
                     onChange={setGroupDest}
                     placeholder="Destination (e.g. Europe, Kashmir)"
@@ -587,12 +612,14 @@ export const UniversalSearch: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
+                  <label htmlFor="us-group-month" className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                     Departure Month
                   </label>
                   <div className="relative">
                     <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 z-10 pointer-events-none" />
                     <select
+                      id="us-group-month"
+                      aria-label="Departure Month"
                       value={deptMonth}
                       onChange={(e) => setDeptMonth(e.target.value)}
                       style={fieldStyle}

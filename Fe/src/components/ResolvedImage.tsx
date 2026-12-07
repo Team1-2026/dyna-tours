@@ -1,47 +1,98 @@
 'use client';
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 
 import { getImageUrl } from '@/lib/api';
 
-export default function ResolvedImage({ src, alt, className, style, onClick, fill }: { src: string, alt: string, className?: string, style?: React.CSSProperties, onClick?: () => void, fill?: boolean }) {
-  const fallback = 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=80';
-  const [resolved, setResolved] = useState<string>('');
-  const [imgSrc, setImgSrc] = useState<string>('');
-  const [loading, setLoading] = useState<boolean>(true);
+const OPTIMIZABLE_HOSTS = new Set([
+  'images.unsplash.com',
+  'flagcdn.com',
+  'api.dynatours.com',
+  'dynatours.com',
+  'www.dynatours.com',
+  'backdyna.logiclabz.in',
+]);
+
+function isDirectUrl(src?: string): boolean {
+  if (!src || !src.trim()) return true;
+  const trimmed = src.trim();
+  return (
+    trimmed.startsWith('data:') ||
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('blob:')
+  );
+}
+
+function isOptimizableUrl(url: string): boolean {
+  if (!url) return false;
+  if (url.startsWith('/')) {
+    return !url.startsWith('//');
+  }
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' && OPTIMIZABLE_HOSTS.has(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
+export interface ResolvedImageProps {
+  src: string;
+  alt: string;
+  className?: string;
+  style?: React.CSSProperties;
+  onClick?: () => void;
+  fill?: boolean;
+  sizes?: string;
+  priority?: boolean;
+  quality?: number;
+}
+
+export default function ResolvedImage({
+  src,
+  alt,
+  className,
+  style,
+  onClick,
+  fill,
+  sizes,
+  priority = false,
+  quality = 75,
+}: ResolvedImageProps) {
+  const fallback = '/images/default_banner.png';
+  const initialDirect = isDirectUrl(src) ? getImageUrl(src?.trim() || '') : '';
+  const [resolved, setResolved] = useState<string>(initialDirect);
+  const [imgSrc, setImgSrc] = useState<string>(initialDirect);
+  const [loading, setLoading] = useState<boolean>(!isDirectUrl(src));
+  const [usePlainImg, setUsePlainImg] = useState<boolean>(false);
 
   useEffect(() => {
+    setUsePlainImg(false);
+    if (isDirectUrl(src)) {
+      const url = getImageUrl(src?.trim() || '');
+      setResolved(url);
+      setImgSrc(url);
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
-    if (!src || !src.trim()) {
-      const url = getImageUrl('');
-      setResolved(url);
-      setImgSrc(url);
-      setLoading(false);
-      return;
-    }
-
-    const trimmed = src.trim();
-    if (trimmed.startsWith('data:') || trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('/') || trimmed.startsWith('blob:')) {
-      const url = getImageUrl(trimmed);
-      setResolved(url);
-      setImgSrc(url);
-      setLoading(false);
-      return;
-    }
-
     if (typeof window !== 'undefined') {
       try {
-        const request = indexedDB.open("DynaToursImages", 1);
+        const request = indexedDB.open('DynaToursImages', 1);
         request.onsuccess = (ev) => {
           const db = (ev.target as any).result;
-          if (!db.objectStoreNames.contains("images")) {
+          if (!db.objectStoreNames.contains('images')) {
             const url = getImageUrl(src);
             setResolved(url);
             setImgSrc(url);
             setLoading(false);
             return;
           }
-          const tx = db.transaction("images", "readonly");
-          const getReq = tx.objectStore("images").get(`uploaded_image_${src}`);
+          const tx = db.transaction('images', 'readonly');
+          const getReq = tx.objectStore('images').get(`uploaded_image_${src}`);
           getReq.onsuccess = () => {
             const url = getReq.result ? getImageUrl(getReq.result) : getImageUrl(src);
             setResolved(url);
@@ -61,7 +112,7 @@ export default function ResolvedImage({ src, alt, className, style, onClick, fil
           setImgSrc(url);
           setLoading(false);
         };
-      } catch(e) {
+      } catch {
         const url = getImageUrl(src);
         setResolved(url);
         setImgSrc(url);
@@ -74,7 +125,7 @@ export default function ResolvedImage({ src, alt, className, style, onClick, fil
       setLoading(false);
     }
   }, [src]);
-  
+
   const hasObjectFitClass = Boolean(
     className && /\bobject-(cover|contain|fill|none|scale-down)\b/.test(className)
   );
@@ -111,14 +162,48 @@ export default function ResolvedImage({ src, alt, className, style, onClick, fil
     );
   }
 
+  const finalSrc = imgSrc || resolved || fallback;
+
+  if (fill && !usePlainImg && isOptimizableUrl(finalSrc)) {
+    return (
+      <Image
+        src={finalSrc}
+        alt={alt}
+        fill
+        sizes={sizes || '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'}
+        quality={quality}
+        priority={priority}
+        fetchPriority={priority ? 'high' : undefined}
+        loading={priority ? undefined : 'lazy'}
+        className={className}
+        style={{
+          ...(hasObjectFitClass ? {} : { objectFit: 'cover' }),
+          ...style,
+          ...(onClick ? { cursor: 'pointer' } : {}),
+        }}
+        onClick={onClick}
+        onError={() => {
+          if (finalSrc !== fallback) {
+            setImgSrc(fallback);
+          } else {
+            setUsePlainImg(true);
+          }
+        }}
+      />
+    );
+  }
+
   return (
     <img
-      src={imgSrc || resolved || fallback}
+      src={finalSrc}
       alt={alt}
       className={className}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding={priority ? 'sync' : 'async'}
+      fetchPriority={priority ? 'high' : undefined}
       onClick={onClick}
       onError={() => setImgSrc(fallback)}
-      style={Object.keys(combinedStyle).length > 0 ? combinedStyle : undefined}
+      style={combinedStyle}
     />
   );
 }

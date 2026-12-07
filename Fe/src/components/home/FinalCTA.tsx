@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { MessageSquare, PhoneCall, ArrowRight, Sparkles } from 'lucide-react';
-import { getImageUrl } from '@/lib/api';
+import ResolvedImage from '@/components/ResolvedImage';
 
 interface FinalCTAProps {
   heading?: string;
@@ -25,10 +25,16 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({
   return (
     <section className="relative py-20 sm:py-28 text-white overflow-hidden bg-[#0C2745]">
       {/* Background Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-scroll sm:bg-fixed"
-        style={{ backgroundImage: `url('${getImageUrl(bgImage)}')` }}
-      />
+      <div className="absolute inset-0">
+        <ResolvedImage
+          src={bgImage}
+          alt={heading}
+          fill
+          sizes="100vw"
+          quality={65}
+          className="object-cover object-center"
+        />
+      </div>
       
       {/* Dark Overlay Gradient */}
       <div className="absolute inset-0 bg-gradient-to-r from-neutral-950 via-neutral-950/85 to-neutral-950/70" />

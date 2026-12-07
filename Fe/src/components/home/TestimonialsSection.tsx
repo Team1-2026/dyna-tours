@@ -102,7 +102,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testim
         {/* Header with Title & Navigation Controls */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-amber-600">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-amber-800">
               REAL EXPERIENCES
             </span>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl text-slate-900">
@@ -189,6 +189,10 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testim
                         <img
                           src={getImageUrl(testimonial.avatar)}
                           alt={testimonial.name}
+                          width={44}
+                          height={44}
+                          loading="lazy"
+                          decoding="async"
                           className="h-11 w-11 rounded-full object-cover ring-2 ring-slate-100 shadow-sm"
                           onError={(e) => {
                             const target = e.currentTarget;
@@ -239,8 +243,8 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testim
                     </div>
                   </div>
 
-                  <span className="text-[11px] font-semibold text-emerald-600 flex items-center gap-1 shrink-0 bg-emerald-50/80 px-2.5 py-1 rounded-full border border-emerald-100">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                  <span className="text-[11px] font-semibold text-emerald-800 flex items-center gap-1 shrink-0 bg-emerald-50/80 px-2.5 py-1 rounded-full border border-emerald-200">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" />
                     <span>Verified</span>
                   </span>
                 </div>
@@ -251,18 +255,23 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testim
 
         {/* Carousel Pagination Dots */}
         {list.length > cardsPerView && (
-          <div className="mt-12 flex justify-center items-center gap-2">
+          <div className="mt-12 flex justify-center items-center gap-1">
             {list.map((_, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => setStartIndex(idx)}
-                className={`h-2.5 rounded-full transition-all duration-300 ${
-                  idx === startIndex
-                    ? 'w-8 bg-amber-400'
-                    : 'w-2.5 bg-slate-200 hover:bg-slate-300'
-                }`}
+                className="flex min-h-[28px] min-w-[28px] items-center justify-center rounded-full p-1.5"
                 aria-label={`Go to review ${idx + 1}`}
-              />
+              >
+                <span
+                  className={`block h-2.5 rounded-full transition-all duration-300 ${
+                    idx === startIndex
+                      ? 'w-8 bg-amber-400'
+                      : 'w-2.5 bg-slate-300 hover:bg-slate-400'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         )}

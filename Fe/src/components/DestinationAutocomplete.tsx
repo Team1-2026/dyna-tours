@@ -350,6 +350,10 @@ export const DestinationAutocomplete: React.FC<DestinationAutocompleteProps> = (
         <input
           ref={inputRef}
           type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-controls="destination-suggestions-listbox"
+          aria-label={placeholder || 'Destination'}
           id={id}
           name={name}
           required={required}
@@ -393,6 +397,8 @@ export const DestinationAutocomplete: React.FC<DestinationAutocompleteProps> = (
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id="destination-suggestions-listbox"
+            role="listbox"
             initial={{ opacity: 0, y: 6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import styles from './Footer.module.css';
 import { contactPageApi, api, newsletterApi } from '@/lib/api';
@@ -145,7 +146,7 @@ export default function Footer() {
         <div className={styles.brandCol}>
           <div className={styles.logoContainer}>
             <Link href="/" className={styles.logo}>
-              <img src="/images/logo.jpg" alt="Dyna Tours" className={styles.logoImg} />
+              <Image src="/images/logo.jpg" alt="Dyna Tours" width={73} height={40} sizes="73px" loading="lazy" className={styles.logoImg} />
             </Link>
           </div>
           <p className={styles.description}>
@@ -227,6 +228,7 @@ export default function Footer() {
           <form className={styles.newsletterForm} onSubmit={handleSubscribe}>
             <input
               type="email"
+              aria-label="Email address for newsletter"
               placeholder="Your email address"
               className={styles.newsletterInput}
               value={email}
