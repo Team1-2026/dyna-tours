@@ -1,9 +1,23 @@
+import type { Metadata } from 'next';
 import React, { Suspense } from 'react';
 import styles from '../holidays.module.css';
 import HolidaysList from '@/components/HolidaysList';
 import { getHolidayCategoryBanner } from '@/lib/holidayBanners';
 
 import HolidayEnquiryForm from '@/components/HolidayEnquiryForm';
+
+export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
+  const resolvedParams = await params;
+  const categoryName = resolvedParams.category
+    .split('-')
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+
+  return {
+    title: `${categoryName} | Dyna Tours India`,
+    description: `Explore our handpicked ${categoryName.toLowerCase()} with custom itineraries, luxury hotels, and 24x7 travel support from Dyna Tours India.`,
+  };
+}
 
 export default function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
   const resolvedParams = React.use(params);

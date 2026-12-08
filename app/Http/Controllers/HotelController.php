@@ -18,6 +18,19 @@ class HotelController extends Controller
     {
         $query = Hotel::query();
 
+        if ($request->has('status') && $request->status !== '') {
+            if ($request->status !== 'all') {
+                $query->whereRaw('LOWER(COALESCE(status, ?)) = ?', ['active', strtolower((string) $request->status)]);
+            }
+        } else {
+            // Default for public frontend requests: only Active or null status
+            $query->where(function ($q) {
+                $q->whereNull('status')
+                  ->orWhere('status', 'Active')
+                  ->orWhere('status', 'active');
+            });
+        }
+
         // Filter by destination (e.g. 'munnar')
         if ($request->has('destination_id') && $request->destination_id) {
             $query->where('destination_id', $request->destination_id);
@@ -68,14 +81,17 @@ class HotelController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Request $request, string $id)
     {
+        $includeInactive = $request->has('status') && $request->status === 'all';
+
         $hotel = Hotel::with(['rooms', 'destination', 'facilities'])
-            ->where('id', $id)
-            ->orWhere('url_slug', $id)
+            ->where(function ($q) use ($id) {
+                $q->where('id', $id)->orWhere('url_slug', $id);
+            })
             ->first();
 
-        if (!$hotel) {
+        if (!$hotel || (!$includeInactive && $hotel->status && strtolower(trim($hotel->status)) !== 'active')) {
             return response()->json(['message' => 'Hotel not found'], 404);
         }
 
@@ -278,6 +294,7 @@ class HotelController extends Controller
             if (!isset($validated['location'])) $validated['location'] = '';
             if (!isset($validated['category'])) $validated['category'] = '4-Star';
             if (!isset($validated['gallery'])) $validated['gallery'] = [];
+            if (!isset($validated['status'])) $validated['status'] = 'Active';
             if (isset($validated['gallery']) && is_array($validated['gallery'])) {
                 $validated['gallery'] = ImageStorageService::cleanGallery($validated['gallery'], 'hotel_gallery');
             }

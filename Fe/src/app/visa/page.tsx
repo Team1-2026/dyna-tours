@@ -14,7 +14,7 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
-    const res = await fetch(`${getBaseUrl()}/visa-page`, { cache: 'no-store' });
+    const res = await fetch(`${getBaseUrl()}/visa-page`, { next: { revalidate: 60 } });
     if (res.ok) {
       const data = await res.json();
       return {

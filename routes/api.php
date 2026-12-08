@@ -71,7 +71,7 @@ Route::get('/visas/{id}', [VisaController::class, 'show']);
 Route::get('/group-tours/page', [GroupTourPageController::class, 'show']);
 Route::post('/group-tours/page', [GroupTourPageController::class, 'update']);
 Route::get('/group-tours', [GroupTourController::class, 'index']);
-Route::get('/group-tours/{id}', [GroupTourController::class, 'show'])->whereNumber('id');
+Route::get('/group-tours/{id}', [GroupTourController::class, 'show'])->where('id', '^(?!page$|enquiries$).*$');
 Route::post('/group-tours', [GroupTourController::class, 'store']);
 Route::put('/group-tours/{id}', [GroupTourController::class, 'update'])->whereNumber('id');
 Route::delete('/group-tours/{id}', [GroupTourController::class, 'destroy'])->whereNumber('id');

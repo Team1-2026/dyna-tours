@@ -29,8 +29,17 @@ class TourPackageController extends Controller
             $query->where('featured', filter_var($request->featured, FILTER_VALIDATE_BOOLEAN));
         }
 
-        if ($request->has('status')) {
-            $query->where('status', $request->status);
+        if ($request->has('status') && $request->status !== '') {
+            if ($request->status !== 'all') {
+                $query->whereRaw('LOWER(COALESCE(status, ?)) = ?', ['active', strtolower((string) $request->status)]);
+            }
+        } else {
+            // Default for public frontend requests: only Active or null status
+            $query->where(function ($q) {
+                $q->whereNull('status')
+                  ->orWhere('status', 'Active')
+                  ->orWhere('status', 'active');
+            });
         }
 
         $packages = $query->orderBy('created_at', 'desc')->get();
@@ -41,13 +50,15 @@ class TourPackageController extends Controller
     /**
      * Display the specified tour package.
      */
-    public function show(string $id)
+    public function show(Request $request, string $id)
     {
-        $package = TourPackage::where('id', $id)
-            ->orWhere('slug', $id)
-            ->first();
+        $includeInactive = $request->has('status') && $request->status === 'all';
 
-        if (!$package) {
+        $package = TourPackage::where(function ($q) use ($id) {
+            $q->where('id', $id)->orWhere('slug', $id);
+        })->first();
+
+        if (!$package || (!$includeInactive && $package->status && strtolower(trim($package->status)) !== 'active')) {
             return response()->json(['message' => 'Tour package not found'], 404);
         }
 
@@ -134,6 +145,9 @@ class TourPackageController extends Controller
 
         $validated['id'] = $id;
         $validated['slug'] = $slug;
+        if (!isset($validated['status'])) {
+            $validated['status'] = 'Active';
+        }
 
         if (isset($validated['image'])) {
             $validated['image'] = ImageStorageService::saveBase64ToFile($validated['image'], 'pkg_img');

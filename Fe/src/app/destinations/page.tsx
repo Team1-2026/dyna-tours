@@ -301,7 +301,20 @@ export default function DestinationsDirectoryPage() {
         </section>
 
         {/* Destinations Grid */}
-        {filteredDestinations.length > 0 ? (
+        {loading && liveDestinations.length === 0 ? (
+          <div className={styles.destGrid}>
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <div
+                key={n}
+                className={styles.destCard}
+                style={{
+                  minHeight: '340px',
+                  background: '#f1f5f9',
+                }}
+              />
+            ))}
+          </div>
+        ) : filteredDestinations.length > 0 ? (
           <div className={styles.destGrid}>
             {filteredDestinations.map((dest) => {
               const imgUrl = resolveDestinationImage(dest);
@@ -316,6 +329,8 @@ export default function DestinationsDirectoryPage() {
                       src={imgUrl} 
                       alt={dest.name} 
                       className={styles.cardImg}
+                      loading="lazy"
+                      decoding="async"
                       onError={(e) => {
                         (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1000&q=80';
                       }}

@@ -49,8 +49,8 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
-          className="relative w-full aspect-[16/9] md:aspect-auto md:absolute md:inset-0 md:z-0 overflow-hidden bg-slate-950"
+          transition={{ duration: 0.6, ease: [0.25, 1, 0.5, 1] }}
+          className="relative w-full aspect-[16/9] md:aspect-auto md:absolute md:inset-0 md:z-0 overflow-hidden bg-[#0C2745]"
         >
           {currentSlide.bgVideo ? (
             <video

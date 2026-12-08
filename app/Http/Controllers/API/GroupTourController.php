@@ -127,7 +127,8 @@ class GroupTourController extends Controller
 
     public function show($id)
     {
-        return response()->json(GroupTour::findOrFail($id));
+        $tour = GroupTour::where('id', $id)->orWhere('url_slug', $id)->firstOrFail();
+        return response()->json($tour);
     }
 
     public function update(Request $request, $id)

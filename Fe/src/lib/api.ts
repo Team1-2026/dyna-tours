@@ -509,6 +509,33 @@ export const isHotelDeleted = (idOrSlugOrName?: string | number | null): boolean
   return deleted.has(raw) || deleted.has(lower) || (Boolean(norm) && deleted.has(norm));
 };
 
+const CLIENT_GET_CACHE_TTL_MS = 60_000;
+const clientGetCache = new Map<string, { data: unknown; expiresAt: number }>();
+const inFlightGetRequests = new Map<string, Promise<unknown>>();
+
+function cloneCachedPayload<T>(value: T): T {
+  if (value === null || value === undefined || typeof value !== 'object') {
+    return value;
+  }
+  try {
+    if (typeof structuredClone === 'function') {
+      return structuredClone(value);
+    }
+  } catch {
+    // Fallback below if structuredClone encounters non-cloneable fields.
+  }
+  try {
+    return JSON.parse(JSON.stringify(value)) as T;
+  } catch {
+    return value;
+  }
+}
+
+export function clearClientApiCache() {
+  clientGetCache.clear();
+  inFlightGetRequests.clear();
+}
+
 // Helper for fetch wrapper
 async function apiFetch<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const url = `${getBaseUrl()}${endpoint}`;
@@ -525,6 +552,30 @@ async function apiFetch<T>(endpoint: string, options: RequestInit = {}): Promise
   const isServer = typeof window === 'undefined';
   const isMutation = Boolean(options.method && options.method.toUpperCase() !== 'GET');
   const isAdminOrAuth = Boolean(token) || endpoint.includes('/admin') || endpoint.includes('/login');
+  const isCacheableClientGet =
+    !isServer &&
+    !isMutation &&
+    !isAdminOrAuth &&
+    options.cache !== 'no-store' &&
+    !endpoint.includes('status=all');
+
+  if (isMutation) {
+    clearClientApiCache();
+  }
+
+  if (isCacheableClientGet) {
+    const cached = clientGetCache.get(url);
+    if (cached && cached.expiresAt > Date.now()) {
+      return cloneCachedPayload(cached.data as T);
+    }
+    if (cached) {
+      clientGetCache.delete(url);
+    }
+    const existingRequest = inFlightGetRequests.get(url);
+    if (existingRequest) {
+      return cloneCachedPayload(await existingRequest as T);
+    }
+  }
 
   const fetchConfig: RequestInit = {
     ...options,
@@ -544,7 +595,7 @@ async function apiFetch<T>(endpoint: string, options: RequestInit = {}): Promise
     }
   }
 
-  try {
+  const executeRequest = async (): Promise<T> => {
     const res = await fetch(url, fetchConfig);
 
     if (res.status === 401) {
@@ -583,7 +634,26 @@ async function apiFetch<T>(endpoint: string, options: RequestInit = {}): Promise
       throw errObj;
     }
 
-    return await res.json() as T;
+    const parsed = await res.json() as T;
+    if (isCacheableClientGet) {
+      clientGetCache.set(url, {
+        data: parsed,
+        expiresAt: Date.now() + CLIENT_GET_CACHE_TTL_MS,
+      });
+    }
+    return parsed;
+  };
+
+  try {
+    if (isCacheableClientGet) {
+      const pending = executeRequest().finally(() => {
+        inFlightGetRequests.delete(url);
+      });
+      inFlightGetRequests.set(url, pending);
+      return cloneCachedPayload(await pending);
+    }
+
+    return await executeRequest();
   } catch (error: any) {
     // Suppress console.error for 404s and handled fallbacks to avoid Next.js dev server error overlays
     if (error && error.status !== 404 && !error.message?.includes('404')) {
@@ -618,6 +688,10 @@ export const uploadImage = async (file: File): Promise<{ message: string; url: s
 };
 
 const mockEnquiries: Enquiry[] = [];
+
+const isStatusActive = (status?: string | null): boolean => {
+  return !status || String(status).trim().toLowerCase() === 'active';
+};
 
 export const api = {
   // Image Upload helper
@@ -793,7 +867,7 @@ export const api = {
   },
 
   // Hotel operations
-  getHotels: async (params?: { destination_id?: string; category?: string; name?: string; featured?: boolean }): Promise<Hotel[]> => {
+  getHotels: async (params?: { destination_id?: string; category?: string; name?: string; featured?: boolean; status?: string }): Promise<Hotel[]> => {
     try {
       let query = '';
       if (params) {
@@ -802,14 +876,25 @@ export const api = {
         if (params.category) urlParams.append('category', params.category);
         if (params.name) urlParams.append('name', params.name);
         if (params.featured !== undefined) urlParams.append('featured', String(params.featured));
-        query = `?${urlParams.toString()}`;
+        if (params.status) urlParams.append('status', params.status);
+        const qs = urlParams.toString();
+        query = qs ? `?${qs}` : '';
       }
       const data = await apiFetch<Hotel[]>(`/hotels${query}`);
       const valid = Array.isArray(data) ? data : [];
-      return valid.filter(h => !isHotelDeleted(h.id) && !isHotelDeleted(h.url_slug) && !isHotelDeleted(h.name));
+      const nonDeleted = valid.filter(h => !isHotelDeleted(h.id) && !isHotelDeleted(h.url_slug) && !isHotelDeleted(h.name));
+      if (params?.status === 'all') return nonDeleted;
+      if (params?.status) {
+        const target = params.status.trim().toLowerCase();
+        return nonDeleted.filter(h => (h.status ? String(h.status).trim().toLowerCase() : 'active') === target);
+      }
+      return nonDeleted.filter(h => isStatusActive(h.status));
     } catch {
       let filtered = [...mockHotels];
       filtered = filtered.filter(h => !isHotelDeleted(h.id) && !isHotelDeleted(h.url_slug) && !isHotelDeleted(h.name));
+      if (params?.status !== 'all') {
+        filtered = filtered.filter(h => isStatusActive(h.status));
+      }
       if (params) {
         if (params.destination_id) filtered = filtered.filter(h => h.destination_id === params.destination_id);
         if (params.category) filtered = filtered.filter(h => h.category === params.category);
@@ -825,18 +910,25 @@ export const api = {
     }
   },
 
-  getHotel: async (id: string): Promise<Hotel> => {
+  getHotel: async (id: string, params?: { status?: string }): Promise<Hotel> => {
     if (isHotelDeleted(id)) {
       throw new Error('Hotel not found (deleted)');
     }
+    const query = params?.status === 'all' ? '?status=all' : '';
     try {
-      const data = await apiFetch<Hotel>(`/hotels/${encodeURIComponent(id)}`);
+      const data = await apiFetch<Hotel>(`/hotels/${encodeURIComponent(id)}${query}`);
       if (data && (isHotelDeleted(data.id) || isHotelDeleted(data.url_slug) || isHotelDeleted(data.name))) {
         throw new Error('Hotel not found (deleted)');
       }
+      if (data && params?.status !== 'all' && !isStatusActive(data.status)) {
+        throw new Error('Hotel not found');
+      }
       return data;
-    } catch {
-      const found = mockHotels.find(h => (h.id === id || String(h.id) === String(id) || h.url_slug === id) && !isHotelDeleted(h.id) && !isHotelDeleted(h.url_slug) && !isHotelDeleted(h.name));
+    } catch (err: any) {
+      if (err?.status === 404 || err?.message?.includes('404') || err?.message?.includes('Hotel not found')) {
+        throw err;
+      }
+      const found = mockHotels.find(h => (h.id === id || String(h.id) === String(id) || h.url_slug === id) && !isHotelDeleted(h.id) && !isHotelDeleted(h.url_slug) && !isHotelDeleted(h.name) && (params?.status === 'all' || isStatusActive(h.status)));
       if (!found) throw new Error('Hotel not found');
       return found;
     }
@@ -1811,15 +1903,16 @@ const mockFacilities: Facility[] = [
 ];
 
 // --- Holiday Packages ---
-export const getPackages = async (): Promise<any[]> => {
-  let dbPackages: any[] = [];
+export const getPackages = async (params?: { status?: string }): Promise<any[]> => {
+  let dbPackages: any[] | null = null;
+  const statusQuery = params?.status ? `?status=${encodeURIComponent(params.status)}` : '';
   try {
-    const res = await apiFetch<any[]>('/tour-packages').catch(() => null);
-    if (Array.isArray(res) && res.length > 0) {
+    const res = await apiFetch<any[]>(`/tour-packages${statusQuery}`).catch(() => null);
+    if (Array.isArray(res)) {
       dbPackages = res;
     } else {
-      const resFallback = await apiFetch<any[]>('/packages').catch(() => null);
-      if (Array.isArray(resFallback) && resFallback.length > 0) {
+      const resFallback = await apiFetch<any[]>(`/packages${statusQuery}`).catch(() => null);
+      if (Array.isArray(resFallback)) {
         dbPackages = resFallback;
       }
     }
@@ -1873,8 +1966,8 @@ export const getPackages = async (): Promise<any[]> => {
     return true;
   };
 
-  // 1. If server DB returned packages, server DB is authoritative
-  if (Array.isArray(dbPackages) && dbPackages.length > 0) {
+  // 1. If server DB responded with a list (even empty when all packages are inactive), server DB is authoritative
+  if (Array.isArray(dbPackages)) {
     dbPackages.forEach((pkg: any) => {
       if (isDeleted(pkg)) return;
       const p = mapPackage(pkg);
@@ -1925,8 +2018,17 @@ export const getPackages = async (): Promise<any[]> => {
     {icon:"📞", text:"Tour Assistance 24x7"}
   ];
 
+  const matchesRequestedStatus = (pkg: any): boolean => {
+    if (params?.status === 'all') return true;
+    const pkgStatus = pkg?.status ? String(pkg.status).trim().toLowerCase() : 'active';
+    if (params?.status) {
+      return pkgStatus === params.status.trim().toLowerCase();
+    }
+    return pkgStatus === 'active';
+  };
+
   return merged
-    .filter(p => !isDeleted(p))
+    .filter(p => !isDeleted(p) && matchesRequestedStatus(p))
     .map((pkg: any) => {
       if (!pkg.quickInfo || pkg.quickInfo.length === 0) {
         pkg.quickInfo = [...standardQuickInfo];
@@ -1945,13 +2047,17 @@ export const getPackages = async (): Promise<any[]> => {
     });
 };
 
-export const getPackageById = async (id: string): Promise<any | null> => {
+export const getPackageById = async (id: string, params?: { status?: string }): Promise<any | null> => {
   if (isPackageDeleted(id)) return null;
   const target = decodeURIComponent(id || '').trim();
+  const statusQuery = params?.status === 'all' ? '?status=all' : '';
   try {
-    const serverPkg = await apiFetch<any>(`/tour-packages/${target}`).catch(() => null);
+    const serverPkg = await apiFetch<any>(`/tour-packages/${target}${statusQuery}`);
     if (serverPkg && serverPkg.id) {
       if (isPackageDeleted(serverPkg.id) || isPackageDeleted(serverPkg.slug) || isPackageDeleted(serverPkg.title)) {
+        return null;
+      }
+      if (params?.status !== 'all' && serverPkg.status && String(serverPkg.status).trim().toLowerCase() !== 'active') {
         return null;
       }
       return {
@@ -1971,9 +2077,13 @@ export const getPackageById = async (id: string): Promise<any | null> => {
         relatedTours: serverPkg.related_tours ?? serverPkg.relatedTours ?? [],
       };
     }
-  } catch (err) {}
+  } catch (err: any) {
+    if (err?.status === 404 || err?.message?.includes('404')) {
+      return null;
+    }
+  }
 
-  const packages = await getPackages();
+  const packages = await getPackages(params);
   const normTarget = normalizeSlug(target);
 
   let found = packages.find(p => p.id === target || p.slug === target);
@@ -2046,7 +2156,7 @@ export const createPackage = async (data: Omit<any, 'id'>): Promise<any> => {
     }).catch(() => null);
     if (res && res.package) {
       // Also sync to local cache safely
-      const packages = await getPackages();
+      const packages = await getPackages({ status: 'all' });
       const updated = [res.package, ...packages.filter(p => p.id !== cleanSlug && p.slug !== cleanSlug)];
       safeSavePackagesToLocalStorage(updated);
       return res.package;
@@ -2055,7 +2165,7 @@ export const createPackage = async (data: Omit<any, 'id'>): Promise<any> => {
     console.warn('Backend createPackage endpoint failed, saving locally:', err);
   }
 
-  const packages = await getPackages();
+  const packages = await getPackages({ status: 'all' });
   const updated = [payload, ...packages.filter(p => p.id !== cleanSlug && p.slug !== cleanSlug)];
   if (typeof window !== 'undefined') {
     safeSavePackagesToLocalStorage(updated);
@@ -2095,7 +2205,7 @@ export const updatePackage = async (id: string, data: Partial<any>): Promise<any
       body: JSON.stringify(payload)
     }).catch(() => null);
     if (res && res.package) {
-      const packages = await getPackages();
+      const packages = await getPackages({ status: 'all' });
       const index = packages.findIndex(p => p.id === id || p.slug === id || normalizeSlug(p.id) === normId || normalizeSlug(p.slug) === normId);
       if (index !== -1) {
         packages[index] = res.package;
@@ -2109,7 +2219,7 @@ export const updatePackage = async (id: string, data: Partial<any>): Promise<any
     console.warn('Backend updatePackage endpoint failed, saving locally:', err);
   }
 
-  const packages = await getPackages();
+  const packages = await getPackages({ status: 'all' });
   const index = packages.findIndex(p => p.id === id || p.slug === id || normalizeSlug(p.id) === normId || normalizeSlug(p.slug) === normId);
   const updatedPackage = index !== -1 ? { ...packages[index], ...data, slug: cleanSlug } : { ...data, id: cleanSlug, slug: cleanSlug };
 

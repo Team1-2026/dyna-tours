@@ -118,7 +118,7 @@ const getEmptyPackage = () => ({
 export default function PackagesAdmin() {
   const [packages, setPackages] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  
+
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<any>(getEmptyPackage());
@@ -133,7 +133,7 @@ export default function PackagesAdmin() {
 
   const fetchPackages = async () => {
     setLoading(true);
-    const data = await getPackages();
+    const data = await getPackages({ status: 'all' });
     setPackages(data || []);
     setLoading(false);
   };
@@ -350,21 +350,21 @@ export default function PackagesAdmin() {
   // Itinerary Handlers
   const addItineraryDay = () => {
     const dayNum = (formData.itinerary || []).length + 1;
-    setFormData({ 
-      ...formData, 
-      itinerary: [...(formData.itinerary || []), { 
-        day: dayNum, 
-        title: `Day ${dayNum}`, 
-        description: '', 
-        meals: '', 
-        stay: '', 
+    setFormData({
+      ...formData,
+      itinerary: [...(formData.itinerary || []), {
+        day: dayNum,
+        title: `Day ${dayNum}`,
+        description: '',
+        meals: '',
+        stay: '',
         image: '',
         gallery: [],
         sightseeing: '',
         hotel: '',
         transport: '',
         logistics: { placesCovered: '', distance: '', travelTime: '', pace: '' }
-      }] 
+      }]
     });
   };
 
@@ -386,15 +386,15 @@ export default function PackagesAdmin() {
   const moveDay = (index: number, direction: 'up' | 'down') => {
     if (direction === 'up' && index === 0) return;
     if (direction === 'down' && index === formData.itinerary.length - 1) return;
-    
+
     const newItin = [...formData.itinerary];
     const targetIndex = direction === 'up' ? index - 1 : index + 1;
-    
+
     // Swap
     const temp = newItin[index];
     newItin[index] = newItin[targetIndex];
     newItin[targetIndex] = temp;
-    
+
     // Recalculate
     newItin.forEach((d, i) => { d.day = i + 1; });
     setFormData({ ...formData, itinerary: newItin });
@@ -405,12 +405,12 @@ export default function PackagesAdmin() {
   return (
     <div>
       {saveStatus && <div style={{ padding: '1rem', background: '#d4edda', color: '#155724', marginBottom: '1rem' }}>{saveStatus}</div>}
-      
+
       {!isFormOpen ? (
         <div className={styles.panelCard}>
           <div className={styles.tableHeaderToolbar}>
             <h3 className={styles.panelTitle} style={{ margin: 0 }}>Packages Management</h3>
-            
+
             <div className={styles.toolbarFilters}>
               <div className={styles.searchWrapper}>
                 <span className={styles.searchIcon}>🔍</span>
@@ -422,8 +422,8 @@ export default function PackagesAdmin() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
-              
-              <select 
+
+              <select
                 className={`searchSelect ${styles.toolbarSelect}`}
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
@@ -440,7 +440,7 @@ export default function PackagesAdmin() {
                 <option value="Adventure">Adventure</option>
               </select>
 
-              <select 
+              <select
                 className={`searchSelect ${styles.toolbarSelect}`}
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
@@ -464,9 +464,11 @@ export default function PackagesAdmin() {
             {(() => {
               const filteredPackages = packages.filter((pkg) => {
                 const titleMatch = (pkg.title || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                   (pkg.destination || '').toLowerCase().includes(searchQuery.toLowerCase());
+                  (pkg.destination || '').toLowerCase().includes(searchQuery.toLowerCase());
                 const catMatch = !categoryFilter || (pkg.holidayCategory && pkg.holidayCategory.includes(categoryFilter)) || pkg.category === categoryFilter;
-                const statMatch = !statusFilter || (statusFilter === 'Active' ? pkg.status !== 'Inactive' : pkg.status === 'Inactive');
+                const statMatch = !statusFilter || (statusFilter === 'Active'
+                  ? String(pkg.status || 'Active').trim().toLowerCase() !== 'inactive'
+                  : String(pkg.status || 'Active').trim().toLowerCase() === 'inactive');
                 return titleMatch && catMatch && statMatch;
               });
 
@@ -517,29 +519,29 @@ export default function PackagesAdmin() {
                           {pkg.show_price !== false && pkg.price ? `₹${Number(pkg.price).toLocaleString('en-IN')}` : 'Price on Request'}
                         </td>
                         <td>
-                          <span className={`${styles.statusPill} ${pkg.status === 'Inactive' ? styles.statusDraft : styles.statusActive}`}>
-                            {pkg.status === 'Inactive' ? 'Draft' : 'Active'}
+                          <span className={`${styles.statusPill} ${String(pkg.status || 'Active').trim().toLowerCase() === 'inactive' ? styles.statusDraft : styles.statusActive}`}>
+                            {String(pkg.status || 'Active').trim().toLowerCase() === 'inactive' ? 'Inactive' : 'Active'}
                           </span>
                         </td>
                         <td>
-                          <a 
-                            href={`/tour-packages/${pkg.slug || pkg.id}`} 
-                            target="_blank" 
-                            rel="noreferrer" 
+                          <a
+                            href={`/tour-packages/${pkg.slug || pkg.id}`}
+                            target="_blank"
+                            rel="noreferrer"
                             className={`${styles.tableActionBtn} ${styles.actionView}`}
                           >
                             View
                           </a>
-                          <button 
-                            type="button" 
-                            onClick={() => handleEdit(pkg)} 
+                          <button
+                            type="button"
+                            onClick={() => handleEdit(pkg)}
                             className={`${styles.tableActionBtn} ${styles.actionEdit}`}
                           >
                             Edit
                           </button>
-                          <button 
-                            type="button" 
-                            onClick={() => handleDelete(pkg.id || pkg.slug, pkg.title)} 
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(pkg.id || pkg.slug, pkg.title)}
                             className={`${styles.tableActionBtn} ${styles.actionDelete}`}
                           >
                             Delete
@@ -575,32 +577,32 @@ export default function PackagesAdmin() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '2rem' }}>
             <div>
               <label>Title <span className="required-star">*</span></label>
-              <input 
-                required 
-                type="text" 
-                className={styles.formInput} 
-                value={formData.title ?? ''} 
+              <input
+                required
+                type="text"
+                className={styles.formInput}
+                value={formData.title ?? ''}
                 onChange={e => {
                   const titleVal = e.target.value;
                   const autoSlug = titleVal.toLowerCase().trim().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-                  setFormData({...formData, title: titleVal, slug: formData.slug && formData.slug !== autoSlug ? formData.slug : autoSlug});
-                }} 
+                  setFormData({ ...formData, title: titleVal, slug: formData.slug && formData.slug !== autoSlug ? formData.slug : autoSlug });
+                }}
               />
             </div>
             <div>
               <label>Slug (URL) <span className="required-star">*</span></label>
-              <input required type="text" className={styles.formInput} value={formData.slug ?? ''} onChange={e => setFormData({...formData, slug: e.target.value})} />
+              <input required type="text" className={styles.formInput} value={formData.slug ?? ''} onChange={e => setFormData({ ...formData, slug: e.target.value })} />
             </div>
             <div>
               <label>Destination</label>
-              <input type="text" className={styles.formInput} value={formData.destination ?? ''} onChange={e => setFormData({...formData, destination: e.target.value})} />
+              <input type="text" className={styles.formInput} value={formData.destination ?? ''} onChange={e => setFormData({ ...formData, destination: e.target.value })} />
             </div>
             <div>
               <label>Price</label>
               <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                <input type="text" className={styles.formInput} value={formData.price ?? ''} onChange={e => setFormData({...formData, price: e.target.value})} placeholder="Enter price" style={{ flex: 1, marginBottom: 0 }} />
+                <input type="text" className={styles.formInput} value={formData.price ?? ''} onChange={e => setFormData({ ...formData, price: e.target.value })} placeholder="Enter price" style={{ flex: 1, marginBottom: 0 }} />
                 <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', whiteSpace: 'nowrap', marginBottom: 0, fontWeight: 'normal', cursor: 'pointer' }}>
-                  <input type="checkbox" checked={formData.show_price !== false} onChange={e => setFormData({...formData, show_price: e.target.checked})} style={{ margin: 0, width: 'auto' }} />
+                  <input type="checkbox" checked={formData.show_price !== false} onChange={e => setFormData({ ...formData, show_price: e.target.checked })} style={{ margin: 0, width: 'auto' }} />
                   Show Price
                 </label>
               </div>
@@ -608,41 +610,41 @@ export default function PackagesAdmin() {
             <div>
               <label>Tax & Permits Amount (Per Person)</label>
               <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                <input type="text" className={styles.formInput} value={formData.tax ?? ''} onChange={e => setFormData({...formData, tax: e.target.value})} placeholder="Enter tax amount" style={{ flex: 1, marginBottom: 0 }} />
+                <input type="text" className={styles.formInput} value={formData.tax ?? ''} onChange={e => setFormData({ ...formData, tax: e.target.value })} placeholder="Enter tax amount" style={{ flex: 1, marginBottom: 0 }} />
                 <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', whiteSpace: 'nowrap', marginBottom: 0, fontWeight: 'normal', cursor: 'pointer' }}>
-                  <input type="checkbox" checked={formData.show_price_breakdown !== false} onChange={e => setFormData({...formData, show_price_breakdown: e.target.checked})} style={{ margin: 0, width: 'auto' }} />
+                  <input type="checkbox" checked={formData.show_price_breakdown !== false} onChange={e => setFormData({ ...formData, show_price_breakdown: e.target.checked })} style={{ margin: 0, width: 'auto' }} />
                   Show Price Breakdown
                 </label>
               </div>
             </div>
             <div>
               <label>Total Days</label>
-              <input type="text" className={styles.formInput} value={formData.durationDays ?? ''} onChange={e => setFormData({...formData, durationDays: e.target.value})} placeholder="e.g. 5" />
+              <input type="text" className={styles.formInput} value={formData.durationDays ?? ''} onChange={e => setFormData({ ...formData, durationDays: e.target.value })} placeholder="e.g. 5" />
             </div>
             <div>
               <label>Total Nights</label>
-              <input type="text" className={styles.formInput} value={formData.durationNights ?? ''} onChange={e => setFormData({...formData, durationNights: e.target.value})} placeholder="e.g. 4" />
+              <input type="text" className={styles.formInput} value={formData.durationNights ?? ''} onChange={e => setFormData({ ...formData, durationNights: e.target.value })} placeholder="e.g. 4" />
             </div>
             <div>
               <label>Upload Featured Image / Banner <span style={{ fontSize: '0.85rem', color: '#666', fontWeight: 'normal' }}>(Recommended size: 1920 × 460 px)</span></label>
               <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
                 {formData.image && (
                   <div style={{ position: 'relative', width: '56px', height: '42px', flexShrink: 0, borderRadius: '4px', overflow: 'hidden', border: '1px solid #e2e8f0', background: '#f8fafc' }}>
-                    <img 
-                      src={getImageUrl(formData.image)} 
-                      alt="Featured preview" 
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
+                    <img
+                      src={getImageUrl(formData.image)}
+                      alt="Featured preview"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       onError={(e) => { (e.currentTarget as HTMLElement).style.display = 'none'; }}
                     />
                   </div>
                 )}
-                <input 
-                  type="text" 
-                  className={styles.formInput} 
-                  value={formData.image ?? ''} 
-                  onChange={e => setFormData({...formData, image: e.target.value})} 
-                  placeholder="Image URL (e.g. /storage/uploads/... or https://...)" 
-                  style={{ flex: 1, marginBottom: 0 }} 
+                <input
+                  type="text"
+                  className={styles.formInput}
+                  value={formData.image ?? ''}
+                  onChange={e => setFormData({ ...formData, image: e.target.value })}
+                  placeholder="Image URL (e.g. /storage/uploads/... or https://...)"
+                  style={{ flex: 1, marginBottom: 0 }}
                 />
                 {formData.image?.startsWith('data:image/') && (
                   <button
@@ -671,9 +673,9 @@ export default function PackagesAdmin() {
                     ✕
                   </button>
                 )}
-                <input 
-                  type="file" 
-                  accept="image/*" 
+                <input
+                  type="file"
+                  accept="image/*"
                   onChange={async (e) => {
                     const file = e.target.files?.[0];
                     if (file) {
@@ -691,13 +693,13 @@ export default function PackagesAdmin() {
                         e.target.value = '';
                       }
                     }
-                  }} 
-                  style={{ display: 'none' }} 
-                  id="featured-image-upload" 
+                  }}
+                  style={{ display: 'none' }}
+                  id="featured-image-upload"
                 />
-                <button 
-                  type="button" 
-                  className="btn btn-primary" 
+                <button
+                  type="button"
+                  className="btn btn-primary"
                   style={{ whiteSpace: 'nowrap' }}
                   disabled={uploadingField === 'featured'}
                   onClick={() => document.getElementById('featured-image-upload')?.click()}
@@ -708,20 +710,20 @@ export default function PackagesAdmin() {
             </div>
             <div>
               <label>Banner Code (HTML/Iframe snippet)</label>
-              <textarea 
-                className={styles.formInput} 
+              <textarea
+                className={styles.formInput}
                 rows={3}
-                value={formData.bannerCode || ''} 
-                onChange={e => setFormData({...formData, bannerCode: e.target.value})} 
+                value={formData.bannerCode || ''}
+                onChange={e => setFormData({ ...formData, bannerCode: e.target.value })}
                 placeholder="Enter embed code for banner (optional)"
               />
             </div>
             <div>
               <label>Package Theme / Vibe <span className="required-star">*</span></label>
-              <select 
-                className={styles.formInput} 
-                value={formData.category || 'Leisure'} 
-                onChange={e => setFormData({...formData, category: e.target.value})}
+              <select
+                className={styles.formInput}
+                value={formData.category || 'Leisure'}
+                onChange={e => setFormData({ ...formData, category: e.target.value })}
               >
                 <option value="Nature">Nature</option>
                 <option value="Culture">Culture</option>
@@ -739,12 +741,12 @@ export default function PackagesAdmin() {
             <div>
               <label>Star Rating (1.0 to 5.0) <span className="required-star">*</span></label>
               <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                <input 
-                  type="text" 
-                  className={styles.formInput} 
-                  value={formData.rating ?? ''} 
-                  onChange={e => setFormData({...formData, rating: e.target.value})} 
-                  style={{ flex: 1, marginBottom: 0 }} 
+                <input
+                  type="text"
+                  className={styles.formInput}
+                  value={formData.rating ?? ''}
+                  onChange={e => setFormData({ ...formData, rating: e.target.value })}
+                  style={{ flex: 1, marginBottom: 0 }}
                   placeholder="e.g. 4.8"
                 />
                 <span style={{ fontSize: '1.1rem', color: '#f59e0b', fontWeight: 'bold' }}>
@@ -754,11 +756,11 @@ export default function PackagesAdmin() {
             </div>
             <div>
               <label>Reviews Count (Display Label)</label>
-              <input 
-                type="text" 
-                className={styles.formInput} 
-                value={formData.reviewsCount ?? ''} 
-                onChange={e => setFormData({...formData, reviewsCount: e.target.value})} 
+              <input
+                type="text"
+                className={styles.formInput}
+                value={formData.reviewsCount ?? ''}
+                onChange={e => setFormData({ ...formData, reviewsCount: e.target.value })}
                 placeholder="e.g. 128 Reviews"
               />
             </div>
@@ -777,14 +779,14 @@ export default function PackagesAdmin() {
                 ].map(catName => {
                   const isChecked = Array.isArray(formData.holidayCategory) && formData.holidayCategory.includes(catName);
                   return (
-                    <label 
-                      key={catName} 
-                      style={{ 
-                        display: 'inline-flex', 
-                        alignItems: 'center', 
-                        gap: '0.4rem', 
-                        padding: '0.45rem 0.85rem', 
-                        borderRadius: '6px', 
+                    <label
+                      key={catName}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.4rem',
+                        padding: '0.45rem 0.85rem',
+                        borderRadius: '6px',
                         fontSize: '0.875rem',
                         cursor: 'pointer',
                         border: isChecked ? '1.5px solid #dc2626' : '1px solid #cbd5e1',
@@ -794,12 +796,12 @@ export default function PackagesAdmin() {
                         transition: 'all 0.15s ease'
                       }}
                     >
-                      <input 
+                      <input
                         type="checkbox"
                         checked={isChecked}
                         onChange={e => {
                           const current = Array.isArray(formData.holidayCategory) ? [...formData.holidayCategory] : [];
-                          const updated = e.target.checked 
+                          const updated = e.target.checked
                             ? Array.from(new Set([...current, catName]))
                             : current.filter(c => c !== catName);
                           setFormData({ ...formData, holidayCategory: updated });
@@ -818,30 +820,30 @@ export default function PackagesAdmin() {
             <h4 style={{ margin: '0 0 1rem 0', color: '#0C2745', fontWeight: 800 }}>👁️ Display & Home Page Visibility Controls</h4>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
               <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', padding: '0.75rem 1.25rem', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '8px', cursor: 'pointer', fontWeight: 700, color: '#15803d', margin: 0 }}>
-                <input 
-                  type="checkbox" 
-                  checked={formData.show_on_home !== false} 
-                  onChange={e => setFormData({...formData, show_on_home: e.target.checked})} 
+                <input
+                  type="checkbox"
+                  checked={formData.show_on_home !== false}
+                  onChange={e => setFormData({ ...formData, show_on_home: e.target.checked })}
                   style={{ width: '18px', height: '18px', margin: 0, flexShrink: 0 }}
                 />
                 <span>Show on Home Page (Trending Packages)</span>
               </label>
 
               <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', padding: '0.75rem 1.25rem', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, color: '#334155', margin: 0 }}>
-                <input 
-                  type="checkbox" 
-                  checked={formData.show_price !== false} 
-                  onChange={e => setFormData({...formData, show_price: e.target.checked})} 
+                <input
+                  type="checkbox"
+                  checked={formData.show_price !== false}
+                  onChange={e => setFormData({ ...formData, show_price: e.target.checked })}
                   style={{ width: '18px', height: '18px', margin: 0, flexShrink: 0 }}
                 />
                 <span>Display Package Price</span>
               </label>
 
               <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', padding: '0.75rem 1.25rem', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, color: '#334155', margin: 0 }}>
-                <input 
-                  type="checkbox" 
-                  checked={formData.status !== 'Inactive'} 
-                  onChange={e => setFormData({...formData, status: e.target.checked ? 'Active' : 'Inactive'})} 
+                <input
+                  type="checkbox"
+                  checked={String(formData.status || 'Active').trim().toLowerCase() !== 'inactive'}
+                  onChange={e => setFormData({ ...formData, status: e.target.checked ? 'Active' : 'Inactive' })}
                   style={{ width: '18px', height: '18px', margin: 0, flexShrink: 0 }}
                 />
                 <span>Package Active Status</span>
@@ -853,29 +855,29 @@ export default function PackagesAdmin() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '2rem', padding: '1rem', border: '1px solid #ccc', borderRadius: '8px' }}>
             <div style={{ gridColumn: '1 / -1' }}>
               <label>Short Description (Used in cards)</label>
-              <textarea className={styles.formInput} value={formData.description ?? ''} onChange={e => setFormData({...formData, description: e.target.value})} rows={2} />
+              <textarea className={styles.formInput} value={formData.description ?? ''} onChange={e => setFormData({ ...formData, description: e.target.value })} rows={2} />
             </div>
             <div style={{ gridColumn: '1 / -1' }}>
               <label>Package Summary (Shown on package details page)</label>
-              <textarea 
-                className={styles.formInput} 
-                value={formData.overview?.packageSummary !== undefined ? formData.overview.packageSummary : (formData.overview?.summary || '')} 
-                onChange={e => setFormData({...formData, overview: {...(formData.overview || {}), packageSummary: e.target.value}})} 
-                rows={3} 
-                placeholder="Enter full package summary displayed on the package details page..." 
+              <textarea
+                className={styles.formInput}
+                value={formData.overview?.packageSummary !== undefined ? formData.overview.packageSummary : (formData.overview?.summary || '')}
+                onChange={e => setFormData({ ...formData, overview: { ...(formData.overview || {}), packageSummary: e.target.value } })}
+                rows={3}
+                placeholder="Enter full package summary displayed on the package details page..."
               />
             </div>
             <div style={{ gridColumn: '1 / -1' }}>
               <label>Introduction</label>
-              <textarea className={styles.formInput} value={formData.overview?.introduction || ''} onChange={e => setFormData({...formData, overview: {...formData.overview, introduction: e.target.value}})} rows={2} />
+              <textarea className={styles.formInput} value={formData.overview?.introduction || ''} onChange={e => setFormData({ ...formData, overview: { ...formData.overview, introduction: e.target.value } })} rows={2} />
             </div>
             <div>
               <label>Destinations Covered</label>
-              <input type="text" className={styles.formInput} value={formData.overview?.destinationsCovered || ''} onChange={e => setFormData({...formData, overview: {...formData.overview, destinationsCovered: e.target.value}})} />
+              <input type="text" className={styles.formInput} value={formData.overview?.destinationsCovered || ''} onChange={e => setFormData({ ...formData, overview: { ...formData.overview, destinationsCovered: e.target.value } })} />
             </div>
             <div>
               <label>Ideal Travelers</label>
-              <input type="text" className={styles.formInput} value={formData.overview?.idealTravelers || ''} onChange={e => setFormData({...formData, overview: {...formData.overview, idealTravelers: e.target.value}})} />
+              <input type="text" className={styles.formInput} value={formData.overview?.idealTravelers || ''} onChange={e => setFormData({ ...formData, overview: { ...formData.overview, idealTravelers: e.target.value } })} />
             </div>
           </div>
 
@@ -944,10 +946,10 @@ export default function PackagesAdmin() {
                       <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                         {day.image && (
                           <div style={{ position: 'relative', width: '48px', height: '36px', flexShrink: 0, borderRadius: '4px', overflow: 'hidden', border: '1px solid #cbd5e1', background: '#f8fafc' }}>
-                            <img 
-                              src={getImageUrl(day.image)} 
-                              alt="Day preview" 
-                              style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
+                            <img
+                              src={getImageUrl(day.image)}
+                              alt="Day preview"
+                              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                               onError={(e) => { (e.currentTarget as HTMLElement).style.display = 'none'; }}
                             />
                           </div>
@@ -970,7 +972,7 @@ export default function PackagesAdmin() {
                           </button>
                         )}
                         {day.image && (
-                          <button 
+                          <button
                             type="button"
                             className="btn btn-secondary"
                             style={{ padding: '0.4rem 0.6rem', backgroundColor: '#fee2e2', color: '#dc2626', border: '1px solid #fecaca' }}
@@ -980,9 +982,9 @@ export default function PackagesAdmin() {
                             ✕
                           </button>
                         )}
-                        <input 
-                          type="file" 
-                          accept="image/*" 
+                        <input
+                          type="file"
+                          accept="image/*"
                           onChange={async (e) => {
                             const file = e.target.files?.[0];
                             if (file) {
@@ -1000,14 +1002,14 @@ export default function PackagesAdmin() {
                                 e.target.value = '';
                               }
                             }
-                          }} 
-                          style={{ display: 'none' }} 
-                          id={`day-image-upload-${idx}`} 
+                          }}
+                          style={{ display: 'none' }}
+                          id={`day-image-upload-${idx}`}
                         />
-                        <button 
-                          type="button" 
+                        <button
+                          type="button"
                           className="btn btn-primary"
-                          style={{ padding: '0.5rem 1rem', whiteSpace: 'nowrap' }} 
+                          style={{ padding: '0.5rem 1rem', whiteSpace: 'nowrap' }}
                           disabled={uploadingField === `day-${idx}`}
                           onClick={() => document.getElementById(`day-image-upload-${idx}`)?.click()}
                         >
@@ -1022,17 +1024,17 @@ export default function PackagesAdmin() {
                           <div key={`day-gallery-${imgIdx}`} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                             {imgUrl && (
                               <div style={{ position: 'relative', width: '40px', height: '32px', flexShrink: 0, borderRadius: '4px', overflow: 'hidden', border: '1px solid #cbd5e1', background: '#f8fafc' }}>
-                                <img 
-                                  src={getImageUrl(imgUrl)} 
-                                  alt={`Gallery ${imgIdx + 1}`} 
-                                  style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
+                                <img
+                                  src={getImageUrl(imgUrl)}
+                                  alt={`Gallery ${imgIdx + 1}`}
+                                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                   onError={(e) => { (e.currentTarget as HTMLElement).style.display = 'none'; }}
                                 />
                               </div>
                             )}
-                            <input 
-                              className={styles.formInput} 
-                              value={imgUrl ?? ''} 
+                            <input
+                              className={styles.formInput}
+                              value={imgUrl ?? ''}
                               placeholder="Image URL (e.g. /storage/uploads/...)"
                               onChange={(e) => {
                                 const newGallery = [...(day.gallery || [])];
@@ -1057,10 +1059,10 @@ export default function PackagesAdmin() {
                                 ⚡ Convert
                               </button>
                             )}
-                            <button 
-                              type="button" 
-                              className="btn btn-secondary" 
-                              style={{ padding: '0.4rem 0.6rem', backgroundColor: '#fee2e2', color: '#dc2626', border: '1px solid #fecaca' }} 
+                            <button
+                              type="button"
+                              className="btn btn-secondary"
+                              style={{ padding: '0.4rem 0.6rem', backgroundColor: '#fee2e2', color: '#dc2626', border: '1px solid #fecaca' }}
                               onClick={() => {
                                 const newGallery = [...(day.gallery || [])];
                                 newGallery.splice(imgIdx, 1);
@@ -1073,9 +1075,9 @@ export default function PackagesAdmin() {
                           </div>
                         ))}
                         <div style={{ display: 'flex', gap: '0.5rem' }}>
-                          <input 
-                            type="file" 
-                            accept="image/*" 
+                          <input
+                            type="file"
+                            accept="image/*"
                             multiple
                             onChange={async (e) => {
                               const files = Array.from(e.target.files || []);
@@ -1105,22 +1107,22 @@ export default function PackagesAdmin() {
                                 setUploadingField(null);
                                 e.target.value = '';
                               }
-                            }} 
-                            style={{ display: 'none' }} 
-                            id={`day-gallery-upload-${idx}`} 
+                            }}
+                            style={{ display: 'none' }}
+                            id={`day-gallery-upload-${idx}`}
                           />
-                          <button 
-                            type="button" 
-                            className="btn btn-primary" 
-                            style={{ padding: '0.5rem 1rem', whiteSpace: 'nowrap', alignSelf: 'flex-start' }} 
+                          <button
+                            type="button"
+                            className="btn btn-primary"
+                            style={{ padding: '0.5rem 1rem', whiteSpace: 'nowrap', alignSelf: 'flex-start' }}
                             disabled={uploadingField === `gallery-${idx}`}
                             onClick={() => document.getElementById(`day-gallery-upload-${idx}`)?.click()}
                           >
                             {uploadingField === `gallery-${idx}` ? 'Uploading...' : '+ Add Images'}
                           </button>
+                        </div>
                       </div>
                     </div>
-                  </div>
                   </div>
 
                 </div>
@@ -1171,14 +1173,14 @@ export default function PackagesAdmin() {
                 <h5 style={{ marginBottom: '0.75rem', fontWeight: 600, color: '#1e293b' }}>Terms & Conditions</h5>
                 {((formData.termsAndConditions && formData.termsAndConditions.length > 0) ? formData.termsAndConditions : ['']).map((term: string, idx: number) => (
                   <div key={`tc-${idx}`} style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                    <input 
-                      className={styles.formInput} 
-                      value={term ?? ''} 
+                    <input
+                      className={styles.formInput}
+                      value={term ?? ''}
                       placeholder="e.g. Booking amount is non-refundable upon confirmation."
-                      onChange={e => handleArrayChange('termsAndConditions', idx, e.target.value)} 
+                      onChange={e => handleArrayChange('termsAndConditions', idx, e.target.value)}
                     />
-                    <button 
-                      type="button" 
+                    <button
+                      type="button"
                       className="btn btn-primary"
                       style={{ padding: '0.3rem 0.6rem', backgroundColor: '#e11d48', borderColor: '#e11d48' }}
                       onClick={() => removeArrayItem('termsAndConditions', idx)}
@@ -1187,10 +1189,10 @@ export default function PackagesAdmin() {
                     </button>
                   </div>
                 ))}
-                <button 
-                  type="button" 
-                  className="btn btn-primary" 
-                  style={{ padding: '0.4rem 1rem', fontSize: '0.85rem', marginTop: '0.25rem' }} 
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  style={{ padding: '0.4rem 1rem', fontSize: '0.85rem', marginTop: '0.25rem' }}
                   onClick={() => addArrayItem('termsAndConditions')}
                 >
                   + Add Term
@@ -1201,14 +1203,14 @@ export default function PackagesAdmin() {
                 <h5 style={{ marginBottom: '0.75rem', fontWeight: 600, color: '#1e293b' }}>Cancellation Policy</h5>
                 {((formData.cancellationPolicy && formData.cancellationPolicy.length > 0) ? formData.cancellationPolicy : ['']).map((policy: string, idx: number) => (
                   <div key={`cp-${idx}`} style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                    <input 
-                      className={styles.formInput} 
-                      value={policy ?? ''} 
+                    <input
+                      className={styles.formInput}
+                      value={policy ?? ''}
                       placeholder="e.g. 100% refund if cancelled 30 days prior to departure."
-                      onChange={e => handleArrayChange('cancellationPolicy', idx, e.target.value)} 
+                      onChange={e => handleArrayChange('cancellationPolicy', idx, e.target.value)}
                     />
-                    <button 
-                      type="button" 
+                    <button
+                      type="button"
                       className="btn btn-primary"
                       style={{ padding: '0.3rem 0.6rem', backgroundColor: '#e11d48', borderColor: '#e11d48' }}
                       onClick={() => removeArrayItem('cancellationPolicy', idx)}
@@ -1217,10 +1219,10 @@ export default function PackagesAdmin() {
                     </button>
                   </div>
                 ))}
-                <button 
-                  type="button" 
-                  className="btn btn-primary" 
-                  style={{ padding: '0.4rem 1rem', fontSize: '0.85rem', marginTop: '0.25rem' }} 
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  style={{ padding: '0.4rem 1rem', fontSize: '0.85rem', marginTop: '0.25rem' }}
                   onClick={() => addArrayItem('cancellationPolicy')}
                 >
                   + Add Policy
@@ -1266,11 +1268,11 @@ export default function PackagesAdmin() {
                 })}
             </div>
           </div>
-          
+
           {/* SEO Settings Card */}
           <div className={styles.formCard} style={{ marginTop: '2rem', marginBottom: '2rem' }}>
             <h4 className={styles.formCardTitle}>SEO Settings</h4>
-            
+
             <div style={{ marginBottom: '1rem' }}>
               <label style={{ display: 'block', marginBottom: '0.35rem', fontWeight: 600, fontSize: '0.9rem' }}>
                 Meta Title <span style={{ color: '#ef4444' }}>*</span>
@@ -1334,7 +1336,7 @@ export default function PackagesAdmin() {
               />
             </div>
           </div>
-          
+
           <div style={{ textAlign: 'right', marginTop: '2rem' }}>
             <button type="submit" className="btn btn-primary" style={{ padding: '0.75rem 2rem', fontSize: '1.1rem' }}>{editingId ? 'Update Package' : 'Save Package'}</button>
           </div>

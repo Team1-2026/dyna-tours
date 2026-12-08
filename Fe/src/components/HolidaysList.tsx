@@ -23,9 +23,18 @@ interface HolidaysListProps {
 
 export default function HolidaysList({ initialCategory }: HolidaysListProps) {
   const [tours, setTours] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getPackages().then(setTours);
+    let isMounted = true;
+    getPackages()
+      .then((data) => {
+        if (isMounted) setTours(data);
+      })
+      .finally(() => {
+        if (isMounted) setLoading(false);
+      });
+    return () => { isMounted = false; };
   }, []);
 
   const searchParams = useSearchParams();
@@ -218,12 +227,25 @@ export default function HolidaysList({ initialCategory }: HolidaysListProps) {
       {/* Results Meta */}
       <div className={styles.resultsMeta}>
         <span className={styles.resultsCount}>
-          Found <strong>{filteredTours.length}</strong> packages
+          {loading ? 'Loading packages...' : <>Found <strong>{filteredTours.length}</strong> packages</>}
         </span>
       </div>
 
       {/* Listing Grid */}
-      {filteredTours.length > 0 ? (
+      {loading ? (
+        <div className={styles.grid}>
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <div
+              key={n}
+              style={{
+                height: '380px',
+                borderRadius: '1rem',
+                background: 'linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%)',
+              }}
+            />
+          ))}
+        </div>
+      ) : filteredTours.length > 0 ? (
         <div className={styles.grid}>
           {filteredTours.map((tour) => (
             <TourCard key={tour.id} tour={tour} />

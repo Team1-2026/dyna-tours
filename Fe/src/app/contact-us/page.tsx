@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 async function getContactData(): Promise<IContactPage | null> {
   try {
-    const res = await fetch(`${getBaseUrl()}/contact-page`, { cache: 'no-store' });
+    const res = await fetch(`${getBaseUrl()}/contact-page`, { next: { revalidate: 60 } });
     if (!res.ok) return null;
     return res.json();
   } catch (error) {

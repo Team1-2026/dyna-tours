@@ -5,17 +5,19 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import styles from './Footer.module.css';
-import { contactPageApi, api, newsletterApi } from '@/lib/api';
+import { contactPageApi, newsletterApi } from '@/lib/api';
 
-const DEFAULT_POPULAR_DESTINATIONS = [
+const POPULAR_DESTINATIONS = [
+  // 4 Domestic
   { name: 'Kerala', path: '/destinations/kerala' },
+  { name: 'Goa', path: '/destinations/goa' },
+  { name: 'Tamil Nadu', path: '/destinations/tamil-nadu' },
+  { name: 'Rajasthan', path: '/destinations/rajasthan' },
+  // 4 International
   { name: 'Thailand', path: '/destinations/thailand' },
   { name: 'Singapore', path: '/destinations/singapore' },
   { name: 'Malaysia', path: '/destinations/malaysia' },
   { name: 'UAE', path: '/destinations/uae' },
-  { name: 'Europe', path: '/destinations/europe' },
-  { name: 'Goa', path: '/destinations/goa' },
-  { name: 'Tamil Nadu', path: '/destinations/tamil-nadu' },
 ];
 
 export default function Footer() {
@@ -27,7 +29,6 @@ export default function Footer() {
   const [contactEmail, setContactEmail] = useState('info@dynatoursindia.com');
   const [address, setAddress] = useState('First Floor, Marks Square Building, M C Road, Changanassery, Kerala – 686103');
   const [mapsUrl, setMapsUrl] = useState('https://www.google.com/maps/place/Dyna+Tours+India/@9.4557682,76.5347182,965m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3b062608b965cfd7:0xb09f2d678d6e23e2!8m2!3d9.4557682!4d76.5347182!16s%2Fg%2F1wn322kq?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D');
-  const [popularDestinations, setPopularDestinations] = useState<{ name: string; path: string }[]>(DEFAULT_POPULAR_DESTINATIONS);
 
   const pathname = usePathname();
 
@@ -52,56 +53,6 @@ export default function Footer() {
       }
     }).catch((err) => {
       console.error('Failed to fetch footer contact details', err);
-    });
-
-    api.getDestinations().then((dests) => {
-      if (Array.isArray(dests) && dests.length > 0) {
-        const valid = dests.filter(d => 
-          !d.parent_id && 
-          !['other-domestic', 'other-international'].includes((d.url_slug || d.id || '').toLowerCase()) &&
-          d.status?.toLowerCase() !== 'inactive'
-        );
-
-        if (valid.length > 0) {
-          const priorityOrder: Record<string, number> = {
-            'kerala': 1,
-            'thailand': 2,
-            'singapore': 3,
-            'malaysia': 4,
-            'uae': 5,
-            'europe': 6,
-            'goa': 7,
-            'tamil-nadu': 8,
-            'karnataka': 9,
-            'delhi': 10,
-          };
-
-          const sorted = [...valid].sort((a, b) => {
-            const hasA = a.order_no !== null && a.order_no !== undefined;
-            const hasB = b.order_no !== null && b.order_no !== undefined;
-            if (hasA && hasB) return (a.order_no as number) - (b.order_no as number);
-            if (hasA) return -1;
-            if (hasB) return 1;
-
-            const keyA = (a.url_slug || a.id || '').toLowerCase();
-            const keyB = (b.url_slug || b.id || '').toLowerCase();
-            const pA = priorityOrder[keyA] ?? 99;
-            const pB = priorityOrder[keyB] ?? 99;
-            return pA - pB;
-          });
-
-          const mapped = sorted.slice(0, 8).map(d => ({
-            name: d.name,
-            path: `/destinations/${d.url_slug || d.id}`,
-          }));
-
-          if (mapped.length > 0) {
-            setPopularDestinations(mapped);
-          }
-        }
-      }
-    }).catch((err) => {
-      console.error('Failed to load destinations in footer', err);
     });
   }, []);
 
@@ -180,7 +131,7 @@ export default function Footer() {
         <div className={styles.linksCol}>
           <h3 className={styles.colTitle}>Popular Destinations</h3>
           <ul className={styles.linksList}>
-            {popularDestinations.map((dest) => (
+            {POPULAR_DESTINATIONS.map((dest) => (
               <li key={dest.path}>
                 <Link href={dest.path}>{dest.name}</Link>
               </li>

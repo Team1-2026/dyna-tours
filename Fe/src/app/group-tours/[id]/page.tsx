@@ -57,7 +57,7 @@ export default function GroupTourDetailsPage({ params }: PageProps) {
 
   useEffect(() => {
     groupToursApi.getTours().then(allTours => {
-      const currentTour = allTours.find(t => String(t.id) === String(id));
+      const currentTour = allTours.find(t => String(t.id) === String(id) || (t.url_slug && String(t.url_slug) === String(id)));
       if (currentTour) {
         setTour(currentTour);
         if (currentTour.related_tours && currentTour.related_tours.length > 0) {

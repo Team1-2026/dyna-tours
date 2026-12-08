@@ -523,10 +523,10 @@ export default function AdminDashboard() {
     Promise.all([
       api.getEnquiries(),
       api.getDestinations({ status: 'all' }),
-      api.getHotels(),
+      api.getHotels({ status: 'all' }),
       api.getFacilities(),
       groupToursApi.getEnquiries().catch(() => []),
-      getPackages().catch(() => [])
+      getPackages({ status: 'all' }).catch(() => [])
     ]).then(([enqData, destData, hotelData, facData, gtEnqData, pkgData]) => {
       setEnquiries(enqData);
       setDestinations(destData);
@@ -799,7 +799,7 @@ export default function AdminDashboard() {
   // Fetch full single hotel details when ID changes
   useEffect(() => {
     if (!selectedHotelId || isCreatingHotel || !api.isAuthenticated()) return;
-    api.getHotel(selectedHotelId)
+    api.getHotel(selectedHotelId, { status: 'all' })
       .then(data => {
         setSelectedHotel(data);
       })
@@ -2507,7 +2507,8 @@ export default function AdminDashboard() {
                               (hotel.location && hotel.location.toLowerCase().includes(hotelSearch.toLowerCase()));
                             const matchLocation = !hotelLocationFilter || hotel.destination_id === hotelLocationFilter;
                             const matchCategory = !hotelCategoryFilter || hotel.category === hotelCategoryFilter;
-                            const matchStatus = !hotelStatusFilter || hotel.status === hotelStatusFilter;
+                            const normalizedStatus = (hotel.status || 'Active').toLowerCase();
+                            const matchStatus = !hotelStatusFilter || normalizedStatus === hotelStatusFilter.toLowerCase();
                             return matchSearch && matchLocation && matchCategory && matchStatus;
                           })
                           .sort((a, b) => {
@@ -2523,8 +2524,8 @@ export default function AdminDashboard() {
                               <td>{hotel.location || hotel.destination_id}</td>
                               <td>{hotel.category}</td>
                               <td>
-                                <span className={`${styles.statusPill} ${hotel.status === 'Active' ? styles.statusActive : styles.statusDraft}`}>
-                                  {hotel.status === 'Active' ? 'Active' : 'Draft'}
+                                <span className={`${styles.statusPill} ${(hotel.status || 'Active').toLowerCase() === 'active' ? styles.statusActive : styles.statusDraft}`}>
+                                  {hotel.status ? hotel.status : 'Active'}
                                 </span>
                               </td>
                               <td>
@@ -2771,6 +2772,19 @@ export default function AdminDashboard() {
                             {destinations.map(d => (
                               <option key={d.id} value={d.id}>{d.name} ({d.type === 'international' ? 'International' : 'Domestic'})</option>
                             ))}
+                          </select>
+                        </div>
+
+                        <div className="formGroup">
+                          <label htmlFor="hotel_status">Status</label>
+                          <select
+                            name="status"
+                            id="hotel_status"
+                            value={isCreatingHotel ? (newHotel.status || 'Active') : (selectedHotel?.status || 'Active')}
+                            onChange={handleHotelTextChange}
+                          >
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
                           </select>
                         </div>
                       </div>

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 async function getAboutData(): Promise<IAboutPage | null> {
   try {
-    const res = await fetch(`${getBaseUrl()}/about-page`, { cache: 'no-store' });
+    const res = await fetch(`${getBaseUrl()}/about-page`, { next: { revalidate: 60 } });
     if (!res.ok) return null;
     return res.json();
   } catch (error) {

@@ -231,12 +231,14 @@ export default function DestinationPageClient({ initialDestination, initialPacka
   // 1. If destination.tour_packages from server is present and non-empty, use it
   // 2. Otherwise livePackages from server API
   // 3. Fallback to toursData
-  const rawPackages = (destination.tour_packages && destination.tour_packages.length > 0)
+  const rawPackages = Array.isArray(destination.tour_packages)
     ? destination.tour_packages
     : (livePackages.length > 0 ? livePackages : toursData);
 
-  const availablePackages = (rawPackages || []).filter((tour: any) => 
-    tour && (!mounted || (!isPackageDeleted(tour.id) && !isPackageDeleted(tour.slug) && !isPackageDeleted(tour.title)))
+  const availablePackages = (rawPackages || []).filter((tour: any) =>
+    tour &&
+    (!tour.status || String(tour.status).trim().toLowerCase() === 'active') &&
+    (!mounted || (!isPackageDeleted(tour.id) && !isPackageDeleted(tour.slug) && !isPackageDeleted(tour.title)))
   );
 
   // Filter tours matching this destination
@@ -266,8 +268,10 @@ export default function DestinationPageClient({ initialDestination, initialPacka
 
   // Filter hotels matching this destination from Laravel
   const rawHotels = destination.hotels || [];
-  const matchedHotels = rawHotels.filter((hotel: any) => 
-    hotel && (!mounted || (!isHotelDeleted(hotel.id) && !isHotelDeleted(hotel.url_slug) && !isHotelDeleted(hotel.name)))
+  const matchedHotels = rawHotels.filter((hotel: any) =>
+    hotel &&
+    (!hotel.status || String(hotel.status).trim().toLowerCase() === 'active') &&
+    (!mounted || (!isHotelDeleted(hotel.id) && !isHotelDeleted(hotel.url_slug) && !isHotelDeleted(hotel.name)))
   );
   const [expandedHotels, setExpandedHotels] = useState<string[]>([]);
 

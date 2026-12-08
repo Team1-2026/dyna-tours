@@ -22,7 +22,7 @@ import { getBaseUrl } from '@/lib/api';
 
 async function getFlightPageData() {
   try {
-    const res = await fetch(`${getBaseUrl()}/flights/page`, { cache: 'no-store' });
+    const res = await fetch(`${getBaseUrl()}/flights/page`, { next: { revalidate: 60 } });
     if (!res.ok) return null;
     return res.json();
   } catch (error) {

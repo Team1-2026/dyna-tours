@@ -7,10 +7,6 @@ import { getImageUrl } from '@/lib/api';
 const OPTIMIZABLE_HOSTS = new Set([
   'images.unsplash.com',
   'flagcdn.com',
-  'api.dynatours.com',
-  'dynatours.com',
-  'www.dynatours.com',
-  'backdyna.logiclabz.in',
 ]);
 
 function isDirectUrl(src?: string): boolean {
@@ -183,10 +179,12 @@ export default function ResolvedImage({
         }}
         onClick={onClick}
         onError={() => {
-          if (finalSrc !== fallback) {
-            setImgSrc(fallback);
-          } else {
+          // Retry the original image URL directly via <img> before falling back,
+          // in case /_next/image optimization fails for the host on the server.
+          if (!usePlainImg) {
             setUsePlainImg(true);
+          } else if (finalSrc !== fallback) {
+            setImgSrc(fallback);
           }
         }}
       />
@@ -202,7 +200,11 @@ export default function ResolvedImage({
       decoding={priority ? 'sync' : 'async'}
       fetchPriority={priority ? 'high' : undefined}
       onClick={onClick}
-      onError={() => setImgSrc(fallback)}
+      onError={() => {
+        if (finalSrc !== fallback) {
+          setImgSrc(fallback);
+        }
+      }}
       style={combinedStyle}
     />
   );
