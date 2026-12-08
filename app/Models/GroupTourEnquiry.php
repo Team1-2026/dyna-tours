@@ -20,4 +20,11 @@ class GroupTourEnquiry extends Model
     {
         return $this->belongsTo(GroupTour::class);
     }
+
+    public function mailLogs()
+    {
+        return $this->hasMany(EnquiryMailLog::class, 'enquiry_id')
+            ->where('enquiry_type', 'group_tour')
+            ->orderBy('id');
+    }
 }

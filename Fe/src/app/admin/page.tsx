@@ -22,6 +22,7 @@ import CruiseAdmin from './CruiseAdmin';
 import HomePageAdmin from './HomePageAdmin';
 import SeoAdmin from './SeoAdmin';
 import ChangePasswordAdmin from './ChangePasswordAdmin';
+import EnquiryMailStatusCell from '@/components/admin/EnquiryMailStatusCell';
 import SectionVisibilityToggle from '@/components/admin/SectionVisibilityToggle';
 
 type TabType = 'dashboard' | 'homePage' | 'seo' | 'enquiries' | 'crm' | 'destinations' | 'hotels' | 'bookings' | 'offers' | 'settings' | 'facilities' | 'packages' | 'visas' | 'flights' | 'groupTours' | 'groupTourPage' | 'groupTourEnquiries' | 'aboutPage' | 'contactPage' | 'staff' | 'cruise';
@@ -2276,12 +2277,13 @@ export default function AdminDashboard() {
                         <th>Contact Info</th>
                         <th>Details</th>
                         <th>Message</th>
+                        <th>Mail Status</th>
                       </tr>
                     </thead>
                     <tbody>
                       {filteredEnquiries.length === 0 ? (
                         <tr>
-                          <td colSpan={6} style={{ textAlign: 'center', padding: '2.5rem', color: '#64748b' }}>
+                          <td colSpan={7} style={{ textAlign: 'center', padding: '2.5rem', color: '#64748b' }}>
                             <div>No enquiries found for the selected date range.</div>
                             <button
                               onClick={() => {
@@ -2384,6 +2386,9 @@ export default function AdminDashboard() {
                                 )}
                               </td>
                               <td style={{ maxWidth: '350px', whiteSpace: 'pre-wrap' }}>{enq.message || '—'}</td>
+                              <td>
+                                <EnquiryMailStatusCell logs={enq.mail_logs} />
+                              </td>
                             </tr>
                           );
                         })

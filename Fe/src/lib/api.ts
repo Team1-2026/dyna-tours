@@ -213,6 +213,21 @@ export interface Hotel {
   banner_tagline?: string | null;
 }
 
+export interface EnquiryMailLog {
+  id?: number;
+  enquiry_type: string;
+  enquiry_id: number;
+  stage: 'intake' | 'autoforward' | 'autoreply' | string;
+  mailer: string;
+  from_email: string;
+  to_email: string;
+  subject: string;
+  status: 'pending' | 'sent' | 'failed' | string;
+  error_message?: string | null;
+  sent_at?: string | null;
+  created_at?: string;
+}
+
 export interface Enquiry {
   id?: number;
   type: 'destination' | 'hotel' | 'package' | 'flight' | string;
@@ -241,6 +256,7 @@ export interface Enquiry {
   return_date?: string;
   num_infants?: number;
   preferred_airline?: string;
+  mail_logs?: EnquiryMailLog[];
 }
 
 export interface CruiseItineraryDay {
@@ -2295,6 +2311,7 @@ export interface GroupTourEnquiry {
   status?: 'New' | 'Contacted' | 'In Progress' | 'Converted' | 'Closed';
   created_at?: string;
   group_tour?: GroupTour;
+  mail_logs?: EnquiryMailLog[];
 }
 
 export const groupToursApi = {

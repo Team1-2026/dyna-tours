@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { groupToursApi, GroupTourEnquiry } from '@/lib/api';
+import EnquiryMailStatusCell from '@/components/admin/EnquiryMailStatusCell';
 import styles from './admin.module.css';
 
 export default function GroupTourEnquiriesAdmin() {
@@ -231,12 +232,13 @@ export default function GroupTourEnquiriesAdmin() {
               <th style={{ width: '220px' }}>Tour / Page URL</th>
               <th style={{ width: '90px', textAlign: 'center' }}>Travellers</th>
               <th>Message</th>
+              <th>Mail Status</th>
             </tr>
           </thead>
           <tbody>
             {filteredEnquiries.length === 0 ? (
               <tr>
-                <td colSpan={5} style={{ textAlign: 'center', padding: '2.5rem', color: '#64748b' }}>
+                <td colSpan={6} style={{ textAlign: 'center', padding: '2.5rem', color: '#64748b' }}>
                   {enquiries.length === 0 ? (
                     'No enquiries found.'
                   ) : (
@@ -345,6 +347,9 @@ export default function GroupTourEnquiriesAdmin() {
                   <td style={{ textAlign: 'center', fontWeight: 600 }}>{enq.num_travellers}</td>
                   <td style={{ maxWidth: '300px', wordBreak: 'break-word', fontSize: '0.875rem' }} title={enq.message}>
                     {enq.message || '-'}
+                  </td>
+                  <td>
+                    <EnquiryMailStatusCell logs={enq.mail_logs} />
                   </td>
                 </tr>
               );

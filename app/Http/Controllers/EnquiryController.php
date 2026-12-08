@@ -13,8 +13,8 @@ class EnquiryController extends Controller
      */
     public function index()
     {
-        // Return enquiries sorted by newest first
-        $enquiries = Enquiry::orderBy('created_at', 'desc')->get();
+        // Return enquiries sorted by newest first with email delivery logs
+        $enquiries = Enquiry::with('mailLogs')->orderBy('created_at', 'desc')->get();
         return response()->json($enquiries);
     }
 
@@ -97,7 +97,7 @@ class EnquiryController extends Controller
 
         // Filter keys to standard database table columns
         $modelData = collect($validated)->only([
-            'type', 'target_id', 'name', 'phone', 'email', 'num_people',
+            'type', 'target_id', 'page_url', 'name', 'phone', 'email', 'num_people',
             'travel_date', 'check_in', 'check_out', 'num_adults', 'num_children',
             'children_ages', 'message'
         ])->toArray();

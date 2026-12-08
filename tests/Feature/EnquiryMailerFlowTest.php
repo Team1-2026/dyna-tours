@@ -73,6 +73,40 @@ class EnquiryMailerFlowTest extends TestCase
                 && $mail->hasReplyTo('enquiry@dynatours.com')
                 && $mail->usesMailer('reply');
         });
+
+        $this->assertDatabaseHas('enquiries', [
+            'email' => 'asha.menon@example.com',
+            'page_url' => 'https://dynatours.com/holidays/kerala-tour-packages/kerala-delight-tour',
+        ]);
+
+        $enquiryId = $response->json('enquiry.id');
+
+        $this->assertDatabaseHas('enquiry_mail_logs', [
+            'enquiry_type' => 'enquiry',
+            'enquiry_id' => $enquiryId,
+            'stage' => 'intake',
+            'from_email' => 'enquiry@dynatours.com',
+            'to_email' => 'enquiry@dynatours.com',
+            'status' => 'sent',
+        ]);
+
+        $this->assertDatabaseHas('enquiry_mail_logs', [
+            'enquiry_type' => 'enquiry',
+            'enquiry_id' => $enquiryId,
+            'stage' => 'autoforward',
+            'from_email' => 'enquiry@dynatours.com',
+            'to_email' => 'dynatoursdigital@gmail.com',
+            'status' => 'sent',
+        ]);
+
+        $this->assertDatabaseHas('enquiry_mail_logs', [
+            'enquiry_type' => 'enquiry',
+            'enquiry_id' => $enquiryId,
+            'stage' => 'autoreply',
+            'from_email' => 'reply@dynatours.com',
+            'to_email' => 'asha.menon@example.com',
+            'status' => 'sent',
+        ]);
     }
 
     public function test_contact_us_enquiry_sends_intake_autoforward_and_user_reply(): void

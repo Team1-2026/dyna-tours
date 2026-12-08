@@ -11,7 +11,7 @@ class GroupTourEnquiryController extends Controller
 {
     public function index(Request $request)
     {
-        $query = GroupTourEnquiry::with('groupTour')->orderBy('created_at', 'desc');
+        $query = GroupTourEnquiry::with(['groupTour', 'mailLogs'])->orderBy('created_at', 'desc');
         
         if ($request->has('status')) {
             $query->where('status', $request->status);

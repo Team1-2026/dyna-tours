@@ -25,4 +25,11 @@ class Enquiry extends Model
         'children_ages',
         'message',
     ];
+
+    public function mailLogs()
+    {
+        return $this->hasMany(EnquiryMailLog::class, 'enquiry_id')
+            ->where('enquiry_type', 'enquiry')
+            ->orderBy('id');
+    }
 }
