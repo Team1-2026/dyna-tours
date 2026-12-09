@@ -1,13 +1,19 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { api, Cruise, CruisePageData } from '@/lib/api';
+import { buildSeoMetadata, fetchPublicJson } from '@/lib/seo';
 import CruisePageClient from './CruisePageClient';
 
 export const revalidate = 60;
 
-export const metadata = {
-  title: 'Cruise Holidays | Luxury Cruise Packages | Dyna Tours India',
-  description: "Sail in Luxury with Dyna Tours India. Explore Mediterranean, Southeast Asia, Caribbean & Kerala luxury cruise packages with world-class dining, suites & shore excursions.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const pageData = await fetchPublicJson<any>('/cruise-page');
+  return buildSeoMetadata(pageData, {
+    title: 'Cruise Holidays | Luxury Cruise Packages | Dyna Tours India',
+    description: "Sail in Luxury with Dyna Tours India. Explore Mediterranean, Southeast Asia, Caribbean & Kerala luxury cruise packages with world-class dining, suites & shore excursions.",
+    fallbackImage: pageData?.banner_image,
+  });
+}
 
 export default async function CruisePage() {
   let pageData: CruisePageData = {

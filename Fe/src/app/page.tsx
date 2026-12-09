@@ -1,7 +1,18 @@
+import type { Metadata } from 'next';
 import HomeClient, { formatVisaCards, HomeClientInitialData } from '@/components/home/HomeClient';
 import { api, getPackages, homePageApi } from '@/lib/api';
+import { buildSeoMetadata, fetchPublicJson } from '@/lib/seo';
 
 export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const pageData = await fetchPublicJson<any>('/home-page');
+  return buildSeoMetadata(pageData, {
+    title: 'Dyna Tours | Luxury Tours & Curated Travel Experiences',
+    description: 'Embark on unforgettable journeys across the globe with Dyna Tours. We design bespoke and premium travel packages featuring Zermatt, Kyoto, Amalfi Coast, and Serengeti.',
+    keywords: ['travel agency', 'luxury tours', 'vacation packages', 'swiss alps tour', 'kyoto temple tour', 'amalfi coast travel', 'serengeti safari'],
+  });
+}
 
 async function getInitialHomeData(): Promise<HomeClientInitialData> {
   try {

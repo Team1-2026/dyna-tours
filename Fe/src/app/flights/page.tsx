@@ -5,20 +5,19 @@ import styles from './page.module.css';
 import FlightEnquiryForm from './components/FlightEnquiryForm';
 import FaqAccordion from './components/FaqAccordion';
 import FlightGallery from './components/FlightGallery';
+import { getBaseUrl } from '@/lib/api';
+import { buildSeoMetadata, fetchPublicJson } from '@/lib/seo';
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'Flight Booking Services | Dyna Tours India',
-  description: 'Book your domestic and international flights at the best available prices with Dyna Tours India. Fast, secure, and hassle-free flight booking.',
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  const pageData = await fetchPublicJson<any>('/flights/page');
+  return buildSeoMetadata(pageData, {
     title: 'Flight Booking Services | Dyna Tours India',
-    description: 'Book your domestic and international flights at the best available prices with Dyna Tours India.',
-    type: 'website'
-  }
-};
-
-import { getBaseUrl } from '@/lib/api';
+    description: 'Book your domestic and international flights at the best available prices with Dyna Tours India. Fast, secure, and hassle-free flight booking.',
+    fallbackImage: pageData?.hero_image,
+  });
+}
 
 async function getFlightPageData() {
   try {

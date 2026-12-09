@@ -7,14 +7,14 @@ export const getBaseUrl = () => {
   if (typeof window !== 'undefined') {
     const hostname = window.location.hostname;
     if (
-      hostname === 'localhost' || 
+      hostname === 'localhost' ||
       hostname === '127.0.0.1'
     ) {
       return 'http://127.0.0.1:8000/api';
     }
     if (
-      hostname.startsWith('192.168.') || 
-      hostname.startsWith('10.') || 
+      hostname.startsWith('192.168.') ||
+      hostname.startsWith('10.') ||
       hostname.startsWith('172.') ||
       hostname.endsWith('.local')
     ) {
@@ -27,7 +27,7 @@ export const getBaseUrl = () => {
       return 'https://api.dynatours.com/api';
     }
     if (
-      hostname.endsWith('logiclabz.in') || 
+      hostname.endsWith('logiclabz.in') ||
       hostname.endsWith('prds.in.net')
     ) {
       return 'https://api.dynatours.com/api';
@@ -141,7 +141,7 @@ export interface Room {
   breakfast?: string | null;
   occupancy?: string | null;
   image?: string | null;
-  
+
   // Category enhancements
   description?: string | null;
   images?: string[] | null;
@@ -330,7 +330,7 @@ export interface CruisePageData {
 // Token helper methods
 const TOKEN_KEY = 'dyna_admin_token';
 
-const authHelper = {
+export const authHelper = {
   getToken: () => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem(TOKEN_KEY);
@@ -537,9 +537,9 @@ export function clearClientApiCache() {
 }
 
 // Helper for fetch wrapper
-async function apiFetch<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const url = `${getBaseUrl()}${endpoint}`;
-  
+
   // Attach token if present
   const token = authHelper.getToken();
   const headers = new Headers(options.headers);
@@ -803,7 +803,7 @@ export const api = {
       if (err?.status === 404 || err?.message?.includes('404') || err?.message === 'Destination not found') {
         throw new Error('Destination not found');
       }
-      const found = mockDestinations.find(d => 
+      const found = mockDestinations.find(d =>
         (d.id === id || String(d.id).toLowerCase() === String(id).toLowerCase() || d.url_slug === id) &&
         !isDestinationDeleted(d.id) &&
         !isDestinationDeleted(d.url_slug) &&
@@ -812,7 +812,7 @@ export const api = {
       if (!found) throw new Error('Destination not found');
       return {
         ...found,
-        sub_destinations: mockDestinations.filter(d => 
+        sub_destinations: mockDestinations.filter(d =>
           (d.parent_id === id || String(d.parent_id).toLowerCase() === String(id).toLowerCase()) &&
           !isDestinationDeleted(d.id) &&
           !isDestinationDeleted(d.url_slug) &&
@@ -856,7 +856,7 @@ export const api = {
           return await apiFetch<{ message: string }>(`/destinations/${encodeURIComponent(slug)}`, {
             method: 'DELETE',
           });
-        } catch (_) {}
+        } catch (_) { }
       }
       // If 404 or already deleted, treat as success
       if (err?.status === 404 || err?.message?.includes('404')) {
@@ -1997,7 +1997,7 @@ export const getPackages = async (params?: { status?: string }): Promise<any[]> 
         try {
           const localList: any[] = JSON.parse(stored) || [];
           localList.forEach(registerAndAdd);
-        } catch (e) {}
+        } catch (e) { }
       }
 
       const { toursData } = await import('@/data/toursData');
@@ -2011,11 +2011,11 @@ export const getPackages = async (params?: { status?: string }): Promise<any[]> 
 
   // Ensure all standard quickInfo items and fallbacks are applied
   const standardQuickInfo = [
-    {icon:"🍽", text:"Breakfast Included"},
-    {icon:"🏨", text:"Hotel Stay"},
-    {icon:"🚗", text:"Transportation"},
-    {icon:"👀", text:"Sightseeing"},
-    {icon:"📞", text:"Tour Assistance 24x7"}
+    { icon: "🍽", text: "Breakfast Included" },
+    { icon: "🏨", text: "Hotel Stay" },
+    { icon: "🚗", text: "Transportation" },
+    { icon: "👀", text: "Sightseeing" },
+    { icon: "📞", text: "Tour Assistance 24x7" }
   ];
 
   const matchesRequestedStatus = (pkg: any): boolean => {
@@ -2088,8 +2088,8 @@ export const getPackageById = async (id: string, params?: { status?: string }): 
 
   let found = packages.find(p => p.id === target || p.slug === target);
   if (!found && normTarget) {
-    found = packages.find(p => 
-      normalizeSlug(p.id) === normTarget || 
+    found = packages.find(p =>
+      normalizeSlug(p.id) === normTarget ||
       normalizeSlug(p.slug) === normTarget ||
       normalizeSlug(p.title) === normTarget
     );
@@ -2261,11 +2261,11 @@ export const deletePackage = async (id: string, slug?: string, title?: string): 
       const stored = localStorage.getItem('dyna_packages');
       if (stored) {
         const localList: any[] = JSON.parse(stored) || [];
-        const match = localList.find((p: any) => 
-          p.id === id || 
-          p.slug === id || 
+        const match = localList.find((p: any) =>
+          p.id === id ||
+          p.slug === id ||
           (slug && (p.id === slug || p.slug === slug)) ||
-          normalizeSlug(p.id) === normId || 
+          normalizeSlug(p.id) === normId ||
           normalizeSlug(p.slug) === normId ||
           (p.title && normalizeSlug(p.title) === normId)
         );
@@ -2275,12 +2275,12 @@ export const deletePackage = async (id: string, slug?: string, title?: string): 
           if (match.slug) deletedIds.push(match.slug);
           if (match.title) deletedIds.push(normalizeSlug(match.title));
         }
-        const updated = localList.filter((p: any) => 
+        const updated = localList.filter((p: any) =>
           !isPackageDeleted(p.id) && !isPackageDeleted(p.slug) && !isPackageDeleted(p.title)
         );
         localStorage.setItem('dyna_packages', JSON.stringify(updated));
       }
-    } catch (e) {}
+    } catch (e) { }
 
     localStorage.setItem('dyna_deleted_packages', JSON.stringify(Array.from(new Set(deletedIds))));
     window.dispatchEvent(new CustomEvent('dyna:packages-changed', { detail: { id, slug, title } }));
@@ -2681,7 +2681,7 @@ export const homePageApi = {
           try {
             const parsed = JSON.parse(local);
             return { ...(remote || {}), ...parsed };
-          } catch {}
+          } catch { }
         }
       }
       return remote;
@@ -2723,7 +2723,7 @@ export const getSectionVisibility = (): SectionVisibility => {
     if (local) {
       try {
         return { ...defaultSectionVisibility, ...JSON.parse(local) };
-      } catch {}
+      } catch { }
     }
   }
   return defaultSectionVisibility;

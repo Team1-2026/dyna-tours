@@ -3,20 +3,19 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import styles from './about.module.css';
 import { getBaseUrl, AboutPage as IAboutPage } from '@/lib/api';
+import { buildSeoMetadata, fetchPublicJson } from '@/lib/seo';
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'About Us | Dyna Tours India - 16+ Years of Travel Excellence',
-  description: 'Learn about Dyna Tours India, a premier travel management company with over 16 years of expertise in domestic and international holidays, flight bookings, visas, hotels, and corporate travel.',
-  keywords: 'Dyna Tours, About Dyna Tours India, Travel Company Kerala, Changanassery Kottayam Travel Agency, Holiday Packages India, Visa Assistance, International Tours',
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  const pageData = await fetchPublicJson<any>('/about-page');
+  return buildSeoMetadata(pageData, {
     title: 'About Us | Dyna Tours India - 16+ Years of Travel Excellence',
-    description: 'Discover Dyna Tours India, your trusted travel partner for domestic & international holidays, flights, hotels, and visa assistance.',
-    type: 'website',
-    url: 'https://backdyna.logiclabz.in/about',
-  },
-};
+    description: 'Learn about Dyna Tours India, a premier travel management company with over 16 years of expertise in domestic and international holidays, flight bookings, visas, hotels, and corporate travel.',
+    keywords: 'Dyna Tours, About Dyna Tours India, Travel Company Kerala, Changanassery Kottayam Travel Agency, Holiday Packages India, Visa Assistance, International Tours',
+    fallbackImage: pageData?.hero_bg_image,
+  });
+}
 
 async function getAboutData(): Promise<IAboutPage | null> {
   try {

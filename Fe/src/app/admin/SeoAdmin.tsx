@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import styles from './admin.module.css';
-import { BASE_URL } from '@/lib/api';
+import { apiFetch } from '@/lib/api';
 
 interface PageSeoItem {
   id: string;
@@ -50,6 +50,33 @@ const SEO_PAGES: PageSeoItem[] = [
     defaultSlug: 'flights',
     defaultTitle: 'Flight Ticket Booking | Best Airfare Deals | Dyna Tours',
     defaultDescription: 'Book domestic and international flights with top airlines. Exclusive deals, instant seat selection, and 24x7 support.'
+  },
+  {
+    id: 'visa',
+    name: 'Visa Services Page',
+    category: 'static',
+    endpoint: '/visa-page',
+    defaultSlug: 'visa',
+    defaultTitle: 'Trusted Global Visa Services | Dyna Tours India',
+    defaultDescription: 'Apply for your tourist visa with confidence. Dyna Tours India provides reliable visa assistance for international destinations, including e-Visas and embassy visas.'
+  },
+  {
+    id: 'cruise',
+    name: 'Cruise Holidays Page',
+    category: 'static',
+    endpoint: '/cruise-page',
+    defaultSlug: 'cruise',
+    defaultTitle: 'Cruise Holidays | Luxury Cruise Packages | Dyna Tours India',
+    defaultDescription: 'Sail in Luxury with Dyna Tours India. Explore Mediterranean, Southeast Asia, Caribbean & Kerala luxury cruise packages.'
+  },
+  {
+    id: 'group-tours',
+    name: 'Group Tours Page',
+    category: 'static',
+    endpoint: '/group-tours/page',
+    defaultSlug: 'group-tours',
+    defaultTitle: 'Fixed Departure Group Tours | Dyna Tours India',
+    defaultDescription: 'Join our fully guided domestic & international group tours with experienced tour managers.'
   }
 ];
 
@@ -70,17 +97,8 @@ export default function SeoAdmin() {
     setLoading(true);
     setSaveStatus(null);
     try {
-      const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
-      const apiHost = BASE_URL.endsWith('/api') ? BASE_URL : `${BASE_URL}/api`;
-      const response = await fetch(`${apiHost}${config.endpoint}`, {
-        headers: token ? { 'Authorization': `Bearer ${token}` } : {}
-      });
-      if (response.ok) {
-        const data = await response.json();
-        setPageData(data);
-      } else {
-        setPageData({});
-      }
+      const data = await apiFetch<any>(config.endpoint, { cache: 'no-store' });
+      setPageData(data || {});
     } catch (err) {
       console.error('Error fetching SEO data:', err);
       setPageData({});
@@ -96,26 +114,26 @@ export default function SeoAdmin() {
     setSaveStatus('Saving SEO settings...');
 
     try {
-      const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
-      const apiHost = BASE_URL.endsWith('/api') ? BASE_URL : `${BASE_URL}/api`;
-      const response = await fetch(`${apiHost}${selectedConfig.endpoint}`, {
+      const seoPayload = {
+        meta_title: pageData.meta_title ?? '',
+        meta_description: pageData.meta_description ?? '',
+        url_slug: pageData.url_slug ?? selectedConfig.defaultSlug,
+        canonical_url: pageData.canonical_url ?? '',
+      };
+
+      const res = await apiFetch<any>(selectedConfig.endpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-        },
-        body: JSON.stringify(pageData)
+        body: JSON.stringify(seoPayload),
       });
 
-      if (response.ok) {
-        setSaveStatus('✅ SEO settings saved successfully!');
-        setTimeout(() => setSaveStatus(null), 3000);
-      } else {
-        setSaveStatus('❌ Failed to save SEO settings.');
+      if (res?.page) {
+        setPageData((prev: any) => ({ ...prev, ...res.page }));
       }
-    } catch (err) {
+      setSaveStatus('✅ SEO settings saved successfully!');
+      setTimeout(() => setSaveStatus(null), 3000);
+    } catch (err: any) {
       console.error('Error saving SEO settings:', err);
-      setSaveStatus('❌ Connection error while saving.');
+      setSaveStatus(`❌ ${err?.message || 'Failed to save SEO settings.'}`);
     } finally {
       setSaving(false);
     }

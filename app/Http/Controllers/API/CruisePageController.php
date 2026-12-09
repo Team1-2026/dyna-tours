@@ -106,6 +106,12 @@ class CruisePageController extends Controller
             'faqs' => 'sometimes|nullable|array',
             'meta_title' => 'sometimes|string|nullable',
             'meta_description' => 'sometimes|string|nullable',
+            'meta_keywords' => 'sometimes|string|nullable',
+            'url_slug' => 'sometimes|string|nullable|max:255',
+            'canonical_url' => 'sometimes|string|nullable|max:255',
+            'og_title' => 'sometimes|string|nullable|max:255',
+            'og_description' => 'sometimes|string|nullable',
+            'og_image' => 'sometimes|string|nullable',
         ]);
 
         $page->fill($validated);

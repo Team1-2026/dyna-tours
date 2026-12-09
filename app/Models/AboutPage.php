@@ -56,6 +56,14 @@ class AboutPage extends Model
         'cta_primary_btn_url',
         'cta_secondary_btn_text',
         'cta_secondary_btn_url',
+        'meta_title',
+        'meta_description',
+        'meta_keywords',
+        'url_slug',
+        'canonical_url',
+        'og_title',
+        'og_description',
+        'og_image',
     ];
 
     protected $casts = [

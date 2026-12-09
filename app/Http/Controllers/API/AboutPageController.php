@@ -316,6 +316,14 @@ class AboutPageController extends Controller
             'cta_primary_btn_url' => 'nullable|string',
             'cta_secondary_btn_text' => 'nullable|string',
             'cta_secondary_btn_url' => 'nullable|string',
+            'meta_title' => 'nullable|string|max:255',
+            'meta_description' => 'nullable|string',
+            'meta_keywords' => 'nullable|string',
+            'url_slug' => 'nullable|string|max:255',
+            'canonical_url' => 'nullable|string|max:255',
+            'og_title' => 'nullable|string|max:255',
+            'og_description' => 'nullable|string',
+            'og_image' => 'nullable|string',
         ]);
 
         $page->fill($validated);

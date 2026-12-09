@@ -2,21 +2,20 @@ import React from 'react';
 import type { Metadata } from 'next';
 import styles from './contact.module.css';
 import { getBaseUrl, ContactPage as IContactPage } from '@/lib/api';
+import { buildSeoMetadata, fetchPublicJson } from '@/lib/seo';
 import ContactEnquiryForm from './components/ContactEnquiryForm';
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'Contact Us | Dyna Tours India - Changanassery, Kottayam, Kerala',
-  description: "Get in touch with Dyna Tours India. Contact our travel experts for holiday packages, flight bookings, visa assistance, hotel reservations, and group tours. Head Office: Marks Square Building, M C Road, Changanassery, Kerala.",
-  keywords: 'Contact Dyna Tours, Dyna Tours Phone Number, Dyna Tours Changanassery Office, Travel Agency Kottayam, Kerala Travel Agency Address, Contact Travel Agent',
-  openGraph: {
-    title: 'Contact Us | Dyna Tours India - Travel Experts',
-    description: "Connect with Dyna Tours India for holiday packages, flight bookings, visa assistance, and corporate travel solutions.",
-    type: 'website',
-    url: 'https://dynatours.in/contact-us',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const pageData = await fetchPublicJson<any>('/contact-page');
+  return buildSeoMetadata(pageData, {
+    title: 'Contact Us | Dyna Tours India - Changanassery, Kottayam, Kerala',
+    description: "Get in touch with Dyna Tours India. Contact our travel experts for holiday packages, flight bookings, visa assistance, hotel reservations, and group tours. Head Office: Marks Square Building, M C Road, Changanassery, Kerala.",
+    keywords: 'Contact Dyna Tours, Dyna Tours Phone Number, Dyna Tours Changanassery Office, Travel Agency Kottayam, Kerala Travel Agency Address, Contact Travel Agent',
+    fallbackImage: pageData?.hero_bg_image,
+  });
+}
 
 async function getContactData(): Promise<IContactPage | null> {
   try {

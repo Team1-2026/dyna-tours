@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import styles from './admin.module.css';
 import RichTextEditor from '@/components/RichTextEditor';
 import ImageTabularManager from '@/components/ImageTabularManager';
+import { apiFetch, uploadImage, getImageUrl } from '@/lib/api';
 
 export default function FlightsAdmin() {
   const [pageData, setPageData] = useState<any>(null);
@@ -14,14 +15,8 @@ export default function FlightsAdmin() {
 
   const fetchPageData = async () => {
     try {
-      const token = localStorage.getItem('token');
-      const response = await fetch('http://127.0.0.1:8000/api/flights/page', {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      if (response.ok) {
-        const data = await response.json();
-        setPageData(data);
-      }
+      const data = await apiFetch<any>('/flights/page', { cache: 'no-store' });
+      setPageData(data);
     } catch (error) {
       console.error('Error fetching flight page data:', error);
     } finally {
@@ -32,23 +27,14 @@ export default function FlightsAdmin() {
   const handleSave = async () => {
     setSaving(true);
     try {
-      const token = localStorage.getItem('token');
-      const response = await fetch('http://127.0.0.1:8000/api/flights/page', {
+      await apiFetch('/flights/page', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify(pageData)
+        body: JSON.stringify(pageData),
       });
-      if (response.ok) {
-        alert('Flight page updated successfully');
-      } else {
-        alert('Failed to update flight page');
-      }
-    } catch (error) {
+      alert('Flight page updated successfully');
+    } catch (error: any) {
       console.error('Error saving flight page data:', error);
-      alert('Error saving data');
+      alert(error?.message || 'Failed to update flight page');
     } finally {
       setSaving(false);
     }
@@ -118,7 +104,7 @@ export default function FlightsAdmin() {
               {pageData.cta_bg_image && (
                 <div style={{ width: '48px', height: '36px', borderRadius: '6px', overflow: 'hidden', border: '1px solid #cbd5e1', flexShrink: 0 }}>
                   <img
-                    src={pageData.cta_bg_image.startsWith('http') ? pageData.cta_bg_image : `http://127.0.0.1:8000${pageData.cta_bg_image}`}
+                    src={getImageUrl(pageData.cta_bg_image)}
                     alt="CTA Preview"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
@@ -133,18 +119,8 @@ export default function FlightsAdmin() {
                   const file = e.target.files?.[0];
                   if (!file) return;
                   try {
-                    const formData = new FormData();
-                    formData.append('image', file);
-                    const token = localStorage.getItem('token');
-                    const res = await fetch('http://127.0.0.1:8000/api/upload', {
-                      method: 'POST',
-                      headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-                      body: formData,
-                    });
-                    if (res.ok) {
-                      const data = await res.json();
-                      handleChange('cta_bg_image', data.url);
-                    }
+                    const data = await uploadImage(file);
+                    handleChange('cta_bg_image', data.url);
                   } catch (err) {
                     console.error('Failed to upload image:', err);
                   }
