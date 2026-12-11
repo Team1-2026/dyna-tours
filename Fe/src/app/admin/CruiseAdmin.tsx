@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Cruise, CruiseItineraryDay, CruiseFaq, api, getImageUrl } from '@/lib/api';
 import styles from './admin.module.css';
+import OgSeoFields from '@/components/admin/OgSeoFields';
 
 export default function CruiseAdmin() {
   // Cruise Packages state
@@ -44,6 +45,9 @@ export default function CruiseAdmin() {
     meta_description: '',
     url_slug: '',
     canonical_url: '',
+    og_title: '',
+    og_description: '',
+    og_image: '',
   });
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, callback: (url: string) => void) => {
@@ -118,6 +122,9 @@ export default function CruiseAdmin() {
       meta_description: cruise.meta_description || '',
       url_slug: cruise.url_slug || '',
       canonical_url: cruise.canonical_url || '',
+      og_title: cruise.og_title || '',
+      og_description: cruise.og_description || '',
+      og_image: cruise.og_image || '',
     });
   };
 
@@ -151,6 +158,9 @@ export default function CruiseAdmin() {
       meta_description: '',
       url_slug: '',
       canonical_url: '',
+      og_title: '',
+      og_description: '',
+      og_image: '',
     });
   };
 
@@ -1093,6 +1103,16 @@ export default function CruiseAdmin() {
                     onChange={e => setCruiseForm({ ...cruiseForm, canonical_url: e.target.value })}
                   />
                 </div>
+
+                <OgSeoFields
+                  ogTitle={cruiseForm.og_title}
+                  ogDescription={cruiseForm.og_description}
+                  ogImage={cruiseForm.og_image}
+                  fallbackTitle={cruiseForm.meta_title || cruiseForm.name || 'Cruise Package'}
+                  fallbackDescription={cruiseForm.meta_description || cruiseForm.short_description || 'Explore luxury cruise vacations.'}
+                  fallbackImage={cruiseForm.banner_image || '/images/cruise_banner.jpg'}
+                  onChange={(field, val) => setCruiseForm((prev) => ({ ...prev, [field]: val }))}
+                />
               </div>
 
             </div>

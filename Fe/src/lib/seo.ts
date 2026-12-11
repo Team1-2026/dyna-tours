@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { getBaseUrl, getImageUrl } from '@/lib/api';
 import { toursData } from '@/data/toursData';
 
+export const DEFAULT_OG_IMAGE = '/images/default_banner.png';
+
 export interface SeoSource {
   meta_title?: string | null;
   meta_description?: string | null;
@@ -17,6 +19,20 @@ export function stripHtmlText(html?: string | null): string {
   return html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+export function resolveOgImageUrl(raw?: string | null, fallback: string = DEFAULT_OG_IMAGE): string {
+  const candidate = (raw || '').trim() || fallback;
+  if (candidate.startsWith('http://') || candidate.startsWith('https://')) {
+    return candidate;
+  }
+  if (candidate.startsWith('/storage') || candidate.startsWith('storage/') || candidate.startsWith('uploads/')) {
+    return getImageUrl(candidate);
+  }
+  if (candidate.startsWith('/')) {
+    return candidate;
+  }
+  return getImageUrl(candidate);
+}
+
 export function buildSeoMetadata(
   source: SeoSource | null | undefined,
   defaults: {
@@ -24,14 +40,16 @@ export function buildSeoMetadata(
     description: string;
     keywords?: string | string[];
     fallbackImage?: string | null;
+    canonical?: string;
   }
 ): Metadata {
   const title = source?.meta_title?.trim() || defaults.title;
   const description = source?.meta_description?.trim() || defaults.description;
-  const canonical = source?.canonical_url?.trim() || undefined;
+  const canonical = source?.canonical_url?.trim() || defaults.canonical || undefined;
   const keywords = source?.meta_keywords?.trim() || defaults.keywords;
-  const rawOgImage = source?.og_image?.trim() || defaults.fallbackImage || '';
-  const ogImageUrl = rawOgImage ? getImageUrl(rawOgImage) : undefined;
+  const ogTitle = source?.og_title?.trim() || title;
+  const ogDescription = source?.og_description?.trim() || description;
+  const ogImageUrl = resolveOgImageUrl(source?.og_image, defaults.fallbackImage?.trim() || DEFAULT_OG_IMAGE);
 
   return {
     title,
@@ -39,10 +57,17 @@ export function buildSeoMetadata(
     keywords,
     alternates: canonical ? { canonical } : undefined,
     openGraph: {
-      title: source?.og_title?.trim() || title,
-      description: source?.og_description?.trim() || description,
+      title: ogTitle,
+      description: ogDescription,
       type: 'website',
-      images: ogImageUrl ? [{ url: ogImageUrl }] : undefined,
+      siteName: 'Dyna Tours India',
+      images: [{ url: ogImageUrl }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: ogTitle,
+      description: ogDescription,
+      images: [ogImageUrl],
     },
   };
 }
@@ -61,12 +86,15 @@ export async function fetchPublicJson<T>(endpoint: string): Promise<T | null> {
 }
 
 export async function getPackageMetadata(id?: string): Promise<Metadata> {
-  const fallbackMeta: Metadata = {
+  const fallbackDefaults = {
     title: 'Luxury Tour Details | Dyna Tours',
     description: 'Explore bespoke travel itineraries and premium holiday packages with Dyna Tours.',
+    fallbackImage: '/images/holidays_banner.jpg',
   };
 
-  if (!id) return fallbackMeta;
+  if (!id) {
+    return buildSeoMetadata(null, fallbackDefaults);
+  }
 
   const pkg = await fetchPublicJson<any>(`/tour-packages/${encodeURIComponent(id)}`);
   if (pkg && (pkg.title || pkg.name || pkg.id)) {
@@ -79,7 +107,7 @@ export async function getPackageMetadata(id?: string): Promise<Metadata> {
     return buildSeoMetadata(pkg, {
       title: `${packageTitle} | Dyna Tours`,
       description: rawDesc.length > 160 ? `${rawDesc.substring(0, 157)}...` : rawDesc,
-      fallbackImage: pkg.banner_image || pkg.image,
+      fallbackImage: pkg.banner_image || pkg.image || '/images/holidays_banner.jpg',
     });
   }
 
@@ -90,19 +118,14 @@ export async function getPackageMetadata(id?: string): Promise<Metadata> {
       ? `${fallbackTour.description.substring(0, 157)}...`
       : `Embark on the ${fallbackTour.title} with Dyna Tours. Experience luxury itineraries, expert guides, and curated travel arrangements.`;
 
-    return {
+    return buildSeoMetadata(null, {
       title,
       description,
-      openGraph: {
-        title,
-        description,
-        type: 'website',
-        images: [{ url: fallbackTour.image }],
-      },
-    };
+      fallbackImage: fallbackTour.image || '/images/holidays_banner.jpg',
+    });
   }
 
-  return fallbackMeta;
+  return buildSeoMetadata(null, fallbackDefaults);
 }
 
 export async function getGroupTourPageMetadata(): Promise<Metadata> {
@@ -113,17 +136,20 @@ export async function getGroupTourPageMetadata(): Promise<Metadata> {
       stripHtmlText(pageData?.tagline) ||
       stripHtmlText(pageData?.overview_description) ||
       'Join our fully guided domestic & international group tours with experienced tour managers.',
-    fallbackImage: pageData?.banner_image,
+    fallbackImage: pageData?.banner_image || '/images/group_tours_banner.jpg',
   });
 }
 
 export async function getGroupTourDetailMetadata(id?: string): Promise<Metadata> {
-  const fallbackMeta: Metadata = {
+  const fallbackDefaults = {
     title: 'Group Tour Package | Dyna Tours India',
     description: 'Explore our curated fixed departure group tours with flights, hotels, meals, and experienced tour managers.',
+    fallbackImage: '/images/group_tours_banner.jpg',
   };
 
-  if (!id) return fallbackMeta;
+  if (!id) {
+    return buildSeoMetadata(null, fallbackDefaults);
+  }
 
   let tour = await fetchPublicJson<any>(`/group-tours/${encodeURIComponent(id)}`);
   if (!tour || !tour.name) {
@@ -143,9 +169,9 @@ export async function getGroupTourDetailMetadata(id?: string): Promise<Metadata>
     return buildSeoMetadata(tour, {
       title: `${tour.name}${durationSuffix} | Group Tours | Dyna Tours`,
       description: fallbackDesc.length > 160 ? `${fallbackDesc.substring(0, 157)}...` : fallbackDesc,
-      fallbackImage: tour.banner_image || tour.image,
+      fallbackImage: tour.banner_image || tour.image || '/images/group_tours_banner.jpg',
     });
   }
 
-  return fallbackMeta;
+  return buildSeoMetadata(null, fallbackDefaults);
 }

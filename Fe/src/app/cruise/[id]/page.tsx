@@ -1,6 +1,8 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { api, Cruise } from '@/lib/api';
+import { buildSeoMetadata, stripHtmlText } from '@/lib/seo';
 import CruiseDetailClient from './CruiseDetailClient';
 
 export const revalidate = 60;
@@ -9,24 +11,26 @@ type Props = {
   params: Promise<{ id: string }>;
 };
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolvedParams = await params;
   const id = resolvedParams?.id;
   try {
     const cruise = await api.getCruise(id);
     if (cruise) {
-      return {
-        title: cruise.meta_title || `${cruise.name} | Dyna Tours India`,
-        description: cruise.meta_description || cruise.short_description,
-      };
+      return buildSeoMetadata(cruise as any, {
+        title: `${cruise.name} | Dyna Tours India`,
+        description: stripHtmlText(cruise.short_description) || 'Explore luxury cruise vacations with Dyna Tours India.',
+        fallbackImage: cruise.banner_image || '/images/cruise_banner.jpg',
+      });
     }
   } catch {
     // fallback
   }
-  return {
+  return buildSeoMetadata(null, {
     title: 'Cruise Package | Dyna Tours India',
     description: 'Explore luxury cruise vacations with Dyna Tours India.',
-  };
+    fallbackImage: '/images/cruise_banner.jpg',
+  });
 }
 
 export default async function CruiseDetailPage({ params }: Props) {

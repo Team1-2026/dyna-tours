@@ -5,6 +5,7 @@ import styles from './admin.module.css';
 import { api } from '@/lib/api';
 import { VisaCountry, eVisaDestinations, schengenCountries, otherCountries } from '@/data/visaData';
 import SectionVisibilityToggle from '@/components/admin/SectionVisibilityToggle';
+import OgSeoFields from '@/components/admin/OgSeoFields';
 
 import RichTextEditor from '@/components/RichTextEditor';
 import VisaFlag, { countryNameToCode, emojiToCountryCode } from '@/components/visa/VisaFlag';
@@ -797,6 +798,16 @@ export default function VisasAdmin() {
                   style={{ width: '100%', padding: '0.75rem', border: '1px solid var(--color-border, #cbd5e1)', borderRadius: 'var(--radius-md, 8px)' }}
                 />
               </div>
+
+              <OgSeoFields
+                ogTitle={selectedVisa?.og_title}
+                ogDescription={selectedVisa?.og_description}
+                ogImage={selectedVisa?.og_image}
+                fallbackTitle={selectedVisa?.meta_title || (selectedVisa?.name ? `${selectedVisa.name} Tourist Visa` : 'Visa Services')}
+                fallbackDescription={selectedVisa?.meta_description || 'Apply for tourist visa online with Dyna Tours India.'}
+                fallbackImage="/images/visa_banner.jpg"
+                onChange={(field, val) => setSelectedVisa((prev) => (prev ? { ...prev, [field]: val } : prev))}
+              />
             </div>
 
             <div className={styles.formActions} style={{ marginTop: '3rem' }}>

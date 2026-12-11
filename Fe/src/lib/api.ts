@@ -112,8 +112,12 @@ export interface Destination {
   // SEO fields
   meta_title?: string | null;
   meta_description?: string | null;
+  meta_keywords?: string | null;
   url_slug?: string | null;
   canonical_url?: string | null;
+  og_title?: string | null;
+  og_description?: string | null;
+  og_image?: string | null;
 
   // Location fields
   country?: string | null;
@@ -188,10 +192,12 @@ export interface Hotel {
   // SEO fields
   meta_title?: string | null;
   meta_description?: string | null;
+  meta_keywords?: string | null;
   url_slug?: string | null;
   canonical_url?: string | null;
   og_title?: string | null;
   og_description?: string | null;
+  og_image?: string | null;
 
   // Location fields
   country?: string | null;
@@ -302,8 +308,12 @@ export interface Cruise {
   status?: string;
   meta_title?: string | null;
   meta_description?: string | null;
+  meta_keywords?: string | null;
   url_slug?: string | null;
   canonical_url?: string | null;
+  og_title?: string | null;
+  og_description?: string | null;
+  og_image?: string | null;
   created_at?: string;
   updated_at?: string;
 }

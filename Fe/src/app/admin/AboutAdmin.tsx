@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { aboutPageApi, AboutPage } from '@/lib/api';
 import styles from './admin.module.css';
+import OgSeoFields from '@/components/admin/OgSeoFields';
 
 export default function AboutAdmin() {
   const [pageData, setPageData] = useState<AboutPage | null>(null);
@@ -109,6 +110,16 @@ export default function AboutAdmin() {
               />
             </div>
           </div>
+
+          <OgSeoFields
+            ogTitle={(pageData as any).og_title}
+            ogDescription={(pageData as any).og_description}
+            ogImage={(pageData as any).og_image}
+            fallbackTitle={(pageData as any).meta_title || 'About Us | Dyna Tours India'}
+            fallbackDescription={(pageData as any).meta_description || 'Learn about Dyna Tours India and our travel expertise.'}
+            fallbackImage="/images/about_banner.jpg"
+            onChange={(field, val) => setPageData((prev) => (prev ? { ...prev, [field]: val } : prev))}
+          />
         </div>
 
         <button 

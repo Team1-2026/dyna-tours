@@ -15,6 +15,15 @@ export const metadata: Metadata = {
       'Read Dyna Tours India’s terms and conditions for holiday packages, travel bookings, payments, cancellations, refunds, flights, hotels and visa assistance.',
     type: 'website',
     url: 'https://www.dynatours.com/terms-and-conditions',
+    siteName: 'Dyna Tours India',
+    images: [{ url: '/images/default_banner.png' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Terms & Conditions | Dyna Tours India',
+    description:
+      'Read Dyna Tours India’s terms and conditions for holiday packages, travel bookings, payments, cancellations, refunds, flights, hotels and visa assistance.',
+    images: ['/images/default_banner.png'],
   },
 };
 

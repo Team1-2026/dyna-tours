@@ -1,64 +1,47 @@
 import type { Metadata } from 'next';
 import React from 'react';
-import { getBaseUrl } from '@/lib/api';
-
-const API_URL = getBaseUrl();
+import { buildSeoMetadata, fetchPublicJson, stripHtmlText } from '@/lib/seo';
 
 type Props = {
   children: React.ReactNode;
   params: Promise<{ id: string }>;
 };
 
-const stripHtml = (html: string) => html ? html.replace(/<[^>]*>/g, '') : '';
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolvedParams = await params;
   const id = resolvedParams?.id;
 
   if (!id) {
-    return {
+    return buildSeoMetadata(null, {
       title: 'Hotel Booking | Dyna Tours',
       description: 'Stay in ultimate comfort. Plan your perfect vacation with Dyna Tours.',
-    };
-  }
-
-  try {
-    const res = await fetch(`${API_URL}/hotels/${id}`, {
-      next: { revalidate: 3600 }
+      fallbackImage: '/images/hotels_banner.jpg',
     });
-
-    if (res.ok) {
-      const hotel = await res.json();
-      if (hotel && hotel.name) {
-        const title = hotel.meta_title || `Book ${hotel.name} | ${hotel.category} Hotel in ${hotel.location} | Dyna Tours`;
-        const description = hotel.meta_description || (hotel.short_description
-          ? stripHtml(hotel.short_description).substring(0, 160) + '...'
-          : `Book your luxury stay at ${hotel.name} in ${hotel.location}. View rooms, rates, amenities, and nearby attractions.`);
-        const canonical = hotel.canonical_url || undefined;
-
-        return {
-          title,
-          description,
-          alternates: canonical ? { canonical } : undefined,
-          openGraph: {
-            title: hotel.og_title || title,
-            description: hotel.og_description || description,
-            type: 'website',
-            images: hotel.gallery && hotel.gallery.length > 0 ? [{ url: typeof hotel.gallery[0] === 'string' ? hotel.gallery[0] : (hotel.gallery[0] as any)?.url || '' }] : [],
-          }
-        };
-      }
-    }
-  } catch (error) {
-    console.error('Error fetching metadata for hotel', id, error);
   }
 
-  // Fallback metadata if API fails
+  const hotel = await fetchPublicJson<any>(`/hotels/${encodeURIComponent(id)}`);
+  if (hotel && hotel.name) {
+    const firstGalleryUrl =
+      Array.isArray(hotel.gallery) && hotel.gallery.length > 0
+        ? (typeof hotel.gallery[0] === 'string' ? hotel.gallery[0] : hotel.gallery[0]?.url || '')
+        : '';
+    const shortDesc = stripHtmlText(hotel.short_description);
+
+    return buildSeoMetadata(hotel, {
+      title: `Book ${hotel.name} | ${hotel.category} Hotel in ${hotel.location} | Dyna Tours`,
+      description: shortDesc
+        ? `${shortDesc.substring(0, 157)}...`
+        : `Book your luxury stay at ${hotel.name} in ${hotel.location}. View rooms, rates, amenities, and nearby attractions.`,
+      fallbackImage: hotel.banner_image || firstGalleryUrl || '/images/hotels_banner.jpg',
+    });
+  }
+
   const name = id.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-  return {
+  return buildSeoMetadata(null, {
     title: `Book ${name} | Luxury Accommodations | Dyna Tours`,
     description: `Stay in ultimate comfort at ${name}. Discover amenities, room categories, and booking enquiries with Dyna Tours.`,
-  };
+    fallbackImage: '/images/hotels_banner.jpg',
+  });
 }
 
 export default function HotelLayout({ children }: { children: React.ReactNode }) {

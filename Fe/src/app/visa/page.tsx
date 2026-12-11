@@ -1,7 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { eVisaDestinations as mockVisas, schengenCountries, otherCountries } from '@/data/visaData';
-import { api, getBaseUrl } from '@/lib/api';
+import { api } from '@/lib/api';
+import { buildSeoMetadata, fetchPublicJson } from '@/lib/seo';
 import VisaHeroBanner from '@/components/visa/VisaHeroBanner';
 import EVisaGrid from '@/components/visa/EVisaGrid';
 import StampedVisaSection from '@/components/visa/StampedVisaSection';
@@ -13,30 +14,13 @@ import styles from './page.module.css';
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
-  try {
-    const res = await fetch(`${getBaseUrl()}/visa-page`, { next: { revalidate: 60 } });
-    if (res.ok) {
-      const data = await res.json();
-      return {
-        title: data.meta_title || 'Trusted Global Visa Services | Dyna Tours India',
-        description: data.meta_description || 'Apply for your tourist visa with confidence. Dyna Tours India provides reliable visa assistance for international destinations, including e-Visas and embassy visas.',
-        keywords: data.meta_keywords || 'Visa Services, Tourist Visa, e-Visa, Schengen Visa, USA Visa, UK Visa, Dyna Tours',
-        openGraph: {
-          title: data.og_title || data.meta_title || 'Trusted Global Visa Services | Dyna Tours India',
-          description: data.og_description || data.meta_description || 'Expert visa assistance, document verification, and end-to-end support for your international travel.',
-          type: 'website',
-          images: data.og_image ? [{ url: data.og_image }] : undefined,
-        },
-      };
-    }
-  } catch (err) {
-    console.error('Failed to fetch visa-page SEO metadata:', err);
-  }
-
-  return {
+  const data = await fetchPublicJson<any>('/visa-page');
+  return buildSeoMetadata(data, {
     title: 'Trusted Global Visa Services | Dyna Tours India',
     description: 'Apply for your tourist visa with confidence. Dyna Tours India provides reliable visa assistance for international destinations, including e-Visas and embassy visas.',
-  };
+    keywords: 'Visa Services, Tourist Visa, e-Visa, Schengen Visa, USA Visa, UK Visa, Dyna Tours',
+    fallbackImage: '/images/visa_banner.jpg',
+  });
 }
 
 export default async function VisaPage() {

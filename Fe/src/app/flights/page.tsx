@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildSeoMetadata(pageData, {
     title: 'Flight Booking Services | Dyna Tours India',
     description: 'Book your domestic and international flights at the best available prices with Dyna Tours India. Fast, secure, and hassle-free flight booking.',
-    fallbackImage: pageData?.hero_image,
+    fallbackImage: pageData?.hero_image || '/images/flights_banner.jpg',
   });
 }
 

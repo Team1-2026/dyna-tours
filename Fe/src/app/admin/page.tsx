@@ -24,6 +24,7 @@ import SeoAdmin from './SeoAdmin';
 import ChangePasswordAdmin from './ChangePasswordAdmin';
 import EnquiryMailStatusCell from '@/components/admin/EnquiryMailStatusCell';
 import SectionVisibilityToggle from '@/components/admin/SectionVisibilityToggle';
+import OgSeoFields from '@/components/admin/OgSeoFields';
 
 type TabType = 'dashboard' | 'homePage' | 'seo' | 'enquiries' | 'crm' | 'destinations' | 'hotels' | 'bookings' | 'offers' | 'settings' | 'facilities' | 'packages' | 'visas' | 'flights' | 'groupTours' | 'groupTourPage' | 'groupTourEnquiries' | 'aboutPage' | 'contactPage' | 'staff' | 'cruise';
 
@@ -226,6 +227,7 @@ export default function AdminDashboard() {
     id: '', name: '', type: 'domestic', parent_id: null, overview: '',
     show_packages: true, show_hotels: true, country: '', state: '', city: '',
     meta_title: '', meta_description: '', url_slug: '', canonical_url: '',
+    og_title: '', og_description: '', og_image: '',
     gallery: [], top_attractions: [], related_tours: []
   });
 
@@ -235,6 +237,8 @@ export default function AdminDashboard() {
     offer_label: '', featured: false, show_rooms: true, show_offer_label: true,
     show_price: true, order_no: null, status: 'Active', country: '', state: '',
     city: '', inclusions: '', exclusions: '', terms_conditions: '',
+    meta_title: '', meta_description: '', url_slug: '', canonical_url: '',
+    og_title: '', og_description: '', og_image: '',
     gallery: [], facilities: [], related_hotels: [], rooms: [], video_url: ''
   });
 
@@ -1156,6 +1160,9 @@ export default function AdminDashboard() {
           meta_description: dataToSave.meta_description,
           url_slug: dataToSave.url_slug,
           canonical_url: dataToSave.canonical_url,
+          og_title: dataToSave.og_title,
+          og_description: dataToSave.og_description,
+          og_image: dataToSave.og_image,
           country: dataToSave.country,
           state: dataToSave.state,
           city: dataToSave.city,
@@ -1602,6 +1609,7 @@ export default function AdminDashboard() {
           canonical_url: dataToSave.canonical_url,
           og_title: dataToSave.og_title,
           og_description: dataToSave.og_description,
+          og_image: dataToSave.og_image,
           country: dataToSave.country,
           state: dataToSave.state,
           city: dataToSave.city,
@@ -3092,6 +3100,22 @@ export default function AdminDashboard() {
                           onChange={handleHotelTextChange}
                         />
                       </div>
+
+                      <OgSeoFields
+                        ogTitle={isCreatingHotel ? newHotel.og_title : selectedHotel?.og_title}
+                        ogDescription={isCreatingHotel ? newHotel.og_description : selectedHotel?.og_description}
+                        ogImage={isCreatingHotel ? newHotel.og_image : selectedHotel?.og_image}
+                        fallbackTitle={(isCreatingHotel ? newHotel.meta_title || newHotel.name : selectedHotel?.meta_title || selectedHotel?.name) || 'Luxury Hotel'}
+                        fallbackDescription={(isCreatingHotel ? newHotel.meta_description || newHotel.short_description : selectedHotel?.meta_description || selectedHotel?.short_description) || 'Book luxury stays with Dyna Tours.'}
+                        fallbackImage="/images/hotels_banner.jpg"
+                        onChange={(field, val) => {
+                          if (isCreatingHotel) {
+                            setNewHotel((prev) => ({ ...prev, [field]: val }));
+                          } else if (selectedHotel) {
+                            setSelectedHotel((prev) => (prev ? { ...prev, [field]: val } : prev));
+                          }
+                        }}
+                      />
                     </div>
 
 
@@ -4079,6 +4103,22 @@ export default function AdminDashboard() {
                           onChange={handleDestTextChange}
                         />
                       </div>
+
+                      <OgSeoFields
+                        ogTitle={isCreatingDest ? newDest.og_title : selectedDest?.og_title}
+                        ogDescription={isCreatingDest ? newDest.og_description : selectedDest?.og_description}
+                        ogImage={isCreatingDest ? newDest.og_image : selectedDest?.og_image}
+                        fallbackTitle={(isCreatingDest ? newDest.meta_title || newDest.name : selectedDest?.meta_title || selectedDest?.name) || 'Destination Guide'}
+                        fallbackDescription={(isCreatingDest ? newDest.meta_description : selectedDest?.meta_description) || 'Explore attractions, stays, and tour packages.'}
+                        fallbackImage={(isCreatingDest ? newDest.banner_image : selectedDest?.banner_image) || '/images/default_banner.png'}
+                        onChange={(field, val) => {
+                          if (isCreatingDest) {
+                            setNewDest((prev) => ({ ...prev, [field]: val }));
+                          } else if (selectedDest) {
+                            setSelectedDest((prev) => (prev ? { ...prev, [field]: val } : prev));
+                          }
+                        }}
+                      />
                     </div>
 
                   </div>

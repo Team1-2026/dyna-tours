@@ -11,6 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: 'Dyna Tours | Luxury Tours & Curated Travel Experiences',
     description: 'Embark on unforgettable journeys across the globe with Dyna Tours. We design bespoke and premium travel packages featuring Zermatt, Kyoto, Amalfi Coast, and Serengeti.',
     keywords: ['travel agency', 'luxury tours', 'vacation packages', 'swiss alps tour', 'kyoto temple tour', 'amalfi coast travel', 'serengeti safari'],
+    fallbackImage: pageData?.hero_slides?.[0]?.bgImage || '/images/default_banner.png',
   });
 }
 

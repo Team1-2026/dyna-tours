@@ -15,6 +15,15 @@ export const metadata: Metadata = {
       'Find answers to common questions about tour packages, flight bookings, hotels, visa assistance, payments and travel services at Dyna Tours India.',
     type: 'website',
     url: 'https://www.dynatours.com/faqs',
+    siteName: 'Dyna Tours India',
+    images: [{ url: '/images/default_banner.png' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Travel FAQs & Help | Dyna Tours India',
+    description:
+      'Find answers to common questions about tour packages, flight bookings, hotels, visa assistance, payments and travel services at Dyna Tours India.',
+    images: ['/images/default_banner.png'],
   },
 };
 

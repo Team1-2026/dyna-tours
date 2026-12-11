@@ -137,7 +137,11 @@ class TourPackageController extends Controller
             'status' => 'sometimes|string',
             'meta_title' => 'nullable|string',
             'meta_description' => 'nullable|string',
+            'meta_keywords' => 'nullable|string',
             'canonical_url' => 'nullable|string',
+            'og_title' => 'nullable|string',
+            'og_description' => 'nullable|string',
+            'og_image' => 'nullable|string',
         ]);
 
         $slug = !empty($validated['slug']) ? Str::slug($validated['slug']) : Str::slug($validated['title']);
@@ -217,7 +221,11 @@ class TourPackageController extends Controller
             'status' => 'sometimes|string',
             'meta_title' => 'sometimes|string|nullable',
             'meta_description' => 'sometimes|string|nullable',
+            'meta_keywords' => 'sometimes|string|nullable',
             'canonical_url' => 'sometimes|string|nullable',
+            'og_title' => 'sometimes|string|nullable',
+            'og_description' => 'sometimes|string|nullable',
+            'og_image' => 'sometimes|string|nullable',
         ]);
 
         if (isset($validated['slug'])) {

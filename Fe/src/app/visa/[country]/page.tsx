@@ -2,6 +2,7 @@ import React from 'react';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { api, formatPrice } from '@/lib/api';
+import { buildSeoMetadata } from '@/lib/seo';
 import styles from './country.module.css';
 import VisaFAQ from '@/components/visa/VisaFAQ';
 import VisaEnquiryForm from '@/components/visa/VisaEnquiryForm';
@@ -20,24 +21,17 @@ export async function generateMetadata({ params }: CountryVisaPageProps): Promis
   
   try {
     const countryData = await api.getVisa(countryId);
-    
-    return {
+    return buildSeoMetadata(countryData as any, {
       title: `${countryData.name} Tourist Visa Requirements | Dyna Tours India`,
       description: `Get complete information on ${countryData.name} tourist visa requirements, processing time (${countryData.processingTime}), and documents needed. Apply online with Dyna Tours India.`,
-      openGraph: {
-        title: `${countryData.name} Tourist Visa | Apply Online`,
-        description: `Complete guide for ${countryData.name} tourist visa. Processing time: ${countryData.processingTime}.`,
-      },
-      twitter: {
-        card: 'summary',
-        title: `${countryData.name} Tourist Visa | Apply Online`,
-        description: `Complete guide for ${countryData.name} tourist visa. Processing time: ${countryData.processingTime}.`,
-      }
-    };
+      fallbackImage: (countryData as any).banner_image || '/images/visa_banner.jpg',
+    });
   } catch (err) {
-    return {
-      title: 'Visa Not Found | Dyna Tours India'
-    };
+    return buildSeoMetadata(null, {
+      title: 'Visa Services | Dyna Tours India',
+      description: 'Apply for your tourist visa online with expert assistance from Dyna Tours India.',
+      fallbackImage: '/images/visa_banner.jpg',
+    });
   }
 }
 

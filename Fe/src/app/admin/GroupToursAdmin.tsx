@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { api, groupToursApi, GroupTour, GroupTourDetails, getImageUrl } from '@/lib/api';
 import styles from './admin.module.css';
 import RichTextEditor from '@/components/RichTextEditor';
+import OgSeoFields from '@/components/admin/OgSeoFields';
 
 const parseDetails = (tour: GroupTour | null): GroupTourDetails => {
   if (!tour || !tour.full_details) return {};
@@ -1145,6 +1146,16 @@ export default function GroupToursAdmin() {
               <label style={{ display: 'block', marginBottom: '5px', fontWeight: 'bold' }}>Canonical URL</label>
               <input type="text" name="canonical_url" value={editingTour.canonical_url || ''} onChange={handleChange} placeholder="https://dynatours.in/group-tours/tour-slug" style={{ width: '100%', padding: '8px', border: '1px solid #ccc', borderRadius: '4px' }} />
             </div>
+
+            <OgSeoFields
+              ogTitle={editingTour.og_title}
+              ogDescription={editingTour.og_description}
+              ogImage={editingTour.og_image}
+              fallbackTitle={editingTour.meta_title || editingTour.name || 'Group Tour Package'}
+              fallbackDescription={editingTour.meta_description || editingTour.banner_tagline || 'Join our guided group tour.'}
+              fallbackImage={editingTour.banner_image || editingTour.image || '/images/group_tours_banner.jpg'}
+              onChange={(field, val) => setEditingTour((prev) => (prev ? { ...prev, [field]: val } : prev))}
+            />
           </div>
 
           <button type="submit" className={styles.saveBtn} style={{ marginTop: '20px' }}>

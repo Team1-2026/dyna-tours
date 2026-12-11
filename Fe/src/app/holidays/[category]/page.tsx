@@ -3,6 +3,7 @@ import React, { Suspense } from 'react';
 import styles from '../holidays.module.css';
 import HolidaysList from '@/components/HolidaysList';
 import { getHolidayCategoryBanner } from '@/lib/holidayBanners';
+import { buildSeoMetadata } from '@/lib/seo';
 
 import HolidayEnquiryForm from '@/components/HolidayEnquiryForm';
 
@@ -12,11 +13,13 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     .split('-')
     .map(w => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
+  const banner = getHolidayCategoryBanner(resolvedParams.category);
 
-  return {
+  return buildSeoMetadata(null, {
     title: `${categoryName} | Dyna Tours India`,
     description: `Explore our handpicked ${categoryName.toLowerCase()} with custom itineraries, luxury hotels, and 24x7 travel support from Dyna Tours India.`,
-  };
+    fallbackImage: banner,
+  });
 }
 
 export default function CategoryPage({ params }: { params: Promise<{ category: string }> }) {

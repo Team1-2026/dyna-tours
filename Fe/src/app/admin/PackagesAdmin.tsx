@@ -6,6 +6,7 @@ import styles from './admin.module.css';
 import ResolvedImage from '@/components/ResolvedImage';
 
 import SectionVisibilityToggle from '@/components/admin/SectionVisibilityToggle';
+import OgSeoFields from '@/components/admin/OgSeoFields';
 
 // Helper to compress uploaded images via Canvas before storing/sending
 const compressImageFile = (file: File, maxWidth = 1600, quality = 0.75): Promise<string> => {
@@ -112,7 +113,10 @@ const getEmptyPackage = () => ({
   relatedTours: [],
   meta_title: '',
   meta_description: '',
-  canonical_url: ''
+  canonical_url: '',
+  og_title: '',
+  og_description: '',
+  og_image: ''
 });
 
 export default function PackagesAdmin() {
@@ -189,6 +193,9 @@ export default function PackagesAdmin() {
     pkgCopy.meta_title = pkgCopy.meta_title ?? '';
     pkgCopy.meta_description = pkgCopy.meta_description ?? '';
     pkgCopy.canonical_url = pkgCopy.canonical_url ?? '';
+    pkgCopy.og_title = pkgCopy.og_title ?? '';
+    pkgCopy.og_description = pkgCopy.og_description ?? '';
+    pkgCopy.og_image = pkgCopy.og_image ?? '';
 
     const sanitizeStringArray = (arr: any): string[] => {
       if (typeof arr === 'string') {
@@ -1335,6 +1342,16 @@ export default function PackagesAdmin() {
                 style={{ width: '100%', padding: '0.75rem', border: '1px solid var(--color-border, #cbd5e1)', borderRadius: 'var(--radius-md, 8px)', marginBottom: 0 }}
               />
             </div>
+
+            <OgSeoFields
+              ogTitle={formData.og_title}
+              ogDescription={formData.og_description}
+              ogImage={formData.og_image}
+              fallbackTitle={formData.meta_title || formData.title || 'Holiday Package'}
+              fallbackDescription={formData.meta_description || formData.description || 'Explore curated holiday packages.'}
+              fallbackImage={formData.bannerImage || formData.image || '/images/holidays_banner.jpg'}
+              onChange={(field, val) => setFormData((prev: any) => ({ ...prev, [field]: val }))}
+            />
           </div>
 
           <div style={{ textAlign: 'right', marginTop: '2rem' }}>

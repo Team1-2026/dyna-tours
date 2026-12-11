@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { contactPageApi, ContactPage } from '@/lib/api';
 import styles from './admin.module.css';
+import OgSeoFields from '@/components/admin/OgSeoFields';
 
 export default function ContactAdmin() {
   const [pageData, setPageData] = useState<ContactPage | null>(null);
@@ -109,6 +110,16 @@ export default function ContactAdmin() {
               />
             </div>
           </div>
+
+          <OgSeoFields
+            ogTitle={(pageData as any).og_title}
+            ogDescription={(pageData as any).og_description}
+            ogImage={(pageData as any).og_image}
+            fallbackTitle={(pageData as any).meta_title || 'Contact Us | Dyna Tours India'}
+            fallbackDescription={(pageData as any).meta_description || 'Contact Dyna Tours India for holiday packages, visas, and travel enquiries.'}
+            fallbackImage="/images/contact_banner.jpg"
+            onChange={(field, val) => setPageData((prev) => (prev ? { ...prev, [field]: val } : prev))}
+          />
         </div>
 
         <button 

@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: 'About Us | Dyna Tours India - 16+ Years of Travel Excellence',
     description: 'Learn about Dyna Tours India, a premier travel management company with over 16 years of expertise in domestic and international holidays, flight bookings, visas, hotels, and corporate travel.',
     keywords: 'Dyna Tours, About Dyna Tours India, Travel Company Kerala, Changanassery Kottayam Travel Agency, Holiday Packages India, Visa Assistance, International Tours',
-    fallbackImage: pageData?.hero_bg_image,
+    fallbackImage: pageData?.hero_bg_image || '/images/about_banner.jpg',
   });
 }
 

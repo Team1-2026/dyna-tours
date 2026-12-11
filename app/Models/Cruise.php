@@ -37,8 +37,12 @@ class Cruise extends Model
         'status',
         'meta_title',
         'meta_description',
+        'meta_keywords',
         'url_slug',
         'canonical_url',
+        'og_title',
+        'og_description',
+        'og_image',
     ];
 
     protected $casts = [

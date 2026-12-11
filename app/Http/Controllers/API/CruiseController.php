@@ -157,8 +157,12 @@ class CruiseController extends Controller
             'status' => 'sometimes|string',
             'meta_title' => 'nullable|string',
             'meta_description' => 'nullable|string',
+            'meta_keywords' => 'nullable|string',
             'url_slug' => 'nullable|string',
             'canonical_url' => 'nullable|string',
+            'og_title' => 'nullable|string',
+            'og_description' => 'nullable|string',
+            'og_image' => 'nullable|string',
         ]);
 
         if (isset($validated['order_no']) && $validated['order_no'] !== null) {
@@ -218,8 +222,12 @@ class CruiseController extends Controller
             'status' => 'sometimes|string',
             'meta_title' => 'sometimes|string|nullable',
             'meta_description' => 'sometimes|string|nullable',
+            'meta_keywords' => 'sometimes|string|nullable',
             'url_slug' => 'sometimes|string|nullable',
             'canonical_url' => 'sometimes|string|nullable',
+            'og_title' => 'sometimes|string|nullable',
+            'og_description' => 'sometimes|string|nullable',
+            'og_image' => 'sometimes|string|nullable',
         ]);
 
         if (isset($validated['order_no']) && $validated['order_no'] !== null && $validated['order_no'] != $cruise->order_no) {

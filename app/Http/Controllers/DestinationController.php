@@ -167,8 +167,12 @@ class DestinationController extends Controller
             // SEO fields
             'meta_title' => 'sometimes|string|nullable',
             'meta_description' => 'sometimes|string|nullable',
+            'meta_keywords' => 'sometimes|string|nullable',
             'url_slug' => 'sometimes|string|nullable',
             'canonical_url' => 'sometimes|string|nullable',
+            'og_title' => 'sometimes|string|nullable',
+            'og_description' => 'sometimes|string|nullable',
+            'og_image' => 'sometimes|string|nullable',
             // Location fields
             'country' => 'sometimes|string|nullable',
             'state' => 'sometimes|string|nullable',
@@ -229,8 +233,12 @@ class DestinationController extends Controller
             // SEO fields
             'meta_title' => 'nullable|string',
             'meta_description' => 'nullable|string',
+            'meta_keywords' => 'nullable|string',
             'url_slug' => 'nullable|string',
             'canonical_url' => 'nullable|string',
+            'og_title' => 'nullable|string',
+            'og_description' => 'nullable|string',
+            'og_image' => 'nullable|string',
             // Location fields
             'country' => 'nullable|string',
             'state' => 'nullable|string',

@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildSeoMetadata(pageData, {
     title: 'Cruise Holidays | Luxury Cruise Packages | Dyna Tours India',
     description: "Sail in Luxury with Dyna Tours India. Explore Mediterranean, Southeast Asia, Caribbean & Kerala luxury cruise packages with world-class dining, suites & shore excursions.",
-    fallbackImage: pageData?.banner_image,
+    fallbackImage: pageData?.banner_image || '/images/cruise_banner.jpg',
   });
 }
 

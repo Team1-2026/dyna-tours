@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { api, groupToursApi, GroupTourPage, getImageUrl } from '@/lib/api';
 import styles from './admin.module.css';
 import RichTextEditor from '@/components/RichTextEditor';
+import OgSeoFields from '@/components/admin/OgSeoFields';
 
 export default function GroupTourPageAdmin() {
   const [pageData, setPageData] = useState<GroupTourPage | null>(null);
@@ -116,9 +117,21 @@ export default function GroupTourPageAdmin() {
           <label style={{ display: 'block', marginBottom: '5px', fontWeight: 'bold' }}>URL Slug</label>
           <input type="text" name="url_slug" placeholder="group-tours" value={pageData.url_slug || ''} onChange={handleChange} style={{ width: '100%', padding: '8px', border: '1px solid #ccc', borderRadius: '4px' }} />
         </div>
-        <div style={{ marginBottom: '30px' }}>
+        <div style={{ marginBottom: '20px' }}>
           <label style={{ display: 'block', marginBottom: '5px', fontWeight: 'bold' }}>Canonical URL</label>
           <input type="text" name="canonical_url" placeholder="https://dynatours.in/group-tours" value={pageData.canonical_url || ''} onChange={handleChange} style={{ width: '100%', padding: '8px', border: '1px solid #ccc', borderRadius: '4px' }} />
+        </div>
+
+        <div style={{ marginBottom: '30px' }}>
+          <OgSeoFields
+            ogTitle={pageData.og_title}
+            ogDescription={pageData.og_description}
+            ogImage={pageData.og_image}
+            fallbackTitle={pageData.meta_title || 'Fixed Departure Group Tours | Dyna Tours India'}
+            fallbackDescription={pageData.meta_description || 'Join our fully guided domestic & international group tours.'}
+            fallbackImage={pageData.banner_image || '/images/group_tours_banner.jpg'}
+            onChange={(field, val) => setPageData((prev) => (prev ? { ...prev, [field]: val } : prev))}
+          />
         </div>
 
         <button type="submit" className={styles.saveBtn}>Save Page Settings</button>

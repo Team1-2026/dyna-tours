@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import styles from './admin.module.css';
 import { apiFetch } from '@/lib/api';
+import OgSeoFields from '@/components/admin/OgSeoFields';
 
 interface PageSeoItem {
   id: string;
@@ -12,6 +13,7 @@ interface PageSeoItem {
   defaultSlug: string;
   defaultTitle: string;
   defaultDescription: string;
+  defaultImage: string;
 }
 
 const SEO_PAGES: PageSeoItem[] = [
@@ -22,7 +24,8 @@ const SEO_PAGES: PageSeoItem[] = [
     endpoint: '/home-page',
     defaultSlug: '',
     defaultTitle: 'Dyna Tours | Premium International & Domestic Travel Agency in Kerala',
-    defaultDescription: 'Plan your dream vacation with Dyna Tours India. Explore Kerala backwaters, international holiday packages, luxury cruises, flights, and visas.'
+    defaultDescription: 'Plan your dream vacation with Dyna Tours India. Explore Kerala backwaters, international holiday packages, luxury cruises, flights, and visas.',
+    defaultImage: '/images/default_banner.png'
   },
   {
     id: 'about',
@@ -31,7 +34,8 @@ const SEO_PAGES: PageSeoItem[] = [
     endpoint: '/about-page',
     defaultSlug: 'about',
     defaultTitle: 'About Us | Dyna Tours India',
-    defaultDescription: 'Discover our story, leadership team, and 16+ years of experience delivering unforgettable travel experiences.'
+    defaultDescription: 'Discover our story, leadership team, and 16+ years of experience delivering unforgettable travel experiences.',
+    defaultImage: '/images/about_banner.jpg'
   },
   {
     id: 'contact',
@@ -40,7 +44,8 @@ const SEO_PAGES: PageSeoItem[] = [
     endpoint: '/contact-page',
     defaultSlug: 'contact-us',
     defaultTitle: 'Contact Us | Dyna Tours India',
-    defaultDescription: 'Get in touch with our travel experts. Visit our office in Trivandrum, call us, or send an enquiry.'
+    defaultDescription: 'Get in touch with our travel experts. Visit our office in Trivandrum, call us, or send an enquiry.',
+    defaultImage: '/images/contact_banner.jpg'
   },
   {
     id: 'flights',
@@ -49,7 +54,8 @@ const SEO_PAGES: PageSeoItem[] = [
     endpoint: '/flights/page',
     defaultSlug: 'flights',
     defaultTitle: 'Flight Ticket Booking | Best Airfare Deals | Dyna Tours',
-    defaultDescription: 'Book domestic and international flights with top airlines. Exclusive deals, instant seat selection, and 24x7 support.'
+    defaultDescription: 'Book domestic and international flights with top airlines. Exclusive deals, instant seat selection, and 24x7 support.',
+    defaultImage: '/images/flights_banner.jpg'
   },
   {
     id: 'visa',
@@ -58,7 +64,8 @@ const SEO_PAGES: PageSeoItem[] = [
     endpoint: '/visa-page',
     defaultSlug: 'visa',
     defaultTitle: 'Trusted Global Visa Services | Dyna Tours India',
-    defaultDescription: 'Apply for your tourist visa with confidence. Dyna Tours India provides reliable visa assistance for international destinations, including e-Visas and embassy visas.'
+    defaultDescription: 'Apply for your tourist visa with confidence. Dyna Tours India provides reliable visa assistance for international destinations, including e-Visas and embassy visas.',
+    defaultImage: '/images/visa_banner.jpg'
   },
   {
     id: 'cruise',
@@ -67,7 +74,8 @@ const SEO_PAGES: PageSeoItem[] = [
     endpoint: '/cruise-page',
     defaultSlug: 'cruise',
     defaultTitle: 'Cruise Holidays | Luxury Cruise Packages | Dyna Tours India',
-    defaultDescription: 'Sail in Luxury with Dyna Tours India. Explore Mediterranean, Southeast Asia, Caribbean & Kerala luxury cruise packages.'
+    defaultDescription: 'Sail in Luxury with Dyna Tours India. Explore Mediterranean, Southeast Asia, Caribbean & Kerala luxury cruise packages.',
+    defaultImage: '/images/cruise_banner.jpg'
   },
   {
     id: 'group-tours',
@@ -76,7 +84,8 @@ const SEO_PAGES: PageSeoItem[] = [
     endpoint: '/group-tours/page',
     defaultSlug: 'group-tours',
     defaultTitle: 'Fixed Departure Group Tours | Dyna Tours India',
-    defaultDescription: 'Join our fully guided domestic & international group tours with experienced tour managers.'
+    defaultDescription: 'Join our fully guided domestic & international group tours with experienced tour managers.',
+    defaultImage: '/images/group_tours_banner.jpg'
   }
 ];
 
@@ -119,6 +128,9 @@ export default function SeoAdmin() {
         meta_description: pageData.meta_description ?? '',
         url_slug: pageData.url_slug ?? selectedConfig.defaultSlug,
         canonical_url: pageData.canonical_url ?? '',
+        og_title: pageData.og_title ?? '',
+        og_description: pageData.og_description ?? '',
+        og_image: pageData.og_image ?? '',
       };
 
       const res = await apiFetch<any>(selectedConfig.endpoint, {
@@ -275,6 +287,19 @@ export default function SeoAdmin() {
                   style={{ width: '100%', padding: '10px 12px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '0.88rem' }}
                 />
               </div>
+            </div>
+
+            <div style={{ marginBottom: '20px' }}>
+              <OgSeoFields
+                ogTitle={pageData?.og_title}
+                ogDescription={pageData?.og_description}
+                ogImage={pageData?.og_image}
+                fallbackTitle={metaTitle}
+                fallbackDescription={metaDescription}
+                fallbackImage={selectedConfig.defaultImage}
+                onChange={(field, val) => handleChange(field, val)}
+                showPreview
+              />
             </div>
 
             {/* Submit Button */}

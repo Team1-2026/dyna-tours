@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: 'Contact Us | Dyna Tours India - Changanassery, Kottayam, Kerala',
     description: "Get in touch with Dyna Tours India. Contact our travel experts for holiday packages, flight bookings, visa assistance, hotel reservations, and group tours. Head Office: Marks Square Building, M C Road, Changanassery, Kerala.",
     keywords: 'Contact Dyna Tours, Dyna Tours Phone Number, Dyna Tours Changanassery Office, Travel Agency Kottayam, Kerala Travel Agency Address, Contact Travel Agent',
-    fallbackImage: pageData?.hero_bg_image,
+    fallbackImage: pageData?.hero_bg_image || '/images/contact_banner.jpg',
   });
 }
 
